@@ -98,6 +98,12 @@ function ChallengeCard({
           </div>
         )}
 
+        {completed && (
+          <div className="rounded-[var(--radius-control)] border border-moss-200 bg-moss-50 px-3 py-2 text-center text-xs font-medium text-moss-700">
+            {t("wallet.habits.certificate")}
+          </div>
+        )}
+
         <div className="mt-auto flex flex-wrap gap-2 pt-1">
           {!active && (
             <Button onClick={onStart} loading={starting} size="sm">
@@ -120,6 +126,7 @@ function ChallengeCard({
 
 function HabitsSidebar({ activeCount, totalCount }: { activeCount: number; totalCount: number }) {
   const t = useT();
+  const rules = t("wallet.habits.rules").split("|");
 
   return (
     <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
@@ -127,6 +134,17 @@ function HabitsSidebar({ activeCount, totalCount }: { activeCount: number; total
         <CardBody className="space-y-3">
           <LedgerLabel>{t("wallet.habits.label")}</LedgerLabel>
           <p className="text-sm leading-relaxed text-ink-soft">{t("wallet.habits.howItWorks")}</p>
+          <div className="border-t border-rule pt-3">
+            <p className="text-sm font-medium text-ink">{t("wallet.habits.rulesTitle")}</p>
+            <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-soft">
+              {rules.map((rule) => (
+                <li key={rule} className="flex gap-2">
+                  <span aria-hidden="true">•</span>
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <dl className="grid border-y border-rule divide-y divide-rule">
             <div className="flex items-baseline justify-between gap-3 py-2.5">
               <dt className="text-sm text-ink-soft">{t("wallet.habits.sidebar.active")}</dt>
@@ -236,7 +254,7 @@ export default function ChallengesPage() {
 
         <header className="space-y-2">
           <LedgerLabel>{t("wallet.habits.label")}</LedgerLabel>
-          <h1 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">{t("wallet.habits.title")}</h1>
+          <h1 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">{t("wallet.habits.pageTitle")}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{t("wallet.habits.subtitle")}</p>
         </header>
 

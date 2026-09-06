@@ -33,20 +33,36 @@ const articleSeedSchema = z.object({
 
 const V2_BADGES = [
   {
-    code: "CHALLENGE_NO_TEA",
+    code: "CHALLENGE_TIER_3",
     kind: "SPECIAL" as const,
     coinReward: 15,
-    criteria: { challenge: "NO_BUBBLE_TEA_WEEK" },
-    title: "Một tuần không trà sữa",
-    description: "Hoàn thành thử thách 7 ngày không trà sữa",
+    criteria: { challengesCompleted: 3 },
+    title: "Tân binh giữ tiền",
+    description: "Hoàn thành 3 thử thách tiết kiệm",
   },
   {
-    code: "CHALLENGE_CHEAP_LUNCH",
+    code: "CHALLENGE_TIER_5",
     kind: "SPECIAL" as const,
-    coinReward: 15,
-    criteria: { challenge: "LUNCH_UNDER_30K" },
-    title: "Ăn trưa thông minh",
-    description: "Hoàn thành thử thách ăn trưa dưới 30k",
+    coinReward: 25,
+    criteria: { challengesCompleted: 5 },
+    title: "Tay chơi tiết kiệm",
+    description: "Hoàn thành 5 thử thách tiết kiệm",
+  },
+  {
+    code: "CHALLENGE_TIER_7",
+    kind: "SPECIAL" as const,
+    coinReward: 35,
+    criteria: { challengesCompleted: 7 },
+    title: "Cao thủ giữ ví",
+    description: "Hoàn thành 7 thử thách tiết kiệm",
+  },
+  {
+    code: "CHALLENGE_TIER_10",
+    kind: "SPECIAL" as const,
+    coinReward: 50,
+    criteria: { challengesCompleted: 10 },
+    title: "Bậc thầy giữ của",
+    description: "Hoàn thành 10 thử thách tiết kiệm",
   },
 ] as const;
 

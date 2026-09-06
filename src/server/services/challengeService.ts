@@ -45,6 +45,37 @@ function parseTickDates(raw: unknown): string[] {
   return raw.filter((d): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d));
 }
 
+const CHALLENGE_TIER_BADGES = [
+  { completed: 3, code: "CHALLENGE_TIER_3" },
+  { completed: 5, code: "CHALLENGE_TIER_5" },
+  { completed: 7, code: "CHALLENGE_TIER_7" },
+  { completed: 10, code: "CHALLENGE_TIER_10" },
+] as const;
+
+async function awardChallengeTierBadges(
+  tx: Tx,
+  userId: string,
+  now: Date,
+  acc: Awards,
+  locale: Locale,
+): Promise<void> {
+  const completedChallenges = await tx.userChallenge.findMany({
+    where: {
+      userId,
+      status: "COMPLETED",
+      challenge: { status: "PUBLISHED" },
+    },
+    distinct: ["challengeId"],
+    select: { challengeId: true },
+  });
+
+  for (const tier of CHALLENGE_TIER_BADGES) {
+    if (completedChallenges.length >= tier.completed) {
+      await awardBadgeByCode(tx, userId, tier.code, now, acc, locale);
+    }
+  }
+}
+
 export async function listChallenges(locale: Locale): Promise<ChallengeDefView[]> {
   const rows = await prisma.savingsChallenge.findMany({
     where: { status: "PUBLISHED" },
@@ -178,8 +209,11 @@ export async function tickChallenge(
     },
   });
 
-  if (completed && p.challenge.badgeCode) {
-    await awardBadgeByCode(tx, userId, p.challenge.badgeCode, now, acc, locale);
+  if (completed) {
+    if (p.challenge.badgeCode) {
+      await awardBadgeByCode(tx, userId, p.challenge.badgeCode, now, acc, locale);
+    }
+    await awardChallengeTierBadges(tx, userId, now, acc, locale);
     await grantXp(tx, userId, 30, "CHALLENGE_COMPLETE", "user_challenge", p.id, now, acc);
     await grantCoins(tx, userId, 15, "CHALLENGE_COMPLETE", "user_challenge", p.id, now, acc);
   }

@@ -4,10 +4,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useSession, useT } from "@/components/Providers";
-import { WalletGlyph } from "@/components/art/WalletGlyph";
 import { PillarCoverCard } from "@/components/wallet/PillarCoverCard";
-import { coverStyle } from "@/lib/cover";
-import { CoverArt } from "@/components/art/CoverArt";
 import {
   Button,
   Card,
@@ -19,33 +16,6 @@ import {
   StatRows,
 } from "@/components/ui";
 import type { SpendingJarView } from "@/server/services/spendingJarService";
-
-function FeaturedMapCard() {
-  const t = useT();
-
-  return (
-    <Link href="/food" className="group block">
-      <div
-        className="relative flex min-h-[12rem] items-end overflow-hidden rounded-[var(--radius-card)] sm:min-h-[14rem]"
-        style={coverStyle("wallet-food-map")}
-      >
-        <CoverArt slug="wallet-food-map" className="absolute inset-0 h-full w-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/78 via-black/40 to-transparent" />
-        <div className="relative flex w-full flex-wrap items-end justify-between gap-4 p-5 sm:p-6">
-          <div className="min-w-0 flex-1 text-white">
-            <WalletGlyph kind="map" className="mb-3 h-10 w-10 text-white/85" />
-            <LedgerLabel className="text-white/70">{t("nav.map")}</LedgerLabel>
-            <p className="mt-1 font-display text-2xl font-semibold">{t("map.metaTitle")}</p>
-            <p className="mt-1.5 max-w-lg text-sm text-white/80">{t("map.metaDescription")}</p>
-          </div>
-          <span className="shrink-0 rounded-[var(--radius-control)] bg-white px-4 py-2 text-sm font-medium text-ink transition-colors group-hover:bg-paper-sunken">
-            {t("wallet.openMap")}
-          </span>
-        </div>
-      </div>
-    </Link>
-  );
-}
 
 function WalletSidebar() {
   const { bootstrap } = useSession();
@@ -125,12 +95,6 @@ function WalletSidebar() {
               {t("library.label")}
             </Link>
             <Link
-              href="/food"
-              className="block py-2.5 text-sm text-ink-soft transition-colors hover:text-moss-600"
-            >
-              {t("map.metaTitle")}
-            </Link>
-            <Link
               href="/wallet/challenges"
               className="block py-2.5 text-sm text-ink-soft transition-colors hover:text-moss-600"
             >
@@ -168,8 +132,6 @@ export default function WalletHubPage() {
           <h1 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">{t("wallet.title")}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{t("wallet.subtitle")}</p>
         </header>
-
-        <FeaturedMapCard />
 
         <section>
           <SectionTitle>{t("wallet.sectionsTitle")}</SectionTitle>
