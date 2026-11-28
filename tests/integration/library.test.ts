@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { prisma } from "@/server/db";
 import { AppError } from "@/server/lib/errors";
 import { uuidv7 } from "@/server/lib/ids";
-import { getArticle, listArticles, publishedArticleSlugs } from "@/server/services/libraryService";
+import { getArticle, listArticles, publishedArticleSitemapEntries } from "@/server/services/libraryService";
 import { resourceFor } from "@/server/services/adminContentService";
 import { GET as listRoute } from "@/app/api/v1/library/articles/route";
 import { GET as detailRoute } from "@/app/api/v1/library/articles/[idOrSlug]/route";
@@ -150,10 +150,10 @@ describe("getArticle", () => {
   });
 });
 
-describe("publishedArticleSlugs", () => {
+describe("publishedArticleSitemapEntries", () => {
   it("lists no drafts", async () => {
-    const slugs = await publishedArticleSlugs();
-    expect(slugs).not.toContain(draftSlug);
+    const entries = await publishedArticleSitemapEntries();
+    expect(entries.map((entry) => entry.slug)).not.toContain(draftSlug);
   });
 });
 

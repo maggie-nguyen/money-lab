@@ -1,35 +1,28 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { cache, Suspense } from "react";
+import { ArticleLink } from "@/components/ArticleLink";
 import { LessonBlocks } from "@/components/lesson/Blocks";
 import { Button, Card, CardBody, Chip, LedgerLabel, PageBackLink } from "@/components/ui";
 import { coverStyle } from "@/lib/cover";
 import { CoverArt } from "@/components/art/CoverArt";
 import type { Block, Locale } from "@/lib/types";
-import { getArticle, publishedArticleSlugs } from "@/server/services/libraryService";
+import { getArticleContent, getRelatedArticles, type ArticleSummary } from "@/server/services/libraryService";
 import { AppError } from "@/server/lib/errors";
 import { createT } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/requestLocale";
 import { intlLocale } from "@/lib/locale";
 
-/** Prerender what exists at build time; anything newer renders on demand. */
-export async function generateStaticParams() {
+// Metadata and the page share this lookup for the current request.
+const load = cache(async (slug: string, locale: Locale) => {
   try {
-    const slugs = await publishedArticleSlugs();
-    return slugs.map((slug) => ({ slug }));
-  } catch {
-    return [];
-  }
-}
-
-async function load(slug: string, locale: Locale) {
-  try {
-    return await getArticle(slug, locale);
+    return await getArticleContent(slug, locale);
   } catch (err) {
     if (err instanceof AppError && err.code === "NOT_FOUND") return null;
     throw err;
   }
-}
+});
 
 export async function generateMetadata({
   params,
@@ -62,6 +55,38 @@ function formatDate(iso: string | null, locale: Locale): string {
     month: "long",
     year: "numeric",
   }).format(new Date(iso));
+}
+
+async function RelatedArticles({
+  article,
+  locale,
+}: {
+  article: Pick<ArticleSummary, "id" | "category">;
+  locale: Locale;
+}) {
+  const related = await getRelatedArticles(article, locale);
+  if (related.length === 0) return null;
+  const t = createT(locale);
+
+  return (
+    <div className="mt-14 border-t border-rule pt-8">
+      <LedgerLabel>{t("library.label")}</LedgerLabel>
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {related.map((r) => (
+          <ArticleLink key={r.id} slug={r.slug}>
+            <Card className="h-full">
+              <CardBody>
+                <span className="text-xs text-ink-faint">
+                  {t(`library.category.${r.category}`)} · {t("common.minutes", { count: r.readMinutes })}
+                </span>
+                <h3 className="mt-1.5 text-base group-hover:underline">{r.title}</h3>
+              </CardBody>
+            </Card>
+          </ArticleLink>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -98,28 +123,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
 
         <div className="mt-10">
-          <LessonBlocks blocks={article.blocks as Block[]} />
+          <LessonBlocks blocks={article.blocks as Block[]} t={t} />
         </div>
 
-        {article.related.length > 0 && (
-          <div className="mt-14 border-t border-rule pt-8">
-            <LedgerLabel>{t("library.label")}</LedgerLabel>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {article.related.map((r) => (
-                <Link key={r.id} href={`/library/${r.slug}`} className="group block">
-                  <Card className="h-full">
-                    <CardBody>
-                      <span className="text-xs text-ink-faint">
-                        {t(`library.category.${r.category}`)} · {t("common.minutes", { count: r.readMinutes })}
-                      </span>
-                      <h3 className="mt-1.5 text-base group-hover:underline">{r.title}</h3>
-                    </CardBody>
-                  </Card>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+        <Suspense fallback={null}>
+          <RelatedArticles article={article} locale={locale} />
+        </Suspense>
 
         <div className="mt-14 rounded-[var(--radius-card)] border border-rule px-6 py-8 text-center">
           <h2 className="text-2xl">{t("landing.ctaTitle")}</h2>

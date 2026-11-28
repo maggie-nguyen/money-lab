@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArticleLink } from "@/components/ArticleLink";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useT } from "@/components/Providers";
@@ -59,7 +60,7 @@ export default function HieuMinhPage() {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
           {articles.map((article) => (
-            <Link key={article.slug} href={`/library/${article.slug}`} className="group block">
+            <ArticleLink key={article.slug} slug={article.slug}>
               <Card className="h-full transition-colors hover:bg-paper-sunken">
                 <CardBody className="space-y-2">
                   <Chip tone="moss">{t(`library.category.${article.category}`)}</Chip>
@@ -70,7 +71,7 @@ export default function HieuMinhPage() {
                   </span>
                 </CardBody>
               </Card>
-            </Link>
+            </ArticleLink>
           ))}
         </div>
       )}

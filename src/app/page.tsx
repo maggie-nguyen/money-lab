@@ -7,6 +7,7 @@ import { WalletGlyph, type WalletGlyphKind } from "@/components/art/WalletGlyph"
 import { CoverArt } from "@/components/art/CoverArt";
 import { coverStyle } from "@/lib/cover";
 import { listArticles } from "@/server/services/libraryService";
+import { ArticleLink } from "@/components/ArticleLink";
 import { createT } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/requestLocale";
 
@@ -138,7 +139,7 @@ export default async function LandingPage() {
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{t("landing.libraryBody")}</p>
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {featuredArticles.map((article) => (
-                <Link key={article.id} href={`/library/${article.slug}`} className="group block">
+                <ArticleLink key={article.id} slug={article.slug}>
                   <Card className="h-full overflow-hidden transition-shadow hover:shadow-md">
                     <div className="h-32 w-full" style={article.coverImageUrl ? undefined : coverStyle(article.slug)}>
                       {article.coverImageUrl ? (
@@ -156,7 +157,7 @@ export default async function LandingPage() {
                       )}
                     </CardBody>
                   </Card>
-                </Link>
+                </ArticleLink>
               ))}
             </div>
             <div className="mt-8">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ArticleLink } from "@/components/ArticleLink";
 import { Card, CardBody, Chip, EmptyState, LedgerLabel } from "@/components/ui";
 import { coverStyle } from "@/lib/cover";
 import { CoverArt } from "@/components/art/CoverArt";
@@ -42,7 +43,7 @@ function ArticleCard({
 }) {
   const categoryKey = `library.category.${a.category}`;
   return (
-    <Link href={`/library/${a.slug}`} className="group block">
+    <ArticleLink slug={a.slug}>
       <Card className="h-full overflow-hidden transition-shadow hover:shadow-md">
         <div
           className={featured ? "h-56 w-full sm:h-72" : "h-36 w-full"}
@@ -71,7 +72,7 @@ function ArticleCard({
           )}
         </CardBody>
       </Card>
-    </Link>
+    </ArticleLink>
   );
 }
 

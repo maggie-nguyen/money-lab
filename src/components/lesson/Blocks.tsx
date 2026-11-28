@@ -1,19 +1,6 @@
-/**
- * Lesson block renderer. Handles every variant of the `Block` union from
- * src/lib/types.ts (that union is authoritative, see doc 10 §build brief).
- *
- * CHECK_QUESTION: the catalog GET strips answerKey from these blocks (doc 03
- * §3.4), so grading happens server side through
- * POST /catalog/lessons/:idOrSlug/check/:questionId. It is formative only:
- * nothing is stored, no XP is granted, and retries are unlimited. Without a
- * lessonSlug the block falls back to a read-only self-review rendering.
- */
-"use client";
-
-import * as React from "react";
 import { Alert, Card, CardBody, LedgerLabel, LedgerTable } from "@/components/ui";
 import type { Block } from "@/lib/types";
-import { useT } from "@/components/Providers";
+import type { TranslateFn } from "@/lib/i18n";
 
 function isYoutube(url: string): boolean {
   return /youtube\.com|youtu\.be/.test(url);
@@ -44,8 +31,7 @@ function CalloutBlock({ block }: { block: Extract<Block, { type: "CALLOUT" }> })
   );
 }
 
-export function LessonBlock({ block }: { block: Block }) {
-  const t = useT();
+function LessonBlock({ block, t }: { block: Block; t: TranslateFn }) {
   switch (block.type) {
     case "HEADING": {
       const isH3 = block.level === 3;
@@ -143,11 +129,11 @@ export function LessonBlock({ block }: { block: Block }) {
   }
 }
 
-export function LessonBlocks({ blocks }: { blocks: Block[] }) {
+export function LessonBlocks({ blocks, t }: { blocks: Block[]; t: TranslateFn }) {
   return (
     <div className="space-y-5">
       {blocks.map((block, i) => (
-        <LessonBlock key={i} block={block} />
+        <LessonBlock key={i} block={block} t={t} />
       ))}
     </div>
   );

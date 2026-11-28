@@ -37,22 +37,19 @@ export const articleListQuery = z.object({
 });
 export type ArticleListQuery = z.infer<typeof articleListQuery>;
 
-type TranslationRow = {
+type SummaryTranslation = {
   locale: Locale;
   title: string;
   summary: string;
-  seoTitle: string;
-  seoDescription: string;
-  blocks: Prisma.JsonValue;
 };
 
 /** Requested locale, else vi, else whatever exists. */
-function pickTr(trs: TranslationRow[], locale: Locale): { tr: TranslationRow; resolvedLocale: Locale } {
+function pickTr<T extends SummaryTranslation>(trs: T[], locale: Locale): T {
   const exact = trs.find((t) => t.locale === locale);
-  if (exact) return { tr: exact, resolvedLocale: locale };
+  if (exact) return exact;
   const vi = trs.find((t) => t.locale === "vi");
-  if (vi) return { tr: vi, resolvedLocale: "vi" };
-  if (trs[0]) return { tr: trs[0], resolvedLocale: trs[0].locale };
+  if (vi) return vi;
+  if (trs[0]) return trs[0];
   throw notFound("Translation");
 }
 
@@ -76,6 +73,15 @@ const summarySelect = {
       locale: true,
       title: true,
       summary: true,
+    },
+  },
+} satisfies Prisma.ArticleSelect;
+
+const contentSelect = {
+  ...summarySelect,
+  translations: {
+    select: {
+      ...summarySelect.translations.select,
       seoTitle: true,
       seoDescription: true,
       blocks: true,
@@ -98,8 +104,7 @@ export interface ArticleSummary {
   resolvedLocale: Locale;
 }
 
-function summaryDto(a: ArticleRow, locale: Locale): ArticleSummary {
-  const { tr, resolvedLocale } = pickTr(a.translations, locale);
+function summaryDto(a: ArticleRow, tr: SummaryTranslation): ArticleSummary {
   return {
     id: a.id,
     slug: a.slug,
@@ -110,7 +115,7 @@ function summaryDto(a: ArticleRow, locale: Locale): ArticleSummary {
     authorName: a.authorName,
     title: tr.title,
     summary: tr.summary,
-    resolvedLocale,
+    resolvedLocale: tr.locale,
   };
 }
 
@@ -157,35 +162,45 @@ export async function listArticles(q: ArticleListQuery, locale: Locale) {
   const page = rows.slice(0, q.limit);
   const last = page[page.length - 1];
   return {
-    data: page.map((a) => summaryDto(a, locale)),
+    data: page.map((a) => summaryDto(a, pickTr(a.translations, locale))),
     nextCursor: hasMore && last ? encodeCursor(last) : null,
   };
 }
 
-export interface ArticleDetail extends ArticleSummary {
+export interface ArticleContent extends ArticleSummary {
   seoTitle: string;
   seoDescription: string;
   blocks: unknown[];
+}
+
+export interface ArticleDetail extends ArticleContent {
   related: ArticleSummary[];
 }
 
-export async function getArticle(
-  idOrSlug: string,
-  locale: Locale,
-): Promise<ArticleDetail> {
+export async function getArticleContent(idOrSlug: string, locale: Locale): Promise<ArticleContent> {
   const article = await prisma.article.findFirst({
     where: {
       status: "PUBLISHED",
       publishedAt: { not: null },
       OR: [{ id: idOrSlug }, { slug: idOrSlug }],
     },
-    select: summarySelect,
+    select: contentSelect,
   });
   if (!article) throw notFound("Article");
 
-  const { tr } = pickTr(article.translations, locale);
-  const base = summaryDto(article, locale);
+  const tr = pickTr(article.translations, locale);
+  return {
+    ...summaryDto(article, tr),
+    seoTitle: tr.seoTitle || tr.title,
+    seoDescription: tr.seoDescription || tr.summary,
+    blocks: readableBlocks(tr.blocks),
+  };
+}
 
+export async function getRelatedArticles(
+  article: Pick<ArticleSummary, "id" | "category">,
+  locale: Locale,
+): Promise<ArticleSummary[]> {
   // Up to three more to read: same category first, then anything else recent.
   const sameCategory = await prisma.article.findMany({
     where: {
@@ -213,17 +228,15 @@ export async function getArticle(
     relatedRows = [...relatedRows, ...fill];
   }
 
-  return {
-    ...base,
-    seoTitle: tr.seoTitle || tr.title,
-    seoDescription: tr.seoDescription || tr.summary,
-    blocks: readableBlocks(tr.blocks),
-    related: relatedRows.map((r) => summaryDto(r, locale)),
-  };
+  return relatedRows.map((r) => summaryDto(r, pickTr(r.translations, locale)));
 }
 
-/** Slugs for generateStaticParams on /library/[slug]. */
-/** Slug plus last change date, for the sitemap. Same filter as the slug list. */
+export async function getArticle(idOrSlug: string, locale: Locale): Promise<ArticleDetail> {
+  const article = await getArticleContent(idOrSlug, locale);
+  return { ...article, related: await getRelatedArticles(article, locale) };
+}
+
+/** Slugs and last change dates for the sitemap. */
 export async function publishedArticleSitemapEntries(): Promise<
   Array<{ slug: string; updatedAt: Date }>
 > {
@@ -233,14 +246,4 @@ export async function publishedArticleSitemapEntries(): Promise<
     orderBy: { publishedAt: "desc" },
     take: 200,
   });
-}
-
-export async function publishedArticleSlugs(): Promise<string[]> {
-  const rows = await prisma.article.findMany({
-    where: { status: "PUBLISHED", publishedAt: { not: null } },
-    select: { slug: true },
-    orderBy: { publishedAt: "desc" },
-    take: 200,
-  });
-  return rows.map((r) => r.slug);
 }
