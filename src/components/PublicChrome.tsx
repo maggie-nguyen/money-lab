@@ -1,14 +1,14 @@
+"use client";
+
 import { SiteHeader } from "@/components/SiteHeader";
-import { createT } from "@/lib/i18n";
-import { getRequestLocale } from "@/lib/requestLocale";
+import { useT } from "@/components/Providers";
 
 /**
  * Header and footer for public pages: landing, library, and articles.
  * Signed-in app screens use AppShell instead.
  */
-export async function PublicChrome({ children }: { children: React.ReactNode }) {
-  const locale = await getRequestLocale();
-  const t = createT(locale);
+export function PublicChrome({ children }: { children: React.ReactNode }) {
+  const t = useT();
 
   return (
     <div className="min-h-dvh bg-paper">
