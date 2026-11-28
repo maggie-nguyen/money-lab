@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useT } from "@/components/Providers";
 import { BrandLink } from "@/components/BrandLink";
 import { LedgerScene } from "@/components/auth/LedgerScene";
 
@@ -18,6 +21,7 @@ export function SplitAuthShell({
   children: React.ReactNode;
   footer?: React.ReactNode;
 }) {
+  const t = useT();
   return (
     <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <div className="flex min-h-dvh flex-col px-6 py-8 lg:min-h-0 lg:px-10">
@@ -42,13 +46,13 @@ export function SplitAuthShell({
         <div className="mx-auto w-full max-w-sm text-center text-xs text-ink-faint">
           {footer ?? (
             <p>
-              Tiếp tục nghĩa là bạn đồng ý với{" "}
+              {t("authShell.consentPrefix")}{" "}
               <Link href="/" className="underline hover:text-ink-soft">
-                điều khoản sử dụng
+                {t("authShell.terms")}
               </Link>{" "}
-              và{" "}
+              {t("authShell.and")}{" "}
               <Link href="/" className="underline hover:text-ink-soft">
-                chính sách riêng tư
+                {t("authShell.privacy")}
               </Link>
               .
             </p>
@@ -60,10 +64,10 @@ export function SplitAuthShell({
         <LedgerScene uid="ml-panel" className="absolute inset-0 h-full w-full" />
         <div className="absolute inset-x-0 bottom-0 p-10">
           <p className="max-w-md font-display text-2xl leading-snug text-[#f7f2e6]">
-            Học cách quản lý tiền bằng chính những quyết định bạn sẽ gặp ngoài đời.
+            {t("authShell.tagline")}
           </p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[#f7f2e6]/70">
-            {["Ngân sách", "Vay và tín dụng", "Thuế và bảo hiểm", "Đầu tư", "Nhận diện lừa đảo"].map(
+            {t("authShell.topics").split("|").map(
               (topic) => (
                 <span
                   key={topic}

@@ -50,9 +50,11 @@ export const viewport: Viewport = {
  */
 const THEME_BOOT = `try{var t=localStorage.getItem("ml-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getRequestLocale();
+  const t = createT(locale);
   return (
-    <html lang="vi" className={`${serifDisplay.variable} ${bodySans.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${serifDisplay.variable} ${bodySans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
@@ -61,9 +63,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-moss-600 focus:px-3 focus:py-2 focus:text-paper"
         >
-          Skip to content
+          {t("skipToContent")}
         </a>
-        <Providers>{children}</Providers>
+        <Providers locale={locale}>{children}</Providers>
       </body>
     </html>
   );

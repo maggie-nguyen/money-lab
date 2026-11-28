@@ -173,27 +173,22 @@ export async function seedArticlesFromJson(): Promise<void> {
       create: { id: uuidv7(), slug: article.slug, publishedAt, ...common },
       update: common,
     });
-    const tr = article.i18n.vi;
-    if (!tr) continue;
-    await prisma.articleTranslation.upsert({
-      where: { articleId_locale: { articleId: row.id, locale: "vi" } },
-      create: {
-        articleId: row.id,
-        locale: "vi",
+    for (const locale of localeSchema.options) {
+      const tr = article.i18n[locale];
+      if (!tr) continue;
+      const fields = {
         title: tr.title,
         summary: tr.summary,
         seoTitle: tr.seoTitle,
         seoDescription: tr.seoDescription,
         blocks: tr.blocks as unknown as Prisma.InputJsonValue,
-      },
-      update: {
-        title: tr.title,
-        summary: tr.summary,
-        seoTitle: tr.seoTitle,
-        seoDescription: tr.seoDescription,
-        blocks: tr.blocks as unknown as Prisma.InputJsonValue,
-      },
-    });
+      };
+      await prisma.articleTranslation.upsert({
+        where: { articleId_locale: { articleId: row.id, locale } },
+        create: { articleId: row.id, locale, ...fields },
+        update: fields,
+      });
+    }
   }
   console.log(`✔ ${raw.articles.length} psychology articles`);
 }

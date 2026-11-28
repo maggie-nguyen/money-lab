@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_AFTER_LOGIN, loginHref, safeReturnTo, welcomeHref } from "@/lib/returnTo";
+import { DEFAULT_AFTER_LOGIN, loginHref, safeReturnTo } from "@/lib/returnTo";
 
 /**
  * ?next= is a value an attacker can put in a link they send to a student, so
@@ -28,7 +28,7 @@ describe("safeReturnTo", () => {
   it("refuses the auth screens, which would loop", () => {
     expect(safeReturnTo("/login")).toBe(DEFAULT_AFTER_LOGIN);
     expect(safeReturnTo("/signup")).toBe(DEFAULT_AFTER_LOGIN);
-    expect(safeReturnTo("/welcome?next=%2Flogin")).toBe(DEFAULT_AFTER_LOGIN);
+    expect(safeReturnTo("/signup?next=%2Flogin")).toBe(DEFAULT_AFTER_LOGIN);
   });
 });
 
@@ -42,12 +42,5 @@ describe("loginHref", () => {
   it("stays bare when the destination is the default", () => {
     expect(loginHref("/wallet")).toBe("/login");
     expect(loginHref("//evil.example")).toBe("/login");
-  });
-});
-
-describe("welcomeHref", () => {
-  it("passes the destination through onboarding", () => {
-    expect(welcomeHref("/food")).toBe("/welcome?next=%2Ffood");
-    expect(welcomeHref("/wallet")).toBe("/welcome");
   });
 });

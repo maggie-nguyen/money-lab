@@ -15,7 +15,7 @@
 export const RETURN_PARAM = "next";
 export const DEFAULT_AFTER_LOGIN = "/wallet";
 
-const AUTH_PATHS = ["/login", "/signup", "/welcome"];
+const AUTH_PATHS = ["/login", "/signup"];
 
 export function safeReturnTo(raw: string | null | undefined): string {
   if (!raw) return DEFAULT_AFTER_LOGIN;
@@ -31,13 +31,6 @@ export function loginHref(target: string): string {
   const safe = safeReturnTo(target);
   if (safe === DEFAULT_AFTER_LOGIN) return "/login";
   return `/login?${RETURN_PARAM}=${encodeURIComponent(safe)}`;
-}
-
-/** The welcome screen, carrying the destination through to the end of it. */
-export function welcomeHref(target: string): string {
-  const safe = safeReturnTo(target);
-  if (safe === DEFAULT_AFTER_LOGIN) return "/welcome";
-  return `/welcome?${RETURN_PARAM}=${encodeURIComponent(safe)}`;
 }
 
 /**

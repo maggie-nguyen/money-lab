@@ -93,13 +93,6 @@ export default async function LandingPage() {
 
             <div className="relative hidden overflow-hidden rounded-[var(--radius-card)] lg:block lg:h-[34rem]">
               <LedgerScene uid="ml-hero" className="absolute inset-0 h-full w-full" />
-              <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0b2a1e]/85 to-transparent" />
-              <div className="absolute inset-x-0 top-0 p-6">
-                <p className="ledger-label text-[#f0ead9]/70">{t("landing.journey")}</p>
-                <p className="mt-1 max-w-[14rem] font-display text-lg text-[#f0ead9]">
-                  {t("landing.journeyCaption")}
-                </p>
-              </div>
             </div>
           </div>
 

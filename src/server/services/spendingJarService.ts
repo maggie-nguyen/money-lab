@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Locale } from "@/lib/locale";
 import { prisma } from "@/server/db";
 import { parseVnd, vndToString } from "@/server/lib/money";
 
@@ -39,13 +40,22 @@ export interface SpendingJarView {
   updatedAt: string | null;
 }
 
-const DEFAULT_CATEGORIES = [
-  { id: "essential", name: "Thiết yếu" },
-  { id: "food", name: "Căng tin & ăn uống" },
-  { id: "study", name: "Học tập" },
-  { id: "fun", name: "Giải trí & đi chơi" },
-  { id: "savings", name: "Tiết kiệm" },
-];
+const DEFAULT_CATEGORIES: Record<Locale, { id: string; name: string }[]> = {
+  vi: [
+    { id: "essential", name: "Thiết yếu" },
+    { id: "food", name: "Căng tin & ăn uống" },
+    { id: "study", name: "Học tập" },
+    { id: "fun", name: "Giải trí & đi chơi" },
+    { id: "savings", name: "Tiết kiệm" },
+  ],
+  en: [
+    { id: "essential", name: "Essentials" },
+    { id: "food", name: "Canteen & food" },
+    { id: "study", name: "Study" },
+    { id: "fun", name: "Fun & going out" },
+    { id: "savings", name: "Savings" },
+  ],
+};
 
 function warningLevel(spentPct: number): JarCategoryView["warning"] {
   if (spentPct > 100) return "over";
@@ -84,8 +94,8 @@ function buildView(totalBudgetVnd: bigint, categories: JarCategory[], updatedAt:
   };
 }
 
-export function defaultJarPlan(_locale?: "vi", totalBudgetVnd = 3000000n): SpendingJarView {
-  const defs = DEFAULT_CATEGORIES;
+export function defaultJarPlan(locale: Locale = "vi", totalBudgetVnd = 3000000n): SpendingJarView {
+  const defs = DEFAULT_CATEGORIES[locale];
   const perCat = totalBudgetVnd / BigInt(defs.length);
   const categories: JarCategory[] = defs.map((d) => ({
     id: d.id,
@@ -96,9 +106,9 @@ export function defaultJarPlan(_locale?: "vi", totalBudgetVnd = 3000000n): Spend
   return buildView(totalBudgetVnd, categories, null);
 }
 
-export async function getSpendingJar(userId: string, _locale?: "vi"): Promise<SpendingJarView> {
+export async function getSpendingJar(userId: string, locale: Locale = "vi"): Promise<SpendingJarView> {
   const row = await prisma.spendingJarPlan.findUnique({ where: { userId } });
-  if (!row) return defaultJarPlan();
+  if (!row) return defaultJarPlan(locale);
   const categories = jarCategorySchema.array().parse(row.categories);
   return buildView(row.totalBudgetVnd, categories, row.updatedAt);
 }

@@ -1,9 +1,8 @@
 "use client";
 
 /**
- * The auth panel illustration: a topographic "money map" of the MoneyLab
- * journey, drawn in the Sổ Cái style (layered moss, cream contour hairlines,
- * ochre accents).
+ * The backdrop illustration for the landing and auth screens: layered moss
+ * hills with cream contour hairlines, drawn in the Sổ Cái style.
  *
  * Colors are literal rather than themed on purpose. The panel is a single
  * constant artwork the way a photograph would be, so it reads the same on the
@@ -14,7 +13,7 @@ import { useT } from "@/components/Providers";
 
 export function LedgerScene({
   className,
-  /** Crop window into the artwork. The banner variant frames the middle of the route. */
+  /** Crop window into the artwork. The banner variant frames the middle band. */
   viewBox = "0 0 900 1200",
   /**
    * Namespace for the gradient ids. Two scenes on one page must not share them:
@@ -117,39 +116,6 @@ export function LedgerScene({
       <Grove y={800} scale={0.95} xs={[62, 148, 246, 738, 828]} tone="#1f573f" />
       <Grove y={1000} scale={1.2} xs={[54, 806, 872]} tone="#164231" />
 
-      {/* The path: one continuous route from today up to the summit */}
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path
-          d="M496,1210 C496,1108 366,1058 366,928 C366,846 516,834 536,760 C554,690 466,664 476,600 C486,540 596,528 640,474"
-          stroke="#e8dfc7"
-          strokeWidth="26"
-        />
-        <path
-          d="M496,1210 C496,1108 366,1058 366,928 C366,846 516,834 536,760 C554,690 466,664 476,600 C486,540 596,528 640,474"
-          stroke="#b8ab8c"
-          strokeWidth="2"
-          strokeDasharray="10 14"
-        />
-      </g>
-
-      {/* Milestones along the route */}
-      <g>
-        <House x={272} y={920} />
-        <Marker x={366} y={928} />
-        <Label x={82} y={898} text={t("art.ledger.budget")} />
-
-        <Shop x={620} y={772} />
-        <Marker x={536} y={760} />
-        <Label x={596} y={840} text={t("art.ledger.business")} />
-
-        <Bank x={388} y={604} />
-        <Marker x={476} y={600} />
-        <Label x={288} y={668} text={t("art.ledger.invest")} />
-
-        <Summit x={640} y={474} />
-        <Label x={698} y={434} text={t("art.ledger.freedom")} />
-      </g>
-
       {/* Keeps the caption text legible over the artwork */}
       <rect y="900" width="900" height="300" fill={`url(#${scrim})`} />
     </svg>
@@ -187,96 +153,6 @@ function Grove({ y, scale, xs, tone }: { y: number; scale: number; xs: number[];
           </g>
         );
       })}
-    </g>
-  );
-}
-
-/** The hairline ring where the route touches a milestone. */
-function Marker({ x, y }: { x: number; y: number }) {
-  return (
-    <g>
-      <circle cx={x} cy={y} r="13" fill="#0f3325" fillOpacity="0.5" />
-      <circle cx={x} cy={y} r="13" fill="none" stroke="#e8dfc7" strokeWidth="2" />
-      <circle cx={x} cy={y} r="4.5" fill="#e3b45f" />
-    </g>
-  );
-}
-
-function Label({ x, y, text }: { x: number; y: number; text: string }) {
-  return (
-    <text
-      x={x}
-      y={y}
-      fill="#f0ead9"
-      fillOpacity="0.86"
-      fontSize="21"
-      fontWeight="600"
-      letterSpacing="0.02em"
-      fontFamily="var(--font-sans)"
-    >
-      {text}
-    </text>
-  );
-}
-
-/** Milestone one: the household ledger. */
-function House({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <ellipse cx="0" cy="4" rx="52" ry="9" fill="#0f3325" fillOpacity="0.35" />
-      <rect x="-38" y="-42" width="76" height="42" fill="#f3ece0" />
-      <path d="M-48,-42 L0,-78 L48,-42 Z" fill="#c98a3c" />
-      <rect x="-11" y="-24" width="22" height="24" fill="#2c7454" />
-      <rect x="-31" y="-34" width="14" height="12" fill="#8fb9a2" />
-      <rect x="17" y="-34" width="14" height="12" fill="#8fb9a2" />
-      <rect x="22" y="-84" width="10" height="22" fill="#c98a3c" />
-    </g>
-  );
-}
-
-/** Milestone two: the small business. */
-function Shop({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <ellipse cx="0" cy="4" rx="48" ry="8" fill="#0f3325" fillOpacity="0.35" />
-      <rect x="-36" y="-46" width="72" height="46" fill="#f3ece0" />
-      <rect x="-36" y="-62" width="72" height="16" fill="#c98a3c" />
-      <g fill="#f3ece0" fillOpacity="0.65">
-        <rect x="-30" y="-62" width="12" height="16" />
-        <rect x="-6" y="-62" width="12" height="16" />
-        <rect x="18" y="-62" width="12" height="16" />
-      </g>
-      <rect x="-26" y="-34" width="24" height="20" fill="#8fb9a2" />
-      <rect x="6" y="-30" width="22" height="30" fill="#2c7454" />
-    </g>
-  );
-}
-
-/** Milestone three: the market, drawn as the classic pedimented hall. */
-function Bank({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <ellipse cx="0" cy="4" rx="52" ry="8" fill="#0f3325" fillOpacity="0.35" />
-      <rect x="-44" y="-8" width="88" height="8" fill="#e0d7c3" />
-      <rect x="-38" y="-44" width="76" height="36" fill="#f3ece0" />
-      <g fill="#cfc4ab">
-        <rect x="-30" y="-44" width="9" height="36" />
-        <rect x="-13" y="-44" width="9" height="36" />
-        <rect x="4" y="-44" width="9" height="36" />
-        <rect x="21" y="-44" width="9" height="36" />
-      </g>
-      <path d="M-46,-44 L0,-72 L46,-44 Z" fill="#c98a3c" />
-    </g>
-  );
-}
-
-/** The summit flag the whole route climbs toward. */
-function Summit({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <ellipse cx="0" cy="2" rx="26" ry="6" fill="#0f3325" fillOpacity="0.35" />
-      <rect x="-2" y="-62" width="4" height="64" fill="#e8dfc7" />
-      <path d="M2,-62 L48,-48 L2,-34 Z" fill="#e3b45f" />
     </g>
   );
 }

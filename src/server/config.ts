@@ -13,7 +13,6 @@ const envSchema = z
     .url()
     .optional()
     .default("https://www.googleapis.com/oauth2/v3/certs"),
-  RESEND_API_KEY: z.string().optional().default(""),
   // Log level for the pino logger. Anything the platform captures from stdout.
   LOG_LEVEL: z
     .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])

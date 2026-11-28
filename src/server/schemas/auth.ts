@@ -37,13 +37,3 @@ export const logoutSchema = z.object({
   allDevices: z.boolean().optional(),
 });
 
-export const verifyEmailSchema = z.object({ token: z.string().min(10).max(512) });
-
-export const forgotPasswordSchema = z.object({
-  email: z.string().trim().toLowerCase().email().max(254),
-});
-
-export const resetPasswordSchema = z.object({
-  token: z.string().min(10).max(512),
-  newPassword: passwordSchema,
-});

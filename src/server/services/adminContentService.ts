@@ -19,7 +19,7 @@ import {
 
 // ── Shared authoring shapes ──────────────────────────────────────────────────
 
-const localeKey = z.literal("vi");
+const localeKey = z.enum(["vi", "en"]);
 /** i18n record; `vi` mandatory on create (product default locale). */
 const i18nOf = <S extends z.ZodTypeAny>(schema: S) =>
   z.record(localeKey, schema).refine((r) => r.vi !== undefined, { message: "i18n.vi is required" });

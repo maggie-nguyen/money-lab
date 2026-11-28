@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandLink } from "@/components/BrandLink";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PublicNavAuth } from "@/components/PublicNavAuth";
 import { useT } from "@/components/Providers";
 import { cx } from "@/components/ui";
@@ -43,6 +44,7 @@ export function SiteHeader() {
           </nav>
         </div>
         <nav className="flex shrink-0 items-center gap-3 text-sm sm:gap-4">
+          <LanguageSwitcher />
           <PublicNavAuth />
         </nav>
       </div>

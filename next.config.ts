@@ -47,6 +47,21 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
+  // Vietnamese slugs were retired on 2026-08-30; old shared links still land somewhere useful.
+  async redirects() {
+    return [
+      { source: "/ban-do/them-quan", destination: "/food/add", permanent: true },
+      { source: "/ban-do/:path*", destination: "/food/:path*", permanent: true },
+      { source: "/vi-cua-toi/chia-vi", destination: "/wallet/budget", permanent: true },
+      { source: "/vi-cua-toi/thu-thach", destination: "/wallet/challenges", permanent: true },
+      { source: "/vi-cua-toi/cuoc-song", destination: "/wallet/life", permanent: true },
+      { source: "/vi-cua-toi/hieu-minh", destination: "/wallet/mind", permanent: true },
+      { source: "/vi-cua-toi", destination: "/wallet", permanent: true },
+      { source: "/challenges", destination: "/wallet/challenges", permanent: false },
+      { source: "/welcome", destination: "/wallet", permanent: false },
+      { source: "/verify/:code", destination: "/", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -3,7 +3,7 @@ import { withApi, parseBody, parseQuery } from "@/server/http";
 import { createFoodReview, foodReviewBodySchema, getFoodSpot } from "@/server/services/foodMapService";
 import { AppError } from "@/server/lib/errors";
 
-const q = z.object({ locale: z.literal("vi").default("vi") });
+const q = z.object({ locale: z.enum(["vi", "en"]).default("vi") });
 
 export const GET = withApi({ auth: "optional", rateLimit: "read" }, async (ctx) => {
   const locale = parseQuery(ctx, q).locale ?? "vi";

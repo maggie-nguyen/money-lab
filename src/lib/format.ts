@@ -4,7 +4,7 @@
  */
 
 import type { Locale } from "@/lib/types";
-import { DEFAULT_LOCALE } from "@/lib/locale";
+import { DEFAULT_LOCALE, getClientLocale } from "@/lib/locale";
 import { createT } from "@/lib/i18n";
 
 const VN_GROUP = /\B(?=(\d{3})+(?!\d))/g;
@@ -108,8 +108,10 @@ const VN_MONTHS = [
   "tháng 7", "tháng 8", "tháng 9", "tháng 10", "tháng 11", "tháng 12",
 ];
 const VN_WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const EN_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-/** "2026-08-14T…" → localized calendar date (Asia/Ho_Chi_Minh). */
+/** "2026-08-14T…" → localized calendar date (Asia/Ho_Chi_Minh). Defaults to the UI locale. */
 export function formatDate(
   iso: string | null | undefined,
   opts?: { weekday?: boolean; locale?: Locale },
@@ -118,6 +120,10 @@ export function formatDate(
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "-";
   const vn = new Date(d.getTime() + 7 * 3600 * 1000);
+  if ((opts?.locale ?? getClientLocale()) === "en") {
+    const base = `${EN_MONTHS[vn.getUTCMonth()]} ${vn.getUTCDate()}, ${vn.getUTCFullYear()}`;
+    return opts?.weekday ? `${EN_WEEKDAYS[vn.getUTCDay()]}, ${base}` : base;
+  }
   const base = `${vn.getUTCDate()} ${VN_MONTHS[vn.getUTCMonth()]}, ${vn.getUTCFullYear()}`;
   return opts?.weekday ? `${VN_WEEKDAYS[vn.getUTCDay()]}, ${base}` : base;
 }

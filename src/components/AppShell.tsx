@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, useT } from "@/components/Providers";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { BrandLink } from "@/components/BrandLink";
 import { signOut } from "@/lib/signOut";
 import { Button, Chip, cx } from "@/components/ui";
@@ -144,7 +145,8 @@ function AccountMenu() {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const t = useT();
-  const nav = [...mainNavItems(t), { href: "/profile", label: t("nav.account") }] as const;
+  // Profile and settings live in the avatar menu, so the tab bar holds only the product areas.
+  const nav = mainNavItems(t);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -173,6 +175,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="hidden lg:block">
               <StreakAndCoins />
             </div>
+            <LanguageSwitcher />
             <ThemeToggle />
             <AccountMenu />
           </div>
@@ -185,7 +188,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-rule bg-paper-raised md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-rule bg-paper-raised md:hidden"
         aria-label={t("nav.main")}
       >
         {nav.map((item) => {

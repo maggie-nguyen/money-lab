@@ -68,6 +68,67 @@
               "text": "Nội dung được tổng hợp dựa trên nền tảng nghiên cứu về Tài chính hành vi (Behavioral Finance) và Tâm lý học Tài chính (Financial Psychology), được kiểm duyệt chuyên môn bởi Devon Frye (Psychology Today), đồng thời tích hợp nghiên cứu về thiên lệch nhận thức và heuristics của Daniel Kahneman và Amos Tversky."
             }
           ]
+        },
+        "en": {
+          "title": "Financial Psychology: How We Really Spend Money Every Day",
+          "summary": "Behind every expense isn't just math, but emotions, beliefs, and mental shortcuts quietly shaping our daily money decisions.",
+          "seoTitle": "Financial Psychology: How We Spend Money",
+          "seoDescription": "Discover how emotions, beliefs, and mental shortcuts shape our everyday spending choices.",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Have you ever wondered why, with the exact same amount of money, some days we count every single coin, while other days we don't hesitate to splurge on concert tickets or branded items in a heartbeat? We often assume that managing money is just about dry math, adding and subtracting numbers at the end of the day. But deep down, our emotions and mindset are what quietly drive every purchase and money transfer."
+            },
+            {
+              "type": "HEADING",
+              "text": "Do we really spend money rationally?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Traditional economics often assumes people are always rational and make the best decisions for their wallets. But is reality truly that straightforward?"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Starting in the 1970s, researchers Daniel Kahneman and Amos Tversky—pioneers of Behavioral Economics—completely flipped that assumption. Their research revealed a harsher reality: our real-world decisions are rarely based on perfect calculations. Instead, we are constantly swayed by limited information, spur-of-the-moment emotions, and mental shortcuts (heuristics)—quick reflexes the brain automatically uses to save mental energy."
+            },
+            {
+              "type": "HEADING",
+              "text": "What is Financial Psychology?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Alongside behavioral economics, the field of Financial Psychology explores how cognitive, social, and emotional factors directly shape a person's relationship with money."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Opening your wallet or sending a bank transfer isn't just a commercial transaction; at its core, it's an emotional response. Feelings like joy, stress, anxiety, and personal expectations are all key drivers behind how we spend."
+            },
+            {
+              "type": "HEADING",
+              "text": "Why do young people need to understand their money psychology?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "As we start managing our own money, we face countless spending choices every day. When we don't understand how our emotions work, it's easy to wonder why the money in our bank account seems to vanish so quickly."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Recognizing the mindset behind your spending isn't about blaming yourself or being overly strict. The main goal is to name your emotions accurately, helping you take back control of your cash flow in a sustainable way."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "To do that, understanding how psychology and emotions shape financial choices is essential. Join us as we explore the mental traps quietly influencing teen spending habits in this article series."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "INFO",
+              "title": "References",
+              "text": "Synthesized from research in Behavioral Finance and Financial Psychology, fact-checked by Devon Frye (Psychology Today), and incorporating studies on cognitive biases and heuristics by Daniel Kahneman and Amos Tversky."
+            }
+          ]
         }
       }
     },
@@ -116,6 +177,47 @@
             {
               "type": "PARAGRAPH",
               "text": "Nhận ra mình thuộc nhóm nào không có nghĩa là xấu. Đó là bước đầu để chọn cách chi khác ,  chứ không phải cắt hết mọi thứ vui."
+            }
+          ]
+        },
+        "en": {
+          "title": "Youth Spending Psychology: Why Does Money Disappear?",
+          "summary": "With the same allowance, some manage to save while others run out by mid-month—and it's usually not about having less.",
+          "seoTitle": "Teen Spending Psychology",
+          "seoDescription": "Understand why your allowance runs out so fast—it's not always about spending too much.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "Money doesn't just go to big purchases",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Most high schoolers' allowance disappears into little things: bubble tea, snacks, game top-ups, or impulse online shopping during flash sales. Each one seems harmless on its own, but added up over a month, it turns into a scary total."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "TIP",
+              "title": "Try this out",
+              "text": "Open your banking app or e-wallet and check the last 7 days of transactions. Label each one as a need or a want."
+            },
+            {
+              "type": "HEADING",
+              "text": "Three things controlling your wallet",
+              "level": 2
+            },
+            {
+              "type": "LIST",
+              "ordered": true,
+              "items": [
+                "Emotions: stressed, sad, or overly excited → spending to cope",
+                "Peer pressure: fear of missing out, shy to say no when invited",
+                "Habits: scanning QR codes hurts much less than handing over cash"
+              ]
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Realizing which group you fit into isn't a bad thing. It's the first step to spending differently—not cutting out all the fun."
             }
           ]
         }
@@ -168,6 +270,47 @@
               ]
             }
           ]
+        },
+        "en": {
+          "title": "FOMO and Social Media Spending Pressure",
+          "summary": "Friends' stories, TikTok trends, flash sales—money flies out before you even get a chance to think.",
+          "seoTitle": "FOMO and Student Spending",
+          "seoDescription": "How social media drives you to spend more and what you can do to take off the pressure.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "What is FOMO?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "FOMO (Fear Of Missing Out) is the fear of being left behind. On TikTok and Instagram, you see friends hitting cafes, going to concerts, or showing off new clothes. Your brain knows it's just a highlight reel, but your emotions still want to keep up."
+            },
+            {
+              "type": "EXAMPLE",
+              "title": "A familiar scene",
+              "text": "Your group chat invites you for bubble tea after school. You're not thirsty or hungry, but you don't want to sit home alone. Result: 35k for your third cup of the week."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "INFO",
+              "text": "You don't have to say no to everything. The goal is to choose when to join in, not join in every single time."
+            },
+            {
+              "type": "HEADING",
+              "text": "Three ways to curb spending FOMO",
+              "level": 2
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Set a weekend hang-out spending cap before Friday",
+                "Suggest free activities: taking a walk, playing sports at school",
+                "Mute shopping and flash sale notifications for a week to see if you miss anything"
+              ]
+            }
+          ]
         }
       }
     },
@@ -205,6 +348,37 @@
                 "Đi bộ 15 phút thay vì mở app shop",
                 "Gọi cho một người bạn thay vì thêm vào giỏ",
                 "Ghi 1 câu: mình đang cảm thấy gì trước khi mua"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Stress Shopping: When Does It Become a Problem?",
+          "summary": "Retail therapy isn't bad on its own, but when it becomes a routine, your wallet feels the pain first.",
+          "seoTitle": "Retail Therapy and Students",
+          "seoDescription": "Spot emotional shopping triggers and discover cheaper ways to destress.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "Shopping for fun vs. shopping to escape",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "After a stressful exam, grabbing a snack or a cute little item can give you a quick lift. The trouble starts when that becomes your only way to deal with feelings—and you lose track of how many times you've tapped to pay."
+            },
+            {
+              "type": "KEY_TERM",
+              "term": "Retail therapy",
+              "definition": "Shopping to boost your mood. It might help in the short term, but long term it can pile up emotional debt and empty your wallet."
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Take a 15-minute walk instead of opening a shopping app",
+                "Call a friend instead of adding items to your cart",
+                "Write down one sentence: what am I feeling right before I buy this?"
               ]
             }
           ]
@@ -249,6 +423,38 @@
               ]
             }
           ]
+        },
+        "en": {
+          "title": "Credit Cards & Installments: Why Do You Spend More?",
+          "summary": "Swiping doesn't hurt like handing over cash—your brain is playing tricks on you.",
+          "seoTitle": "Credit Cards and Students",
+          "seoDescription": "Understand the cashless spending effect before using cards or e-wallets.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "Cash vs. cashless effect",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "When you pay with cash, you physically feel your wallet getting thinner. Swiping a card or choosing 0% installment delays that sting—you get the fun now and feel the pain later. Many high schoolers use secondary cards from parents or linked e-wallets without tracking the monthly total."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "WARNING",
+              "title": "Watch out for installments",
+              "text": "0% interest doesn't mean free money. Hidden fees, overspending because payments are delayed, and debt stacking up are very real risks, even for young people."
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Ask your parents about spending limits and ground rules for card use",
+                "Log every transaction in the Jar Budgeting app",
+                "Wait 24 hours before buying anything over 100k VND with a card"
+              ]
+            }
+          ]
         }
       }
     },
@@ -283,6 +489,33 @@
               "type": "CALLOUT",
               "variant": "TIP",
               "text": "Hỏi: \"Mình sẽ nhớ khoản này sau 1 tháng không?\" Nếu không ,  có thể bỏ qua."
+            }
+          ]
+        },
+        "en": {
+          "title": "YOLO and Spending: Living in the Present the Right Way",
+          "summary": "\"You only live once\" is true—but how do you live if you run out of cash mid-month?",
+          "seoTitle": "YOLO and Allowance",
+          "seoDescription": "Balance making memories with your future while you're still in school.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "YOLO doesn't mean blowing through everything",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "High school is the time for great memories—concerts, squad hangouts, trying new spots. But the toxic version of YOLO is using it as an excuse to buy everything, only to borrow cash from friends by mid-month."
+            },
+            {
+              "type": "EXAMPLE",
+              "title": "A healthy way to YOLO",
+              "text": "Pick 1–2 experiences a month you truly care about (like a concert or a trip). For the rest: eat street food near school, try a no-bubble-tea challenge, and save up for those special moments."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "TIP",
+              "text": "Ask yourself: \"Will I even remember this purchase in a month?\" If not, you can safely skip it."
             }
           ]
         }

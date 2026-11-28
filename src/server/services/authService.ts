@@ -8,7 +8,6 @@ import {
   AppError,
   conflict,
   forbidden,
-  gone,
   unauthenticated,
 } from "@/server/lib/errors";
 import {
@@ -16,21 +15,13 @@ import {
   ACCESS_TOKEN_TTL_SEC,
   REFRESH_TOKEN_TTL_SEC,
 } from "@/server/auth/jwt";
-import { sendEmail } from "@/server/lib/email";
 import type { Clock } from "@/server/lib/time";
 import type { User } from "@prisma/client";
-import { createT } from "@/lib/i18n";
-import { parseLocale, DEFAULT_LOCALE } from "@/lib/locale";
-import type { Locale } from "@/lib/types";
 
 // argon2id params - doc 01 stack table
 const ARGON_OPTS = { memoryCost: 19456, timeCost: 2, parallelism: 1 };
 
 const sha256 = (s: string): string => createHash("sha256").update(s).digest("hex");
-
-function userLocale(pref: string | null | undefined): Locale {
-  return parseLocale(pref) ?? DEFAULT_LOCALE;
-}
 
 export interface TokenPair {
   accessToken: string;
@@ -110,7 +101,6 @@ export async function signup(
     },
   });
   await ensureStats(user.id);
-  await sendVerificationEmail(user.id, now());
   const tokens = await issueTokens(user, now(), meta.userAgent, meta.ip);
   return { user: toMeDto(user), ...tokens };
 }
@@ -263,80 +253,4 @@ export async function logout(
       });
     }
   }
-}
-
-async function createEmailToken(
-  userId: string,
-  purpose: "verify" | "reset",
-  ttlMs: number,
-  now: Date,
-): Promise<string> {
-  const raw = randomBytes(32).toString("base64url");
-  await prisma.emailToken.create({
-    data: {
-      id: uuidv7(),
-      userId,
-      purpose,
-      tokenHash: sha256(raw),
-      expiresAt: new Date(now.getTime() + ttlMs),
-    },
-  });
-  return raw;
-}
-
-export async function sendVerificationEmail(userId: string, now: Date): Promise<void> {
-  const user = await prisma.user.findUnique({ where: { id: userId } });
-  if (!user?.email || user.emailVerifiedAt) return;
-  const token = await createEmailToken(userId, "verify", 7 * 24 * 3600 * 1000, now);
-  const t = createT(userLocale(user.localePref));
-  const url = `${env().APP_ORIGIN}/verify-email?token=${token}`;
-  await sendEmail(
-    user.email,
-    t("auth.email.verifySubject"),
-    t("auth.email.verifyBody", { name: user.displayName, url }),
-  );
-}
-
-export async function verifyEmail(input: { token: string }, now: Clock): Promise<void> {
-  const row = await prisma.emailToken.findUnique({ where: { tokenHash: sha256(input.token) } });
-  if (!row || row.purpose !== "verify" || row.usedAt || row.expiresAt < now()) {
-    throw gone("Verification link expired or invalid");
-  }
-  await prisma.$transaction([
-    prisma.emailToken.update({ where: { id: row.id }, data: { usedAt: now() } }),
-    prisma.user.update({ where: { id: row.userId }, data: { emailVerifiedAt: now() } }),
-  ]);
-}
-
-export async function forgotPassword(input: { email: string }, now: Clock): Promise<void> {
-  const user = await prisma.user.findFirst({
-    where: { email: { equals: input.email.toLowerCase().trim(), mode: "insensitive" } },
-  });
-  if (!user?.email) return; // no enumeration - always 204
-  const token = await createEmailToken(user.id, "reset", 3600 * 1000, now());
-  const t = createT(userLocale(user.localePref));
-  const url = `${env().APP_ORIGIN}/reset-password?token=${token}`;
-  await sendEmail(user.email, t("auth.email.resetSubject"), t("auth.email.resetBody", { url }));
-}
-
-export async function resetPassword(
-  input: { token: string; newPassword: string },
-  now: Clock,
-): Promise<void> {
-  const row = await prisma.emailToken.findUnique({ where: { tokenHash: sha256(input.token) } });
-  if (!row || row.purpose !== "reset" || row.usedAt || row.expiresAt < now()) {
-    throw gone("Reset link expired or invalid");
-  }
-  await prisma.$transaction([
-    prisma.emailToken.update({ where: { id: row.id }, data: { usedAt: now() } }),
-    prisma.user.update({
-      where: { id: row.userId },
-      data: { passwordHash: await argonHash(input.newPassword, ARGON_OPTS) },
-    }),
-    // Revoke all sessions after a reset (doc 03 §1.11)
-    prisma.refreshToken.updateMany({
-      where: { userId: row.userId, revokedAt: null },
-      data: { revokedAt: now() },
-    }),
-  ]);
 }

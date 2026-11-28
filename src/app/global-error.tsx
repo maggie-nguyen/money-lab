@@ -1,5 +1,8 @@
 "use client";
 
+import { createT } from "@/lib/i18n";
+import { DEFAULT_LOCALE, readLocaleCookie } from "@/lib/locale";
+
 /**
  * The last resort: an error thrown by the root layout itself, where error.tsx
  * cannot help because the layout that would wrap it is the thing that failed.
@@ -13,8 +16,11 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  // Providers are gone with the failed layout, so read the locale cookie directly.
+  const locale = readLocaleCookie() ?? DEFAULT_LOCALE;
+  const t = createT(locale);
   return (
-    <html lang="vi">
+    <html lang={locale}>
       <body
         style={{
           margin: 0,
@@ -32,11 +38,11 @@ export default function GlobalError({
         }}
       >
         <p style={{ margin: 0, fontSize: "0.75rem", letterSpacing: "0.08em", textTransform: "uppercase", opacity: 0.6 }}>
-          Sự cố
+          {t("error.label")}
         </p>
-        <h1 style={{ margin: 0, fontSize: "1.75rem", fontWeight: 600 }}>Ứng dụng không tải được</h1>
+        <h1 style={{ margin: 0, fontSize: "1.75rem", fontWeight: 600 }}>{t("error.appTitle")}</h1>
         <p style={{ margin: 0, maxWidth: "30rem", fontSize: "0.875rem", opacity: 0.75 }}>
-          Bạn có thể thử lại. Nếu vẫn lỗi, gửi mã sự cố bên dưới cho đội hỗ trợ.
+          {t("error.body")}
         </p>
         {error.digest && (
           <code style={{ fontSize: "0.75rem", opacity: 0.6, fontVariantNumeric: "tabular-nums" }}>
@@ -56,7 +62,7 @@ export default function GlobalError({
             cursor: "pointer",
           }}
         >
-          Thử lại
+          {t("error.retry")}
         </button>
       </body>
     </html>

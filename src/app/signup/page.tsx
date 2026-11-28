@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { session, ApiError } from "@/lib/api";
 import { useSession, useT } from "@/components/Providers";
-import { readReturnTo, welcomeHref } from "@/lib/returnTo";
+import { readReturnTo } from "@/lib/returnTo";
 import { Button, Field, Input, Select, Alert } from "@/components/ui";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { SplitAuthShell } from "../SplitAuthShell";
@@ -42,7 +42,7 @@ export default function SignupPage() {
         birthYear: birthYear ? Number(birthYear) : undefined,
         province: province || undefined,
       });
-      router.replace(welcomeHref(readReturnTo()));
+      router.replace(readReturnTo());
     } catch (err) {
       if (err instanceof ApiError) {
         const fe = err.fieldErrors();

@@ -2,11 +2,10 @@
 
 /**
  * The learner ledger (doc 10 scope): stats, level and XP progress, streak,
- * badges, certificates and recent XP activity.
+ * badges and recent XP activity.
  */
 
 import * as React from "react";
-import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useMe, useStats, useT } from "@/components/Providers";
@@ -25,7 +24,7 @@ import {
   StatRows,
 } from "@/components/ui";
 import { formatDate } from "@/lib/format";
-import type { BadgeView, CertificateView } from "@/lib/types";
+import type { BadgeView } from "@/lib/types";
 
 interface LedgerEntry {
   delta: number;
@@ -74,47 +73,6 @@ function BadgeGrid({ badges }: { badges: BadgeView[] }) {
                 </p>
               )
             )}
-          </CardBody>
-        </Card>
-      ))}
-    </div>
-  );
-}
-
-function CertificateList({ certificates }: { certificates: CertificateView[] }) {
-  const t = useT();
-  if (certificates.length === 0) {
-    return (
-      <EmptyState
-        title={t("profile.certsEmptyTitle")}
-        description={t("profile.certsEmptyDescription")}
-        action={
-          <Link href="/library" className="text-sm font-medium text-moss-400 underline underline-offset-2">
-            {t("profile.certsBrowseLibrary")}
-          </Link>
-        }
-      />
-    );
-  }
-  return (
-    <div className="space-y-3">
-      {certificates.map((c) => (
-        <Card key={c.id}>
-          <CardBody className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="text-sm font-semibold">{c.courseTitle}</h3>
-              <p className="mt-0.5 text-xs text-ink-faint">
-                {t("profile.certIssued", { date: formatDate(c.issuedAt), code: c.code })}
-              </p>
-            </div>
-            <a
-              href={c.shareUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm font-medium text-moss-400 underline underline-offset-2"
-            >
-              {t("profile.viewCert")}
-            </a>
           </CardBody>
         </Card>
       ))}
@@ -181,10 +139,6 @@ export default function ProfilePage() {
     queryKey: ["me", "badges"],
     queryFn: () => api.get<BadgeView[]>("/me/badges"),
   });
-  const certificatesQuery = useQuery({
-    queryKey: ["me", "certificates"],
-    queryFn: () => api.get<CertificateView[]>("/me/certificates"),
-  });
 
   if (!me || !stats) {
     return (
@@ -209,7 +163,6 @@ export default function ProfilePage() {
           { label: t("profile.levelLabel"), value: stats.level },
           { label: t("profile.totalXp"), value: stats.xpTotal },
           { label: t("stats.coinsTitle"), value: stats.coins },
-          { label: t("profile.streakLabel"), value: stats.streakCurrent, hint: t("common.dayUnit") },
         ]}
       />
 
@@ -238,8 +191,6 @@ export default function ProfilePage() {
           items={[
             { label: t("profile.holding"), value: stats.streakCurrent, hint: t("common.dayUnit") },
             { label: t("profile.longest"), value: stats.streakLongest, hint: t("common.dayUnit") },
-            { label: t("profile.freezesLeft"), value: stats.streakFreezes },
-            { label: t("profile.lessonsCompleted"), value: stats.lessonsCompleted },
           ]}
         />
       </section>
@@ -256,20 +207,6 @@ export default function ProfilePage() {
           <ErrorPanel error={badgesQuery.error} onRetry={() => badgesQuery.refetch()} />
         ) : (
           <BadgeGrid badges={badgesQuery.data ?? []} />
-        )}
-      </section>
-
-      <section>
-        <SectionTitle>{t("profile.certsTitle")}</SectionTitle>
-        {certificatesQuery.isLoading ? (
-          <div className="space-y-2" aria-busy="true">
-            <Skeleton className="h-16 w-full" />
-            <Skeleton className="h-16 w-full" />
-          </div>
-        ) : certificatesQuery.isError ? (
-          <ErrorPanel error={certificatesQuery.error} onRetry={() => certificatesQuery.refetch()} />
-        ) : (
-          <CertificateList certificates={certificatesQuery.data ?? []} />
         )}
       </section>
 

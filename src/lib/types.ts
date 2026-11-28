@@ -44,29 +44,10 @@ export interface Stats {
   simsCompleted: number;
 }
 
-export interface DailyQuest {
-  id: string;
-  questDate: string;
-  code: string;
-  title: string;
-  targetInt: number;
-  progressInt: number;
-  completedAt: string | null;
-  xpReward: number;
-  coinReward: number;
-}
-
-/** GET /me/quests/today */
-export interface QuestsToday {
-  questDate: string;
-  quests: DailyQuest[];
-}
-
 export interface Bootstrap {
   user: Me;
   stats: Stats;
   featureFlags: Record<string, boolean>;
-  dailyQuests: DailyQuest[];
   unreadBadges: Array<{ code: string; title: string }>;
 }
 
@@ -239,7 +220,6 @@ export interface Awards {
   xp: number;
   coins: number;
   badges: Array<{ code: string; title: string }>;
-  questProgress: Array<{ code: string; progressInt: number; targetInt: number; completed: boolean }>;
   streak: { current: number; extendedToday: boolean };
   levelUp: { from: number; to: number } | null;
 }
@@ -283,15 +263,6 @@ export interface ShopItem {
 export interface ShopView {
   coins: number;
   items: ShopItem[];
-}
-
-export interface CertificateView {
-  id: string;
-  code: string;
-  courseTitle: string;
-  issuedAt: string;
-  status: string;
-  shareUrl: string;
 }
 
 export interface Paginated<T> {

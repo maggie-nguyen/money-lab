@@ -72,7 +72,6 @@ const NOT_FOUND_LABELS: Record<string, string> = {
   Article: "bài viết",
   Translation: "bản dịch",
   User: "tài khoản",
-  Certificate: "chứng chỉ",
   Survey: "khảo sát",
   Thread: "cuộc trò chuyện",
   "Shop item": "vật phẩm",

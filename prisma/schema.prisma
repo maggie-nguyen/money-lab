@@ -107,16 +107,6 @@ enum SurveyQuestionType {
   FREE_TEXT
 }
 
-enum CertStatus {
-  ACTIVE
-  REVOKED
-}
-
-enum EmailTokenPurpose {
-  verify
-  reset
-}
-
 // ── Identity & auth ──────────────────────────────────────────────────────────
 
 model User {
@@ -139,12 +129,10 @@ model User {
 
   oauthAccounts   OauthAccount[]
   refreshTokens   RefreshToken[]
-  emailTokens     EmailToken[]
   xpLedger        XpLedger[]
   coinLedger      CoinLedger[]
   stats           UserStats?
   badges          UserBadge[]
-  dailyQuests     DailyQuest[]
   feedback        Feedback[]
   surveyResponses SurveyResponse[]
   spendingJar     SpendingJarPlan?
@@ -182,19 +170,6 @@ model RefreshToken {
 
   @@index([userId, familyId])
   @@map("refresh_token")
-}
-
-model EmailToken {
-  id        String            @id
-  userId    String
-  purpose   EmailTokenPurpose
-  tokenHash String            @unique
-  expiresAt DateTime
-  usedAt    DateTime?
-  createdAt DateTime          @default(now())
-  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@map("email_token")
 }
 
 model IdempotencyKey {
@@ -390,21 +365,6 @@ model UserBadge {
   @@map("user_badge")
 }
 
-model DailyQuest {
-  id          String    @id
-  userId      String
-  questDate   String
-  code        String
-  targetInt   Int
-  progressInt Int       @default(0)
-  completedAt DateTime?
-  xpReward    Int
-  coinReward  Int
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, questDate, code])
-  @@map("daily_quest")
-}
 
 
 
@@ -503,7 +463,7 @@ model DailyStat {
   @@map("daily_stat")
 }
 
-// ── Certificates, audit, ops ─────────────────────────────────────────────────
+// ── Audit, ops ─────────────────────────────────────────────────
 
 
 model AuditLog {

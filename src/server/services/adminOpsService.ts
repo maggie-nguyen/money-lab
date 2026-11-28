@@ -8,7 +8,7 @@ import { resetFlagCache, FLAG_DEFAULTS } from "@/server/lib/flags";
 import { levelForXp } from "@/server/services/gamificationService";
 import { pageOf, writeAudit, type AdminActor } from "@/server/services/adminCommon";
 
-// Admin operations - users, feedback, surveys, flags, audit log, certificates,
+// Admin operations - users, feedback, surveys, flags, audit log,
 // gamification adjustments, media uploads (doc 03 §14.2–14.6).
 
 function parse<S extends z.ZodTypeAny>(schema: S, body: unknown): z.output<S> {

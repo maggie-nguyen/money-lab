@@ -22,31 +22,34 @@ describe("createT", () => {
   });
 });
 
-describe("quest title maps", () => {
-  it("serializes quests with Vietnamese titles", async () => {
-    const { QUEST_TITLES_VI, serializeQuest } = await import("@/server/services/gamificationService");
-    const sample = serializeQuest(
-      {
-        id: "q1",
-        code: "q_complete_lesson",
-        questDate: "2026-08-17",
-        targetInt: 1,
-        progressInt: 0,
-        completedAt: null,
-        xpReward: 15,
-        coinReward: 5,
-      },
-      "vi",
-    );
-    expect(sample.title).toBe(QUEST_TITLES_VI.q_complete_lesson);
+describe("locale helpers", () => {
+  it("parses only supported locales", () => {
+    expect(parseLocale("en")).toBe("en");
+    expect(parseLocale("vi")).toBe("vi");
+    expect(parseLocale("fr")).toBeNull();
+  });
+
+  it("prefers the cookie, then the first Accept-Language tag", () => {
+    expect(resolveGuestLocale({ cookie: "vi", acceptLanguage: "en-US,en;q=0.9" })).toBe("vi");
+    expect(resolveGuestLocale({ cookie: null, acceptLanguage: "en-US,en;q=0.9" })).toBe("en");
+    expect(resolveGuestLocale({ cookie: null, acceptLanguage: "vi-VN,vi;q=0.9,en-US;q=0.8" })).toBe("vi");
+    expect(resolveGuestLocale({ cookie: null, acceptLanguage: null })).toBe("vi");
   });
 });
 
-describe("locale helpers", () => {
-  it("always resolves to vi", () => {
-    expect(parseLocale("en")).toBe("vi");
-    expect(parseLocale("fr")).toBe("vi");
-    expect(resolveGuestLocale({ cookie: null, acceptLanguage: "en-US,en;q=0.9" })).toBe("vi");
+describe("English catalog", () => {
+  it("covers every Vietnamese key with matching placeholders", async () => {
+    const vi = (await import("@/messages/vi.json")).default as Record<string, string>;
+    const en = (await import("@/messages/en.json")).default as Record<string, string>;
+    const vars = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+    for (const key of Object.keys(vi)) {
+      expect(en[key], key).toBeTypeOf("string");
+      expect(vars(en[key]!), key).toBe(vars(vi[key]!));
+    }
+  });
+
+  it("returns English strings", () => {
+    expect(createT("en")("nav.map")).toBe("Map");
   });
 });
 

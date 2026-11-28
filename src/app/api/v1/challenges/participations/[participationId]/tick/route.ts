@@ -4,7 +4,7 @@ import { prisma } from "@/server/db";
 import { tickChallenge } from "@/server/services/challengeService";
 import { AppError } from "@/server/lib/errors";
 
-const q = z.object({ locale: z.literal("vi").default("vi") });
+const q = z.object({ locale: z.enum(["vi", "en"]).default("vi") });
 
 export const POST = withApi({ auth: "required", rateLimit: "write", idempotent: true }, async (ctx) => {
   const locale = parseQuery(ctx, q).locale ?? "vi";

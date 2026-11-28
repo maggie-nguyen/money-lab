@@ -1,8 +1,7 @@
 import { prisma } from "@/server/db";
 import { notFound, ruleViolation } from "@/server/lib/errors";
 import { toMeDto } from "@/server/services/authService";
-import { vnDate, type Clock } from "@/server/lib/time";
-import { ensureDailyQuests, serializeQuest } from "@/server/services/gamificationService";
+import type { Clock } from "@/server/lib/time";
 import { allFlags } from "@/server/lib/flags";
 import { isAvatarKey, isProvinceKey } from "@/server/lib/meta";
 import type { UserStats } from "@prisma/client";
@@ -126,26 +125,13 @@ export async function getBootstrap(userId: string, now: Clock) {
   ]);
   if (!user || user.deletedAt) throw notFound("User");
 
-  // The catalogue shows today's quests in its sidebar, so they have to exist by
-  // the time bootstrap answers rather than only after a visit to /quests.
-  await ensureDailyQuests(prisma, userId, at);
-
-  const [dailyQuests, unread] = await Promise.all([
-    // Today only, in VN time. Yesterday's quests are history and would otherwise
-    // sit at the top of the list, since ids are time ordered.
-    prisma.dailyQuest.findMany({
-      where: { userId, questDate: vnDate(at) },
-      orderBy: { code: "asc" },
-      take: 10,
-    }),
-    prisma.userBadge.findMany({
-      where: {
-        userId,
-        awardedAt: { gt: stats.badgesSeenAt ?? new Date(0) },
-      },
-      include: { badge: { include: { translations: { where: { locale: user.localePref } } } } },
-    }),
-  ]);
+  const unread = await prisma.userBadge.findMany({
+    where: {
+      userId,
+      awardedAt: { gt: stats.badgesSeenAt ?? new Date(0) },
+    },
+    include: { badge: { include: { translations: { where: { locale: user.localePref } } } } },
+  });
 
   await prisma.userStats.update({ where: { userId }, data: { badgesSeenAt: at } });
   await prisma.user.update({ where: { id: userId }, data: { lastActiveAt: at } });
@@ -154,9 +140,6 @@ export async function getBootstrap(userId: string, now: Clock) {
     user: toMeDto(user),
     stats: toStatsDto(stats),
     featureFlags: await allFlags(),
-    // Same DailyQuest shape as /me/quests/today, doc 03 §6.1. It has to be:
-    // the client types both as DailyQuest and reads title and targetInt off it.
-    dailyQuests: dailyQuests.map((q) => serializeQuest(q, user.localePref)),
     unreadBadges: unread.map((b) => ({
       code: b.badge.code,
       title: b.badge.translations[0]?.title ?? b.badge.code,

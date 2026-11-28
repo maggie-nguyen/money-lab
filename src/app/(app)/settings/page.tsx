@@ -119,53 +119,6 @@ function ProfileSection({ me }: { me: Me }) {
   );
 }
 
-function PasswordSection() {
-  const t = useT();
-  const [email, setEmail] = React.useState<string | null>(null);
-  const [sent, setSent] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
-  const [loading, setLoading] = React.useState(false);
-  const me = useMe();
-
-  React.useEffect(() => {
-    setEmail(me?.email ?? null);
-  }, [me]);
-
-  async function sendReset() {
-    if (!email) return;
-    setLoading(true);
-    setError(null);
-    try {
-      await api.post("/auth/forgot-password", { email });
-      setSent(true);
-    } catch {
-      setError(t("settings.passwordSendFailed"));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <Card>
-      <CardBody>
-        <SectionTitle>{t("settings.password")}</SectionTitle>
-        {!email ? (
-          <p className="text-sm text-ink-soft">{t("settings.passwordNoEmail")}</p>
-        ) : (
-          <div className="space-y-3">
-            <p className="text-sm text-ink-soft">{t("settings.passwordHint", { email })}</p>
-            {error && <Alert tone="critical">{error}</Alert>}
-            {sent && <Alert tone="positive">{t("settings.passwordSent")}</Alert>}
-            <Button variant="secondary" onClick={sendReset} loading={loading} disabled={sent}>
-              {t("settings.passwordSend")}
-            </Button>
-          </div>
-        )}
-      </CardBody>
-    </Card>
-  );
-}
-
 function AccountActionsSection() {
   const t = useT();
   const [logoutAllLoading, setLogoutAllLoading] = React.useState(false);
@@ -279,7 +232,6 @@ export default function SettingsPage() {
       </div>
       <ProfileSection me={me} />
       <ThemeSection />
-      <PasswordSection />
       <AccountActionsSection />
     </div>
   );

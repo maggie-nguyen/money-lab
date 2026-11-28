@@ -1,11 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, api, hasSessionHint, onSessionHintChange } from "@/lib/api";
 import type { Bootstrap } from "@/lib/types";
 import type { Locale } from "@/lib/locale";
-import { DEFAULT_LOCALE, setClientLocale } from "@/lib/locale";
+import { setClientLocale, writeLocaleCookie } from "@/lib/locale";
 import { createT, type TranslateFn } from "@/lib/i18n";
 
 function makeQueryClient() {
@@ -105,19 +106,39 @@ export function useFeatureFlag(key: string): boolean {
 
 interface LocaleValue {
   locale: Locale;
+  setLocale: (locale: Locale) => void;
   t: TranslateFn;
 }
 
 const LocaleContext = React.createContext<LocaleValue | null>(null);
 
-function LocaleProvider({ children }: { children: React.ReactNode }) {
-  React.useEffect(() => {
-    setClientLocale(DEFAULT_LOCALE);
-    if (typeof document !== "undefined") document.documentElement.lang = "vi";
-  }, []);
+function LocaleProvider({ initialLocale, children }: { initialLocale: Locale; children: React.ReactNode }) {
+  const qc = useQueryClient();
+  const router = useRouter();
+  const [locale, setLocaleState] = React.useState<Locale>(() => {
+    // The module-level client locale is per-browser; never set it while rendering on the server.
+    if (typeof window !== "undefined") setClientLocale(initialLocale);
+    return initialLocale;
+  });
 
-  const t = React.useMemo(() => createT(), []);
-  const value = React.useMemo(() => ({ locale: DEFAULT_LOCALE, t }), [t]);
+  React.useEffect(() => {
+    setClientLocale(locale);
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const setLocale = React.useCallback(
+    (next: Locale) => {
+      setClientLocale(next);
+      writeLocaleCookie(next);
+      setLocaleState(next);
+      void qc.invalidateQueries();
+      router.refresh();
+    },
+    [qc, router],
+  );
+
+  const t = React.useMemo(() => createT(locale), [locale]);
+  const value = React.useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t]);
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
@@ -178,13 +199,13 @@ function ToastProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const [client] = React.useState(getQueryClient);
   return (
     <QueryClientProvider client={client}>
       <ToastProvider>
         <SessionProvider>
-          <LocaleProvider>{children}</LocaleProvider>
+          <LocaleProvider initialLocale={locale}>{children}</LocaleProvider>
         </SessionProvider>
       </ToastProvider>
     </QueryClientProvider>

@@ -16,7 +16,6 @@ export interface Awards {
   xp: number;
   coins: number;
   badges: Array<{ code: string; title: string }>;
-  questProgress: Array<{ code: string; progressInt: number; targetInt: number; completed: boolean }>;
   streak: { current: number; extendedToday: boolean };
   levelUp: { from: number; to: number } | null;
 }
@@ -25,7 +24,6 @@ export const emptyAwards = (): Awards => ({
   xp: 0,
   coins: 0,
   badges: [],
-  questProgress: [],
   streak: { current: 0, extendedToday: false },
   levelUp: null,
 });
@@ -133,65 +131,6 @@ export async function touchStreak(tx: Tx, userId: string, now: Date, acc: Awards
   if (next >= 30) await awardBadgeByCode(tx, userId, "STREAK_30", now, acc);
 }
 
-// ── Daily quests - doc 03 §6.1 ───────────────────────────────────────────────
-
-const QUEST_DEFS: Array<{ code: string; targetInt: number; xpReward: number; coinReward: number }> = [
-  { code: "q_complete_lesson", targetInt: 1, xpReward: 15, coinReward: 5 },
-  { code: "q_earn_xp_50", targetInt: 50, xpReward: 10, coinReward: 5 },
-  { code: "q_sim_turns_3", targetInt: 3, xpReward: 15, coinReward: 5 },
-];
-
-export const QUEST_TITLES_VI: Record<string, string> = {
-  q_complete_lesson: "Hoàn thành 1 bài học",
-  q_earn_xp_50: "Kiếm 50 XP",
-  q_sim_turns_3: "Làm 3 lượt mô phỏng",
-};
-
-export async function ensureDailyQuests(tx: Tx, userId: string, now: Date): Promise<void> {
-  const questDate = vnDate(now);
-  await tx.dailyQuest.createMany({
-    data: QUEST_DEFS.map((q) => ({
-      id: uuidv7(),
-      userId,
-      questDate,
-      code: q.code,
-      targetInt: q.targetInt,
-      xpReward: q.xpReward,
-      coinReward: q.coinReward,
-    })),
-    skipDuplicates: true,
-  });
-}
-
-/** Increment quest progress; grants rewards on completion. */
-export async function bumpQuest(
-  tx: Tx,
-  userId: string,
-  code: string,
-  incr: number,
-  now: Date,
-  acc: Awards,
-): Promise<void> {
-  if (incr <= 0) return;
-  await ensureDailyQuests(tx, userId, now);
-  const questDate = vnDate(now);
-  const quest = await tx.dailyQuest.findUnique({
-    where: { userId_questDate_code: { userId, questDate, code } },
-  });
-  if (!quest || quest.completedAt) return;
-  const progress = Math.min(quest.targetInt, quest.progressInt + incr);
-  const completed = progress >= quest.targetInt;
-  await tx.dailyQuest.update({
-    where: { id: quest.id },
-    data: { progressInt: progress, ...(completed ? { completedAt: now } : {}) },
-  });
-  acc.questProgress.push({ code, progressInt: progress, targetInt: quest.targetInt, completed });
-  if (completed) {
-    await grantXp(tx, userId, quest.xpReward, "DAILY_QUEST", "daily_quest", quest.id, now, acc);
-    await grantCoins(tx, userId, quest.coinReward, "DAILY_QUEST", "daily_quest", quest.id, now, acc);
-  }
-}
-
 // ── Badges ───────────────────────────────────────────────────────────────────
 
 export async function awardBadgeByCode(
@@ -230,31 +169,4 @@ export async function checkProgressBadges(
   if (!stats) return;
   if (stats.lessonsCompleted >= 1) await awardBadgeByCode(tx, userId, "FIRST_LESSON", now, acc);
   if (stats.lessonsCompleted >= 10) await awardBadgeByCode(tx, userId, "TEN_LESSONS", now, acc);
-}
-
-export function serializeQuest(
-  q: {
-    id: string;
-    code: string;
-    questDate: string;
-    targetInt: number;
-    progressInt: number;
-    completedAt: Date | null;
-    xpReward: number;
-    coinReward: number;
-  },
-  _locale: Locale = "vi",
-) {
-  const titles = QUEST_TITLES_VI;
-  return {
-    id: q.id,
-    code: q.code,
-    title: titles[q.code] ?? q.code,
-    questDate: q.questDate,
-    targetInt: q.targetInt,
-    progressInt: q.progressInt,
-    completedAt: q.completedAt?.toISOString() ?? null,
-    xpReward: q.xpReward,
-    coinReward: q.coinReward,
-  };
 }
