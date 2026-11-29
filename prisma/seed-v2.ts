@@ -120,7 +120,7 @@ async function seedFeatureFlags(): Promise<void> {
   console.log(`✔ ${V2_FLAGS.length} feature flags`);
 }
 
-async function seedV2Badges(): Promise<void> {
+export async function seedV2Badges(): Promise<void> {
   for (const b of V2_BADGES) {
     const badge = await prisma.badge.upsert({
       where: { code: b.code },

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "prisma generate && prisma migrate deploy && pnpm content:seed:articles && next build",
+    "vercel-build": "prisma generate && prisma migrate deploy && pnpm content:seed:catalog && next build",
     "postinstall": "prisma generate",
     "start": "next start",
     "lint": "eslint .",
@@ -16,7 +16,7 @@
     "smoke:map-shots": "tsx --tsconfig tsconfig.json scripts/capture-map-screenshots.ts",
     "smoke:auth": "tsx --tsconfig tsconfig.json scripts/check-auth-flows.ts",
     "content:verify": "tsx scripts/verify-videos.ts",
-    "content:seed:articles": "tsx prisma/seed-articles.ts",
+    "content:seed:catalog": "tsx prisma/seed-catalog.ts",
     "content:seed:map": "tsx prisma/seed-map-spots.ts",
     "content:links": "tsx --tsconfig tsconfig.json scripts/check-lesson-links.ts",
     "db:generate": "prisma generate",
