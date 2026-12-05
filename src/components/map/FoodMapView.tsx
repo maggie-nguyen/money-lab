@@ -5,7 +5,7 @@ import Link from "next/link";
 import { APIProvider, Map, useMap } from "@vis.gl/react-google-maps";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { useT } from "@/components/Providers";
+import { useLocale, useT } from "@/components/Providers";
 import {
   Button,
   Card,
@@ -123,6 +123,7 @@ function MapFilterButton({
 
 export function FoodMapView({ mapsApiKey }: { mapsApiKey: string }) {
   const t = useT();
+  const { locale } = useLocale();
   const didAutoRecenter = React.useRef(false);
   const [canLoadGoogleMap, setCanLoadGoogleMap] = React.useState(false);
   const [googleMapFailed, setGoogleMapFailed] = React.useState(false);
@@ -140,7 +141,7 @@ export function FoodMapView({ mapsApiKey }: { mapsApiKey: string }) {
   const [locationNotice, setLocationNotice] = React.useState<string | null>(null);
 
   const spotsQuery = useQuery({
-    queryKey: ["food", "map", "coverage"],
+    queryKey: ["food", "map", "coverage", locale],
     queryFn: ({ signal }) =>
       api.get<FoodSpotPin[]>(
         "/food/spots",

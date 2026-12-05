@@ -1,12 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, api, hasSessionHint, onSessionHintChange } from "@/lib/api";
 import type { Bootstrap } from "@/lib/types";
 import type { Locale } from "@/lib/locale";
-import { setClientLocale, writeLocaleCookie } from "@/lib/locale";
+import { readLocaleCookie, setClientLocale, writeLocaleCookie } from "@/lib/locale";
+import { libraryPathForLocale } from "@/lib/routes";
 import { createT, type TranslateFn } from "@/lib/i18n";
 
 function makeQueryClient() {
@@ -121,10 +122,22 @@ function LocaleProvider({ initialLocale, children }: { initialLocale: Locale; ch
     return initialLocale;
   });
 
+  const pathname = usePathname();
+
   React.useEffect(() => {
     setClientLocale(locale);
     document.documentElement.lang = locale;
   }, [locale]);
+
+  // Library pages take their language from the URL (/library vs /en/library).
+  // Remember the language a first-time visitor got from their browser, so a
+  // later link to /library lands on the edition they are already reading.
+  // Not on library pages: there the URL, not the reader, chose the language.
+  React.useEffect(() => {
+    if (readLocaleCookie() === null && libraryPathForLocale(pathname, locale) === null) {
+      writeLocaleCookie(locale);
+    }
+  }, [locale, pathname]);
 
   const setLocale = React.useCallback(
     (next: Locale) => {
@@ -132,9 +145,12 @@ function LocaleProvider({ initialLocale, children }: { initialLocale: Locale; ch
       writeLocaleCookie(next);
       setLocaleState(next);
       void qc.invalidateQueries();
-      router.refresh();
+      // On a library page the language lives in the URL, so go to the other edition.
+      const target = libraryPathForLocale(pathname, next);
+      if (target && target !== pathname) router.replace(target);
+      else router.refresh();
     },
-    [qc, router],
+    [qc, router, pathname],
   );
 
   const t = React.useMemo(() => createT(locale), [locale]);

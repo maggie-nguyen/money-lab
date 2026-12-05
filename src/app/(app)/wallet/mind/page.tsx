@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArticleLink } from "@/components/ArticleLink";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { useT } from "@/components/Providers";
+import { useLocale, useT } from "@/components/Providers";
 import {
   Card,
   CardBody,
@@ -27,8 +27,9 @@ interface ArticleSummary {
 
 export default function HieuMinhPage() {
   const t = useT();
+  const { locale } = useLocale();
   const query = useQuery({
-    queryKey: ["library", "psychology", "explainer"],
+    queryKey: ["library", "psychology", "explainer", locale],
     queryFn: () =>
       api.get<ArticleSummary[]>("/library/articles", {
         category: "EXPLAINER",

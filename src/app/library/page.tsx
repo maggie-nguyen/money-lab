@@ -8,6 +8,7 @@ import { listArticles, type ArticleSummary } from "@/server/services/libraryServ
 import { createT } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/requestLocale";
 import { intlLocale } from "@/lib/locale";
+import { libraryHref } from "@/lib/routes";
 import type { Locale } from "@/lib/types";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,6 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("library.metaTitle"),
     description: t("library.metaDescription"),
+    alternates: {
+      canonical: libraryHref(locale),
+      languages: { vi: libraryHref("vi"), en: libraryHref("en"), "x-default": libraryHref("vi") },
+    },
   };
 }
 

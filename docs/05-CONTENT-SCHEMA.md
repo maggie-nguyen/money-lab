@@ -37,11 +37,17 @@ modules, quizzes or progress. An article is a lesson without any of that:
       "category": "GUIDE",                              // GUIDE | EXPLAINER | NEWS | STORY
       "relatedCourseSlug": "vay-no-va-lua-dao",         // optional, links the article to a course
       "readMinutes": 4, "authorName": "MoneyLab",
-      "publishedDaysAgo": 2,                            // dated relative to the seed run
+      "publishedAt": "2026-11-29",                      // fixed editorial date; library sorts newest first
       "i18n": { "vi": { "title": "...", "summary": "...", "seoTitle": "...",
                         "seoDescription": "...", "blocks": [ <Block>... ] } } }
   ] }
 ```
+
+To take an article down, move its slug from `articles` to the top-level `retiredSlugs` array: the
+seed archives it on the next deploy. Deleting the entry alone leaves the article live, because the
+seed never archives articles it does not know about (editors also publish from the admin CMS).
+
+Each article is served in Vietnamese at `/library/<slug>` and in English at `/en/library/<slug>`.
 
 `CHECK_QUESTION` blocks are stripped from article payloads at the service boundary, since there is
 no lesson-scoped grading endpoint behind them. The file is validated in `prisma/seed.ts` against the

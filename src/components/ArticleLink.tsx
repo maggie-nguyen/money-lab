@@ -1,7 +1,8 @@
 "use client";
 
 import Link, { useLinkStatus } from "next/link";
-import { useT } from "@/components/Providers";
+import { useLocale, useT } from "@/components/Providers";
+import { libraryHref } from "@/lib/routes";
 import { Spinner } from "@/components/ui";
 
 function ArticleLinkStatus() {
@@ -20,8 +21,9 @@ function ArticleLinkStatus() {
 }
 
 export function ArticleLink({ slug, children }: { slug: string; children: React.ReactNode }) {
+  const { locale } = useLocale();
   return (
-    <Link href={`/library/${slug}`} className="group relative block">
+    <Link href={libraryHref(locale, slug)} className="group relative block">
       {children}
       <ArticleLinkStatus />
     </Link>

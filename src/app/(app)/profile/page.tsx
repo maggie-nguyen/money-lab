@@ -8,7 +8,7 @@
 import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { useMe, useStats, useT } from "@/components/Providers";
+import { useMe, useStats, useLocale, useT } from "@/components/Providers";
 import type { TranslateFn } from "@/lib/i18n";
 import {
   Card,
@@ -134,9 +134,10 @@ export default function ProfilePage() {
   const me = useMe();
   const stats = useStats();
   const t = useT();
+  const { locale } = useLocale();
 
   const badgesQuery = useQuery({
-    queryKey: ["me", "badges"],
+    queryKey: ["me", "badges", locale],
     queryFn: () => api.get<BadgeView[]>("/me/badges"),
   });
 

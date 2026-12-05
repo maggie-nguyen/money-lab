@@ -168,6 +168,8 @@ export async function listArticles(q: ArticleListQuery, locale: Locale) {
 }
 
 export interface ArticleContent extends ArticleSummary {
+  /** Every language this article is written in, for hreflang links. */
+  locales: Locale[];
   seoTitle: string;
   seoDescription: string;
   blocks: unknown[];
@@ -191,6 +193,7 @@ export async function getArticleContent(idOrSlug: string, locale: Locale): Promi
   const tr = pickTr(article.translations, locale);
   return {
     ...summaryDto(article, tr),
+    locales: article.translations.map((t) => t.locale),
     seoTitle: tr.seoTitle || tr.title,
     seoDescription: tr.seoDescription || tr.summary,
     blocks: readableBlocks(tr.blocks),
@@ -238,11 +241,11 @@ export async function getArticle(idOrSlug: string, locale: Locale): Promise<Arti
 
 /** Slugs and last change dates for the sitemap. */
 export async function publishedArticleSitemapEntries(): Promise<
-  Array<{ slug: string; updatedAt: Date }>
+  Array<{ slug: string; updatedAt: Date; translations: Array<{ locale: Locale }> }>
 > {
   return prisma.article.findMany({
     where: { status: "PUBLISHED", publishedAt: { not: null } },
-    select: { slug: true, updatedAt: true },
+    select: { slug: true, updatedAt: true, translations: { select: { locale: true } } },
     orderBy: { publishedAt: "desc" },
     take: 200,
   });

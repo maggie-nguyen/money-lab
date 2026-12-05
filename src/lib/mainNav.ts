@@ -18,7 +18,8 @@ export function mainNavItems(t: TranslateFn) {
 
 export function isMainNavActive(pathname: string, href: string): boolean {
   if (href === LIBRARY_HREF) {
-    return pathname === href || pathname.startsWith(`${href}/`);
+    const path = pathname.startsWith("/en/library") ? pathname.slice("/en".length) : pathname;
+    return path === href || path.startsWith(`${href}/`);
   }
   if (href === WALLET_HREF) {
     return (

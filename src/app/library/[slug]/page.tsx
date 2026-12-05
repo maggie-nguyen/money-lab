@@ -13,6 +13,7 @@ import { AppError } from "@/server/lib/errors";
 import { createT } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/requestLocale";
 import { intlLocale } from "@/lib/locale";
+import { libraryHref } from "@/lib/routes";
 
 // Metadata and the page share this lookup for the current request.
 const load = cache(async (slug: string, locale: Locale) => {
@@ -34,12 +35,19 @@ export async function generateMetadata({
   const t = createT(locale);
   const article = await load(slug, locale);
   if (!article) return { title: t("article.notFound") };
+  // Canonical names the language actually shown: an /en address for an article
+  // with no English text falls back to Vietnamese and points at the Vietnamese page.
+  const languages: Record<string, string> = {};
+  for (const l of article.locales) languages[l] = libraryHref(l, article.slug);
+  if (article.locales.includes("vi")) languages["x-default"] = libraryHref("vi", article.slug);
   return {
     title: article.seoTitle,
     description: article.seoDescription,
-    alternates: { canonical: `/library/${article.slug}` },
+    alternates: { canonical: libraryHref(article.resolvedLocale, article.slug), languages },
     openGraph: {
       type: "article",
+      locale: intlLocale(article.resolvedLocale).replace("-", "_"),
+      url: libraryHref(article.resolvedLocale, article.slug),
       title: article.seoTitle,
       description: article.seoDescription,
       publishedTime: article.publishedAt ?? undefined,
@@ -98,7 +106,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
-        <PageBackLink href="/library">{t("nav.library")}</PageBackLink>
+        <PageBackLink href={libraryHref(locale)}>{t("nav.library")}</PageBackLink>
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-ink-faint">
           <Chip>{t(`library.category.${article.category}`)}</Chip>

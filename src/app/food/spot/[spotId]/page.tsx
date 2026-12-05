@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { useSession, useT, useToast } from "@/components/Providers";
+import { useSession, useLocale, useT, useToast } from "@/components/Providers";
 import { SpotDetailHero } from "@/components/map/SpotDetailHero";
 import {
   Button,
@@ -51,6 +51,7 @@ interface FoodSpotDetail {
 
 export default function BanDoSpotPage() {
   const t = useT();
+  const { locale } = useLocale();
   const toast = useToast();
   const { bootstrap } = useSession();
   const params = useParams<{ spotId: string }>();
@@ -60,7 +61,7 @@ export default function BanDoSpotPage() {
   const [priceVnd, setPriceVnd] = React.useState("");
 
   const query = useQuery({
-    queryKey: ["food", "spot", params.spotId],
+    queryKey: ["food", "spot", params.spotId, locale],
     queryFn: () => api.get<FoodSpotDetail>(`/food/spots/${params.spotId}`),
   });
 

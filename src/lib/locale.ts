@@ -1,6 +1,8 @@
 export type Locale = "vi" | "en";
 
 export const LOCALE_COOKIE = "ml_locale";
+/** Set by middleware on library requests: the language the URL itself names. */
+export const LOCALE_HEADER = "x-ml-locale";
 export const DEFAULT_LOCALE: Locale = "vi";
 export const LOCALES: readonly Locale[] = ["vi", "en"] as const;
 

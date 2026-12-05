@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { useT } from "@/components/Providers";
+import { useLocale, useT } from "@/components/Providers";
 import { Button, cx } from "@/components/ui";
 import { formatPinPrice, MAP_DEFAULTS, type FoodSpotPin, type MapCenter } from "@/lib/map";
 
@@ -21,8 +21,9 @@ const FALLBACK_AREAS: { slug: string; center: MapCenter }[] = [
 
 export function MapAreaLinks({ onJump }: { onJump: (center: MapCenter) => void }) {
   const t = useT();
+  const { locale } = useLocale();
   const query = useQuery({
-    queryKey: ["food", "clusters"],
+    queryKey: ["food", "clusters", locale],
     queryFn: () => api.get<FoodClusterSummary[]>("/food/clusters"),
     staleTime: 300_000,
   });

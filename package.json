@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "prisma generate && prisma migrate deploy && pnpm content:seed:catalog && next build",
+    "vercel-build": "bash scripts/vercel-build.sh",
     "postinstall": "prisma generate",
     "start": "next start",
     "lint": "eslint .",

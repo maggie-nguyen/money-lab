@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError } from "@/lib/api";
-import { useT } from "@/components/Providers";
+import { useLocale, useT } from "@/components/Providers";
 import { CoverArt } from "@/components/art/CoverArt";
 import { ChallengeGlyph, challengeGlyphKind } from "@/components/art/ChallengeGlyph";
 import { coverStyle } from "@/lib/cover";
@@ -174,16 +174,17 @@ function HabitsSidebar({ activeCount, totalCount }: { activeCount: number; total
 
 export default function ChallengesPage() {
   const t = useT();
+  const { locale } = useLocale();
   const qc = useQueryClient();
   const [awardMsg, setAwardMsg] = React.useState<string | null>(null);
 
   const defsQuery = useQuery({
-    queryKey: ["challenges", "defs"],
+    queryKey: ["challenges", "defs", locale],
     queryFn: () => api.get<ChallengeDefView[]>("/challenges"),
   });
 
   const mineQuery = useQuery({
-    queryKey: ["challenges", "mine"],
+    queryKey: ["challenges", "mine", locale],
     queryFn: () => api.get<UserChallengeView[]>("/challenges/mine"),
   });
 

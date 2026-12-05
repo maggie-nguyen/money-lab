@@ -18,7 +18,8 @@ const articleSeedSchema = z.object({
   readMinutes: z.number().int().min(1).max(60),
   authorName: z.string().min(1).max(80),
   relatedCourseSlug: slugSchema.optional(),
-  publishedDaysAgo: z.number().int().min(0).max(3650),
+  /** Editorial publish date (YYYY-MM-DD). The library sorts by it, newest first. */
+  publishedAt: z.string().date(),
   i18n: z.record(
     localeSchema,
     z.object({
@@ -153,7 +154,7 @@ export async function seedV2Badges(): Promise<void> {
 
 export async function seedArticlesFromJson(): Promise<void> {
   const path = join(__dirname, "..", "content", "vi", "articles.json");
-  const raw = JSON.parse(readFileSync(path, "utf-8")) as { articles: unknown[] };
+  const raw = JSON.parse(readFileSync(path, "utf-8")) as { articles: unknown[]; retiredSlugs?: unknown };
   for (const a of raw.articles) {
     const parsed = articleSeedSchema.safeParse(a);
     if (!parsed.success) {
@@ -161,8 +162,11 @@ export async function seedArticlesFromJson(): Promise<void> {
       process.exit(1);
     }
     const article = parsed.data;
-    const publishedAt = new Date(Date.now() - article.publishedDaysAgo * 86_400_000);
+    // Noon in Vietnam, so the calendar date reads the same in every timezone we serve.
+    const publishedAt = new Date(`${article.publishedAt}T12:00:00+07:00`);
+    // publishedAt is part of the update so the JSON stays the single source of the library order.
     const common = {
+      publishedAt,
       status: "PUBLISHED" as const,
       category: article.category,
       readMinutes: article.readMinutes,
@@ -170,7 +174,7 @@ export async function seedArticlesFromJson(): Promise<void> {
     };
     const row = await prisma.article.upsert({
       where: { slug: article.slug },
-      create: { id: uuidv7(), slug: article.slug, publishedAt, ...common },
+      create: { id: uuidv7(), slug: article.slug, ...common },
       update: common,
     });
     for (const locale of localeSchema.options) {
@@ -191,6 +195,24 @@ export async function seedArticlesFromJson(): Promise<void> {
     }
   }
   console.log(`✔ ${raw.articles.length} psychology articles`);
+
+  // Deleting an article from the JSON alone would leave it live, and the seed
+  // cannot archive "everything not in the file": editors also publish articles
+  // from the admin CMS. So an article is taken down by listing its slug here.
+  const retired = z.array(slugSchema).parse(raw.retiredSlugs ?? []);
+  const inFile = new Set(raw.articles.map((a) => (a as { slug: string }).slug));
+  const clash = retired.filter((slug) => inFile.has(slug));
+  if (clash.length > 0) {
+    console.error(`✘ slugs both published and retired: ${clash.join(", ")}`);
+    process.exit(1);
+  }
+  if (retired.length > 0) {
+    const { count } = await prisma.article.updateMany({
+      where: { slug: { in: retired }, status: "PUBLISHED" },
+      data: { status: "ARCHIVED" },
+    });
+    console.log(`✔ ${count} retired articles archived`);
+  }
 }
 
 /** Full v2 product seed (users must exist or be created first). */
