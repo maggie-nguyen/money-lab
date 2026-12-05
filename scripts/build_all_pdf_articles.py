@@ -12,7 +12,7 @@ art_inflation = {
     "category": "EXPLAINER",
     "readMinutes": 6,
     "authorName": "Money&Me",
-    "publishedDaysAgo": 1,
+    "publishedAt": "2026-11-29",
     "i18n": {
         "vi": {
             "title": "Câu chuyện “Lạm phát” qua ly trà sữa",
@@ -313,7 +313,7 @@ art_compound_interest = {
     "category": "EXPLAINER",
     "readMinutes": 6,
     "authorName": "Money&Me",
-    "publishedDaysAgo": 3,
+    "publishedAt": "2026-11-20",
     "i18n": {
         "vi": {
             "title": "Vài trăm đồng tiền lãi mỗi tháng: Bao giờ tài khoản học sinh tăng gấp đôi?",
@@ -614,7 +614,7 @@ art_budgeting = {
     "category": "GUIDE",
     "readMinutes": 7,
     "authorName": "Money&Me",
-    "publishedDaysAgo": 4,
+    "publishedAt": "2026-11-26",
     "i18n": {
         "vi": {
             "title": "Budgeting: Nghệ thuật lập ngân sách cá nhân - kiểm soát dòng tiền, làm chủ tài chính",
@@ -875,7 +875,7 @@ art_price_adaptation = {
     "category": "EXPLAINER",
     "readMinutes": 5,
     "authorName": "Money&Me",
-    "publishedDaysAgo": 6,
+    "publishedAt": "2026-11-17",
     "i18n": {
         "vi": {
             "title": "Khi \"đắt quá\" trở thành \"bình thường\": Vì sao chúng ta dần thích nghi với mức giá mới?",
@@ -1084,7 +1084,7 @@ art_money_illusion = {
     "category": "EXPLAINER",
     "readMinutes": 5,
     "authorName": "Money&Me",
-    "publishedDaysAgo": 8,
+    "publishedAt": "2026-11-11",
     "i18n": {
         "vi": {
             "title": "Money Illusion: Khi con số đánh lừa cảm nhận về giá trị đồng tiền",

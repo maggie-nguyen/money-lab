@@ -1,532 +1,13 @@
 {
   "$schema": "moneylab-articles-v1",
+  "retiredSlugs": [],
   "articles": [
-    {
-      "slug": "goc-nhin-tam-ly-hoc-tai-chinh-ve-chi-tieu",
-      "category": "EXPLAINER",
-      "readMinutes": 6,
-      "authorName": "Money&Me",
-      "publishedDaysAgo": 0,
-      "i18n": {
-        "vi": {
-          "title": "Góc nhìn từ Tâm lý học Tài chính về cách chúng ta chi tiêu hằng ngày",
-          "summary": "Đằng sau mỗi khoản chi không chỉ là những phép tính, mà còn có cảm xúc, tư duy và các lối tắt tâm lý âm thầm tác động đến quyết định của chúng ta.",
-          "seoTitle": "Tâm lý học Tài chính và cách chúng ta chi tiêu",
-          "seoDescription": "Khám phá cách cảm xúc, tư duy và các lối tắt tâm lý ảnh hưởng đến những quyết định chi tiêu hằng ngày của chúng ta.",
-          "blocks": [
-            {
-              "type": "PARAGRAPH",
-              "text": "Bạn đã bao giờ thắc mắc vì sao với cùng một số tiền, có ngày ta cân đo đong đếm từng đồng, nhưng lại có những ngày ta sẵn sàng “mạnh tay” chi cho những cặp vé concert hay những món đồ hàng hiệu sang chảnh chỉ trong một nốt nhạc? Chúng ta thường mặc định rằng quản lý tài chính là việc cộng trừ những phép tính khô khan, là việc liệt kê những con số vào mỗi cuối ngày. Tuy nhiên, đằng sau đó, cảm xúc và tư duy mới là yếu tố âm thầm điều khiển mỗi khoản chi, mỗi lần chuyển khoản của chúng ta."
-            },
-            {
-              "type": "HEADING",
-              "text": "Chúng ta có thật sự tiêu tiền một cách lý trí?",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Kinh tế học truyền thống thường giả định con người là những cá thể luôn lý trí, biết tự chủ đưa ra những quyết định phù hợp nhất với túi tiền của mình. Nhưng sự thật có thật sự màu hồng như vậy?"
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Bắt đầu từ những năm 1970, hai nhà nghiên cứu Daniel Kahneman và Amos Tversky, những người được cho là đã đặt nền móng cho lĩnh vực Kinh tế học hành vi (Behavioral Economics), đã đảo ngược hoàn toàn khái niệm này. Các công trình nghiên cứu của họ đã thể hiện một hiện thực “phũ phàng” hơn rằng: những quyết định trong thực tế của con người hiếm khi dựa trên sự tính toán hoàn hảo. Thay vào đó, chúng ta thường bị tác động bởi lượng thông tin hạn chế, cảm xúc bộc phát tại thời điểm đó, và cả những “lối tắt tư duy” (heuristics), các phản xạ nhanh mà não bộ tự động tạo ra để tiết kiệm năng lượng khi suy nghĩ."
-            },
-            {
-              "type": "HEADING",
-              "text": "Tâm lý học Tài chính là gì?",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Song song với Kinh tế học hành vi, ngành Tâm lý học Tài chính (Financial Psychology) đi sâu vào việc nghiên cứu các yếu tố nhận thức, xã hội và cảm xúc ảnh hưởng trực tiếp đến mối quan hệ giữa một cá nhân và tiền bạc."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Rút ví hay chuyển khoản không đơn thuần là một giao dịch thương mại, mà bản chất là một phản ứng tâm lý. Những cảm xúc như vui vẻ, căng thẳng, lo âu hay những kỳ vọng cá nhân đều là những “mắt xích” quan trọng trong quá trình “rút ví” và chi tiêu của mỗi chúng ta."
-            },
-            {
-              "type": "HEADING",
-              "text": "Vì sao giới trẻ cần hiểu về tâm lý chi tiêu của chính mình?",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Bước vào độ tuổi tập tự chủ tài chính, chúng ta, những người thường được cho là “bốc đồng trong cảm xúc”, phải đối mặt với vô vàn quyết định tiêu dùng mỗi ngày trong một nền kinh tế đầy biến động. Khi chưa hiểu được cơ chế vận hành của cảm xúc, chúng ta rất dễ rơi vào trạng thái hoang mang không hiểu vì sao tiền trong tài khoản lại “bốc hơi” nhanh đến thế."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Nhận diện được trạng thái tâm lý đằng sau mỗi lần chi tiêu không phải để bạn tự trách hay gắt gao với bản thân. Mục đích cốt lõi là giúp bạn gọi tên đúng cảm xúc của mình, từ đó từng bước giành lại sự chủ động và kiểm soát dòng tiền một cách bền vững."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Muốn vậy, việc hiểu về tâm lý và những yếu tố cảm xúc tác động đến các quyết định tài chính cá nhân là một điều vô cùng quan trọng. Hãy cùng chúng mình khám phá những “bẫy” tâm lý đang âm thầm tác động đến thói quen chi tiêu của các bạn trẻ qua chuỗi bài viết tiếp theo."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "INFO",
-              "title": "Nguồn tham khảo",
-              "text": "Nội dung được tổng hợp dựa trên nền tảng nghiên cứu về Tài chính hành vi (Behavioral Finance) và Tâm lý học Tài chính (Financial Psychology), được kiểm duyệt chuyên môn bởi Devon Frye (Psychology Today), đồng thời tích hợp nghiên cứu về thiên lệch nhận thức và heuristics của Daniel Kahneman và Amos Tversky."
-            }
-          ]
-        },
-        "en": {
-          "title": "Financial Psychology: How We Really Spend Money Every Day",
-          "summary": "Behind every expense isn't just math, but emotions, beliefs, and mental shortcuts quietly shaping our daily money decisions.",
-          "seoTitle": "Financial Psychology: How We Spend Money",
-          "seoDescription": "Discover how emotions, beliefs, and mental shortcuts shape our everyday spending choices.",
-          "blocks": [
-            {
-              "type": "PARAGRAPH",
-              "text": "Have you ever wondered why, with the exact same amount of money, some days we count every single coin, while other days we don't hesitate to splurge on concert tickets or branded items in a heartbeat? We often assume that managing money is just about dry math, adding and subtracting numbers at the end of the day. But deep down, our emotions and mindset are what quietly drive every purchase and money transfer."
-            },
-            {
-              "type": "HEADING",
-              "text": "Do we really spend money rationally?",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Traditional economics often assumes people are always rational and make the best decisions for their wallets. But is reality truly that straightforward?"
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Starting in the 1970s, researchers Daniel Kahneman and Amos Tversky—pioneers of Behavioral Economics—completely flipped that assumption. Their research revealed a harsher reality: our real-world decisions are rarely based on perfect calculations. Instead, we are constantly swayed by limited information, spur-of-the-moment emotions, and mental shortcuts (heuristics)—quick reflexes the brain automatically uses to save mental energy."
-            },
-            {
-              "type": "HEADING",
-              "text": "What is Financial Psychology?",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Alongside behavioral economics, the field of Financial Psychology explores how cognitive, social, and emotional factors directly shape a person's relationship with money."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Opening your wallet or sending a bank transfer isn't just a commercial transaction; at its core, it's an emotional response. Feelings like joy, stress, anxiety, and personal expectations are all key drivers behind how we spend."
-            },
-            {
-              "type": "HEADING",
-              "text": "Why do young people need to understand their money psychology?",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "As we start managing our own money, we face countless spending choices every day. When we don't understand how our emotions work, it's easy to wonder why the money in our bank account seems to vanish so quickly."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Recognizing the mindset behind your spending isn't about blaming yourself or being overly strict. The main goal is to name your emotions accurately, helping you take back control of your cash flow in a sustainable way."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "To do that, understanding how psychology and emotions shape financial choices is essential. Join us as we explore the mental traps quietly influencing teen spending habits in this article series."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "INFO",
-              "title": "References",
-              "text": "Synthesized from research in Behavioral Finance and Financial Psychology, fact-checked by Devon Frye (Psychology Today), and incorporating studies on cognitive biases and heuristics by Daniel Kahneman and Amos Tversky."
-            }
-          ]
-        }
-      }
-    },
-    {
-      "slug": "tam-li-chi-tieu-gioi-tre",
-      "category": "EXPLAINER",
-      "readMinutes": 4,
-      "authorName": "Money&Me",
-      "publishedDaysAgo": 2,
-      "i18n": {
-        "vi": {
-          "title": "Tâm lý chi tiêu tuổi trẻ: vì sao tiền cứ hết?",
-          "summary": "Cùng một khoản tiền tiêu vặt, có bạn giữ được còn bạn thì hết giữa tháng ,  thường không phải vì số tiền ít hơn.",
-          "seoTitle": "Tâm lý chi tiêu học sinh THPT",
-          "seoDescription": "Hiểu vì sao tiền tiêu vặt hết nhanh ,  không phải lúc nào cũng do bạn tiêu nhiều.",
-          "blocks": [
-            {
-              "type": "HEADING",
-              "text": "Tiền không chỉ đi vào những thứ lớn",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Hầu hết tiền tiêu vặt của học sinh THPT biến mất qua những khoản nhỏ: trà sữa, snack, quẹt thẻ game, mua thêm đồ online vì sale. Mỗi khoản có vẻ vô hại, nhưng cộng dồn trong tháng thì thành con số đáng sợ."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "TIP",
-              "title": "Thử ngay",
-              "text": "Mở app ngân hàng hoặc ví điện tử, lọc giao dịch 7 ngày qua. Đánh dấu khoản nào là cần, khoản nào là muốn."
-            },
-            {
-              "type": "HEADING",
-              "text": "Ba thứ chi phối ví của bạn",
-              "level": 2
-            },
-            {
-              "type": "LIST",
-              "ordered": true,
-              "items": [
-                "Cảm xúc: stress, buồn, vui quá mức → mua cho đỡ nghĩ",
-                "Bạn bè: không muốn tụt hậu, ngại nói không khi được rủ",
-                "Thói quen: quẹt QR không đau như tiêu tiền mặt"
-              ]
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Nhận ra mình thuộc nhóm nào không có nghĩa là xấu. Đó là bước đầu để chọn cách chi khác ,  chứ không phải cắt hết mọi thứ vui."
-            }
-          ]
-        },
-        "en": {
-          "title": "Youth Spending Psychology: Why Does Money Disappear?",
-          "summary": "With the same allowance, some manage to save while others run out by mid-month—and it's usually not about having less.",
-          "seoTitle": "Teen Spending Psychology",
-          "seoDescription": "Understand why your allowance runs out so fast—it's not always about spending too much.",
-          "blocks": [
-            {
-              "type": "HEADING",
-              "text": "Money doesn't just go to big purchases",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Most high schoolers' allowance disappears into little things: bubble tea, snacks, game top-ups, or impulse online shopping during flash sales. Each one seems harmless on its own, but added up over a month, it turns into a scary total."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "TIP",
-              "title": "Try this out",
-              "text": "Open your banking app or e-wallet and check the last 7 days of transactions. Label each one as a need or a want."
-            },
-            {
-              "type": "HEADING",
-              "text": "Three things controlling your wallet",
-              "level": 2
-            },
-            {
-              "type": "LIST",
-              "ordered": true,
-              "items": [
-                "Emotions: stressed, sad, or overly excited → spending to cope",
-                "Peer pressure: fear of missing out, shy to say no when invited",
-                "Habits: scanning QR codes hurts much less than handing over cash"
-              ]
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Realizing which group you fit into isn't a bad thing. It's the first step to spending differently—not cutting out all the fun."
-            }
-          ]
-        }
-      }
-    },
-    {
-      "slug": "fomo-va-tieu-dung",
-      "category": "EXPLAINER",
-      "readMinutes": 5,
-      "authorName": "Money&Me",
-      "publishedDaysAgo": 3,
-      "i18n": {
-        "vi": {
-          "title": "FOMO và áp lực tiêu dùng trên mạng xã hội",
-          "summary": "Story bạn bè, trend TikTok, flash sale ,  tiền bay trước khi kịp suy nghĩ.",
-          "seoTitle": "FOMO và chi tiêu học sinh",
-          "seoDescription": "Cách mạng xã hội khiến bạn tiêu nhiều hơn và làm gì để giảm áp lực.",
-          "blocks": [
-            {
-              "type": "HEADING",
-              "text": "FOMO là gì?",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "FOMO (Fear Of Missing Out) là nỗi sợ bị bỏ lại phía sau. Trên TikTok, Instagram, bạn thấy bạn đi cafe, concert, mua đồ mới ,  não bạn hiểu đó là highlight reel, nhưng cảm xúc vẫn muốn bắt kịp."
-            },
-            {
-              "type": "EXAMPLE",
-              "title": "Tình huống quen",
-              "text": "Nhóm chat rủ đi uống trà sữa sau giờ học. Bạn không đói, nhưng sợ ngồi một mình ở nhà. Kết quả: 35k ly trà sữa thứ ba trong tuần."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "INFO",
-              "text": "Không phải lúc nào cũng phải từ chối hết. Mục tiêu là chọn khi nào tham gia ,  chứ không phải tham gia mọi lúc."
-            },
-            {
-              "type": "HEADING",
-              "text": "Ba cách giảm FOMO chi tiêu",
-              "level": 2
-            },
-            {
-              "type": "LIST",
-              "ordered": false,
-              "items": [
-                "Đặt trần chi tiêu đi chơi cuối tuần trước thứ Sáu",
-                "Đề xuất hoạt động miễn phí: đi bộ, chơi thể thao ở trường",
-                "Tắt thông báo shop/sale 1 tuần thử xem có thiếu gì không"
-              ]
-            }
-          ]
-        },
-        "en": {
-          "title": "FOMO and Social Media Spending Pressure",
-          "summary": "Friends' stories, TikTok trends, flash sales—money flies out before you even get a chance to think.",
-          "seoTitle": "FOMO and Student Spending",
-          "seoDescription": "How social media drives you to spend more and what you can do to take off the pressure.",
-          "blocks": [
-            {
-              "type": "HEADING",
-              "text": "What is FOMO?",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "FOMO (Fear Of Missing Out) is the fear of being left behind. On TikTok and Instagram, you see friends hitting cafes, going to concerts, or showing off new clothes. Your brain knows it's just a highlight reel, but your emotions still want to keep up."
-            },
-            {
-              "type": "EXAMPLE",
-              "title": "A familiar scene",
-              "text": "Your group chat invites you for bubble tea after school. You're not thirsty or hungry, but you don't want to sit home alone. Result: 35k for your third cup of the week."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "INFO",
-              "text": "You don't have to say no to everything. The goal is to choose when to join in, not join in every single time."
-            },
-            {
-              "type": "HEADING",
-              "text": "Three ways to curb spending FOMO",
-              "level": 2
-            },
-            {
-              "type": "LIST",
-              "ordered": false,
-              "items": [
-                "Set a weekend hang-out spending cap before Friday",
-                "Suggest free activities: taking a walk, playing sports at school",
-                "Mute shopping and flash sale notifications for a week to see if you miss anything"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "slug": "mua-sam-giam-stress",
-      "category": "GUIDE",
-      "readMinutes": 4,
-      "authorName": "Money&Me",
-      "publishedDaysAgo": 5,
-      "i18n": {
-        "vi": {
-          "title": "Mua sắm để giảm stress, khi nào thành vấn đề?",
-          "summary": "Retail therapy không xấu, nhưng nếu thành thói quen thì ví phản ứng trước.",
-          "seoTitle": "Retail therapy và học sinh",
-          "seoDescription": "Nhận biết khi mua sắm cảm xúc và cách thay thế rẻ hơn.",
-          "blocks": [
-            {
-              "type": "HEADING",
-              "text": "Mua vì vui vs mua vì thoát",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Sau một ngày thi căng, mua snack hoặc đồ nhỏ có thể giúp bạn cảm thấy tốt hơn. Vấn đề bắt đầu khi đó trở thành cách duy nhất để xử lý cảm xúc ,  và bạn không nhớ mình đã quẹt bao nhiêu lần."
-            },
-            {
-              "type": "KEY_TERM",
-              "term": "Retail therapy",
-              "definition": "Mua sắm để cải thiện tâm trạng. Ngắn hạn có thể hiệu quả; dài hạn dễ thành nợ cảm xúc lẫn nợ tiền."
-            },
-            {
-              "type": "LIST",
-              "ordered": false,
-              "items": [
-                "Đi bộ 15 phút thay vì mở app shop",
-                "Gọi cho một người bạn thay vì thêm vào giỏ",
-                "Ghi 1 câu: mình đang cảm thấy gì trước khi mua"
-              ]
-            }
-          ]
-        },
-        "en": {
-          "title": "Stress Shopping: When Does It Become a Problem?",
-          "summary": "Retail therapy isn't bad on its own, but when it becomes a routine, your wallet feels the pain first.",
-          "seoTitle": "Retail Therapy and Students",
-          "seoDescription": "Spot emotional shopping triggers and discover cheaper ways to destress.",
-          "blocks": [
-            {
-              "type": "HEADING",
-              "text": "Shopping for fun vs. shopping to escape",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "After a stressful exam, grabbing a snack or a cute little item can give you a quick lift. The trouble starts when that becomes your only way to deal with feelings—and you lose track of how many times you've tapped to pay."
-            },
-            {
-              "type": "KEY_TERM",
-              "term": "Retail therapy",
-              "definition": "Shopping to boost your mood. It might help in the short term, but long term it can pile up emotional debt and empty your wallet."
-            },
-            {
-              "type": "LIST",
-              "ordered": false,
-              "items": [
-                "Take a 15-minute walk instead of opening a shopping app",
-                "Call a friend instead of adding items to your cart",
-                "Write down one sentence: what am I feeling right before I buy this?"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "slug": "the-tin-dung-lam-ban-tieu-nhieu-hon",
-      "category": "EXPLAINER",
-      "readMinutes": 5,
-      "authorName": "Money&Me",
-      "publishedDaysAgo": 7,
-      "i18n": {
-        "vi": {
-          "title": "Thẻ tín dụng & trả góp: vì sao bạn tiêu nhiều hơn?",
-          "summary": "Quẹt thẻ không đau như tiền mặt ,  não biết cách lừa chính mình.",
-          "seoTitle": "Thẻ tín dụng và học sinh",
-          "seoDescription": "Hiểu hiệu ứng thanh toán không dùng tiền mặt trước khi dùng thẻ phụ huynh.",
-          "blocks": [
-            {
-              "type": "HEADING",
-              "text": "Hiệu ứng tiền mặt vs không tiền mặt",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Khi trả bằng tiền mặt, bạn thấy ví mỏng đi. Khi quẹt thẻ hoặc trả góp 0%, cảm giác chi tiêu bị trì hoãn ,  bạn tận hưởng ngay, đau ví sau. Nhiều học sinh THPT dùng thẻ phụ huynh hoặc ví điện tử liên kết ngân hàng mà không theo dõi tổng tháng."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "WARNING",
-              "title": "Cẩn thận trả góp",
-              "text": "0% lãi suất không có nghĩa miễn phí. Phí ẩn, mua thêm vì trả chậm, và nợ chồng nợ là rủi ro thật ,  kể cả với người trẻ."
-            },
-            {
-              "type": "LIST",
-              "ordered": false,
-              "items": [
-                "Hỏi bố mẹ hạn mức và quy tắc dùng thẻ",
-                "Ghi lại mỗi giao dịch trong app Chia ví",
-                "Chờ 24h trước khi mua đồ >100k bằng thẻ"
-              ]
-            }
-          ]
-        },
-        "en": {
-          "title": "Credit Cards & Installments: Why Do You Spend More?",
-          "summary": "Swiping doesn't hurt like handing over cash—your brain is playing tricks on you.",
-          "seoTitle": "Credit Cards and Students",
-          "seoDescription": "Understand the cashless spending effect before using cards or e-wallets.",
-          "blocks": [
-            {
-              "type": "HEADING",
-              "text": "Cash vs. cashless effect",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "When you pay with cash, you physically feel your wallet getting thinner. Swiping a card or choosing 0% installment delays that sting—you get the fun now and feel the pain later. Many high schoolers use secondary cards from parents or linked e-wallets without tracking the monthly total."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "WARNING",
-              "title": "Watch out for installments",
-              "text": "0% interest doesn't mean free money. Hidden fees, overspending because payments are delayed, and debt stacking up are very real risks, even for young people."
-            },
-            {
-              "type": "LIST",
-              "ordered": false,
-              "items": [
-                "Ask your parents about spending limits and ground rules for card use",
-                "Log every transaction in the Jar Budgeting app",
-                "Wait 24 hours before buying anything over 100k VND with a card"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "slug": "yolo-va-chi-tieu",
-      "category": "STORY",
-      "readMinutes": 4,
-      "authorName": "Money&Me",
-      "publishedDaysAgo": 10,
-      "i18n": {
-        "vi": {
-          "title": "YOLO và chi tiêu: sống hiện tại sao cho đúng?",
-          "summary": "\"Chỉ sống một lần\" đúng ,  nhưng hết tiền giữa tháng thì sống kiểu gì?",
-          "seoTitle": "YOLO và tiền tiêu vặt",
-          "seoDescription": "Cân bằng trải nghiệm và tương lai khi còn đi học.",
-          "blocks": [
-            {
-              "type": "HEADING",
-              "text": "YOLO không có nghĩa tiêu hết mọi thứ",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Tuổi học sinh là lúc tạo kỷ niệm ,  concert, đi chơi nhóm, thử đồ mới. Nhưng YOLO bản toxic là dùng làm lý do chi mọi thứ rồi phải vay bạn bè giữa tháng."
-            },
-            {
-              "type": "EXAMPLE",
-              "title": "Cách YOLO lành mạnh",
-              "text": "Chọn 1–2 trải nghiệm/tháng thật sự muốn (ví dụ: concert, đi chơi xa). Phần còn lại: ăn rẻ quanh trường, thử thách không trà sữa, tiết kiệm cho khoản đó."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "TIP",
-              "text": "Hỏi: \"Mình sẽ nhớ khoản này sau 1 tháng không?\" Nếu không ,  có thể bỏ qua."
-            }
-          ]
-        },
-        "en": {
-          "title": "YOLO and Spending: Living in the Present the Right Way",
-          "summary": "\"You only live once\" is true—but how do you live if you run out of cash mid-month?",
-          "seoTitle": "YOLO and Allowance",
-          "seoDescription": "Balance making memories with your future while you're still in school.",
-          "blocks": [
-            {
-              "type": "HEADING",
-              "text": "YOLO doesn't mean blowing through everything",
-              "level": 2
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "High school is the time for great memories—concerts, squad hangouts, trying new spots. But the toxic version of YOLO is using it as an excuse to buy everything, only to borrow cash from friends by mid-month."
-            },
-            {
-              "type": "EXAMPLE",
-              "title": "A healthy way to YOLO",
-              "text": "Pick 1–2 experiences a month you truly care about (like a concert or a trip). For the rest: eat street food near school, try a no-bubble-tea challenge, and save up for those special moments."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "TIP",
-              "text": "Ask yourself: \"Will I even remember this purchase in a month?\" If not, you can safely skip it."
-            }
-          ]
-        }
-      }
-    },
     {
       "slug": "cau-chuyen-lam-phat-qua-ly-tra-sua",
       "category": "EXPLAINER",
       "readMinutes": 6,
       "authorName": "Money&Me",
-      "publishedDaysAgo": 1,
+      "publishedAt": "2026-11-29",
       "i18n": {
         "vi": {
           "title": "Câu chuyện “Lạm phát” qua ly trà sữa",
@@ -821,11 +302,451 @@
       }
     },
     {
+      "slug": "nghe-thuat-lap-ngan-sach-ca-nhan",
+      "category": "GUIDE",
+      "readMinutes": 7,
+      "authorName": "Money&Me",
+      "publishedAt": "2026-11-26",
+      "i18n": {
+        "vi": {
+          "title": "Budgeting: Nghệ thuật lập ngân sách cá nhân - kiểm soát dòng tiền, làm chủ tài chính",
+          "summary": "Làm chủ tài chính từ những khoản chi nhỏ nhất: hướng dẫn lập ngân sách cá nhân, phân loại Needs - Wants và áp dụng quy tắc 50/30/20 hiệu quả.",
+          "seoTitle": "Nghệ thuật lập ngân sách cá nhân",
+          "seoDescription": "Hướng dẫn lập ngân sách cá nhân cho học sinh: kiểm soát dòng tiền, phân loại nhu cầu và áp dụng quy tắc 50/30/20.",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Dạo gần đây trên mạng xã hội, một bức ảnh với dòng chú thích “Nhìn ảnh này mọi người có nhận ra đây là 1 triệu không?” đang trở nên viral. Nhìn vào những số tiền tưởng chừng rất nhỏ kia, chắc chúng ta cũng đều giật mình với các khoản chi hàng ngày của bản thân. Tuy chỉ vài chục nghìn một nhưng tích lại thì thật là nhiều, và vấn đề là nếu có ghi chép lại, chúng ta cũng thường bỏ qua những con số vài chục này. Rồi đến cuối tuần hoặc cuối tháng, nhiều người sẽ lại thắc mắc không biết tiền đi đâu mà nhanh thế."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Để giải quyết vấn đề “tiêu trước nhớ sau” này, kỹ năng lập ngân sách cá nhân (Personal Budgeting) chính là chìa khóa. Trong quản lý tài chính, ngân sách không đơn thuần là bảng ghi chép những khoản tiền đã chi tiêu. Đó là một kế hoạch giúp bạn chủ động phân bổ thu nhập, kiểm soát dòng tiền và xác định thứ tự ưu tiên cho các mục tiêu tài chính của mình."
+            },
+            {
+              "type": "HEADING",
+              "level": 2,
+              "text": "1. Ngân sách cá nhân là gì?"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Ngân sách cá nhân (Personal Budget) là kế hoạch dự kiến thu nhập và chi tiêu của một cá nhân trong một khoảng thời gian nhất định, thường là theo tuần hoặc theo tháng. Về cơ bản, một ngân sách cá nhân cần trả lời ba câu hỏi:"
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Income: Bạn có bao nhiêu tiền?",
+                "Expenses: Bạn dự kiến sử dụng số tiền đó vào những khoản nào?",
+                "Savings: Bạn sẽ dành lại bao nhiêu cho các mục tiêu trong tương lai?"
+              ]
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "INFO",
+              "title": "Công thức ngân sách cơ bản",
+              "text": "Dòng tiền ròng = Tổng thu nhập − Tổng chi tiêu\n• Thu nhập > Chi tiêu: Dòng tiền dương, bạn có tiền dư để tiết kiệm hoặc đầu tư.\n• Chi tiêu > Thu nhập: Ngân sách bị âm, bạn cần cắt giảm chi tiêu hoặc tăng thêm thu nhập."
+            },
+            {
+              "type": "HEADING",
+              "level": 2,
+              "text": "2. Hiểu rõ thu nhập và các khoản chi tiêu"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Trước khi xây dựng một kế hoạch ngân sách, điều đầu tiên cần làm là xác định chính xác nguồn tiền đi vào và những khoản tiền đi ra. Đối với học sinh, các nguồn thu nhập có thể bao gồm tiền tiêu vặt từ gia đình, tiền thưởng học tập, tiền từ công việc làm thêm phù hợp độ tuổi hoặc quà tặng dịp đặc biệt. Khi lập ngân sách, nên phân biệt thu nhập trước khấu trừ (Gross Income) và thu nhập thực nhận (Net Income), ưu tiên sử dụng thu nhập thực nhận để kế hoạch phản ánh đúng số tiền thực tế bạn có thể sử dụng."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Về chi phí, theo OpenStax (2023), chi phí cá nhân có thể được phân thành hai nhóm theo mức độ thay đổi theo thời gian:\n• Fixed Expenses (Chi phí cố định): Những khoản chi tương đối ổn định hoặc định kỳ, ví dụ phí đăng ký khóa học hàng tháng hay tiền thuê trọ.\n• Variable Expenses (Chi phí biến đổi): Những khoản chi thay đổi tùy theo nhu cầu và tần suất sử dụng, ví dụ đồ ăn vặt, mua sắm đồ dùng cá nhân hay đi lại."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Song song với đó là việc phân biệt Needs và Wants:\n• Needs (Nhu cầu thiết yếu): Những khoản chi cần thiết để duy trì sinh hoạt cơ bản như ăn uống, đi lại và học tập.\n• Wants (Nhu cầu cá nhân): Những khoản chi giúp nâng cao trải nghiệm sống như xem phim, ăn hàng hay theo đuổi sở thích nhưng không đe dọa sinh hoạt thiết yếu nếu cắt giảm."
+            },
+            {
+              "type": "HEADING",
+              "level": 2,
+              "text": "3. Quy tắc 50/30/20: Công thức phân bổ ngân sách phổ biến"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Một trong những phương pháp lập ngân sách được sử dụng rộng rãi nhất là quy tắc 50/30/20. Theo phương pháp này, thu nhập thực nhận được phân bổ thành ba nhóm chính:"
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "50% – Needs: Nhu cầu thiết yếu như ăn uống, đi lại, học tập và sinh hoạt cơ bản.",
+                "30% – Wants: Nhu cầu cá nhân như giải trí, mua sắm và sở thích riêng.",
+                "20% – Savings & Debt Repayment: Tiết kiệm, xây dựng quỹ dự phòng và trả nợ."
+              ]
+            },
+            {
+              "type": "TABLE",
+              "caption": "Ví dụ phân bổ ngân sách theo quy tắc 50/30/20",
+              "headers": [
+                "Nhóm ngân sách",
+                "Tỷ lệ",
+                "Ví dụ 1.000.000đ",
+                "Ví dụ 2.000.000đ"
+              ],
+              "rows": [
+                [
+                  "Nhu cầu thiết yếu (Needs)",
+                  "50%",
+                  "500.000đ",
+                  "1.000.000đ"
+                ],
+                [
+                  "Nhu cầu cá nhân (Wants)",
+                  "30%",
+                  "300.000đ",
+                  "600.000đ"
+                ],
+                [
+                  "Tiết kiệm (Savings)",
+                  "20%",
+                  "200.000đ",
+                  "400.000đ"
+                ],
+                [
+                  "Tổng cộng",
+                  "100%",
+                  "1.000.000đ",
+                  "2.000.000đ"
+                ]
+              ]
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Quy tắc 50/30/20 không phải công thức cứng nhắc bắt buộc cho tất cả mọi người. Tùy theo hoàn cảnh cụ thể, học sinh có thể linh hoạt điều chỉnh thành 60/20/20 hoặc 70/20/10 để phù hợp với thực tế cuộc sống của mình."
+            },
+            {
+              "type": "HEADING",
+              "level": 2,
+              "text": "4. 5 Bước xây dựng ngân sách cá nhân hiệu quả"
+            },
+            {
+              "type": "LIST",
+              "ordered": true,
+              "items": [
+                "Bước 1 - Xác định tổng thu nhập: Ghi lại tất cả nguồn tiền nhận được trong kỳ; nếu thu nhập biến động, hãy lấy mức trung bình các tháng trước.",
+                "Bước 2 - Theo dõi các khoản chi tiêu: Ghi chép trung thực mọi khoản chi trong ít nhất 2 đến 4 tuần, kể cả các món đồ uống nhỏ.",
+                "Bước 3 - Phân loại và phân bổ: Chia các khoản chi vào các nhóm Needs, Wants và Savings dựa trên tỷ lệ mục tiêu.",
+                "Bước 4 - So sánh dự kiến với thực tế: Cuối kỳ, đối chiếu chi tiêu thực tế với kế hoạch để nhận diện ngay các khoản vượt ngưỡng.",
+                "Bước 5 - Đánh giá và điều chỉnh: Tinh chỉnh lại các mức chi tiêu để thích ứng với thay đổi trong đời sống thực tế."
+              ]
+            },
+            {
+              "type": "HEADING",
+              "level": 2,
+              "text": "5. Những sai lầm thường gặp và lời khuyên cho học sinh"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Khi bắt đầu lập ngân sách, người trẻ thường gặp 4 sai lầm phổ biến: không ghi chép những khoản chi nhỏ, đặt mục tiêu tiết kiệm phi thực tế, quên dự trù quỹ phát sinh đột xuất, và bỏ bê không cập nhật kế hoạch. Theo CFPB, việc theo dõi chi tiêu liên tục ít nhất hai tuần sẽ giúp bạn nhìn rõ những thói quen tiêu tiền vô thức của mình."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Làm chủ tài chính không bắt đầu khi bạn kiếm được thật nhiều tiền, mà bắt đầu từ cách bạn quản lý số tiền mình đang có trong tay. Ngay cả việc phân bổ một khoản tiền tiêu vặt nhỏ cũng là bài học thực tế quý giá giúp bạn xây dựng tính tự chủ và thói quen tích lũy vững chắc cho tương lai."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "INFO",
+              "title": "Nguồn tham khảo",
+              "text": "Nội dung được tổng hợp dựa trên các tài liệu giáo dục tài chính cá nhân của Cục Bảo vệ Tài chính Người tiêu dùng Hoa Kỳ (CFPB) và giáo trình Contemporary Mathematics của OpenStax, tập trung vào nguyên tắc lập ngân sách, phân loại chi tiêu, theo dõi dòng tiền và phương pháp 50/30/20."
+            }
+          ]
+        },
+        "en": {
+          "title": "Budgeting: Controlling Your Cash Flow and Taking Charge of Your Finances",
+          "summary": "Take control of your money from the smallest daily expenses: a step-by-step guide to personal budgeting, Needs vs. Wants, and the 50/30/20 rule.",
+          "seoTitle": "The Art of Personal Budgeting",
+          "seoDescription": "A practical guide to budgeting for students: cash flow tracking, expense categorization, and the 50/30/20 framework.",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Lately, a photo has been going viral on social media with the caption: \"Can you tell how much money this is?\" The answer is 1 million VND. Looking at all those seemingly small amounts, most of us probably winced at our own daily spending. A few tens of thousands here and there add up to a lot, and the problem is that even when we do keep track of our expenses, we tend to skip over these small amounts. Then, at the end of the week or month, many of us wonder where the money went so quickly."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "To tackle this \"spend first, remember later\" problem, personal budgeting is the key. In personal finance, a budget is more than a record of money already spent. It's a plan that helps you allocate your income, control your cash flow, and set priorities for your financial goals. According to OpenStax, building a budget helps people better understand their financial priorities as well as the limits of what they can afford to spend."
+            },
+            {
+              "type": "HEADING",
+              "level": 2,
+              "text": "1. What Is a Personal Budget?"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "A personal budget is a plan that estimates a person's income and expenses over a set period, usually a week or a month. At its core, a personal budget answers three questions:"
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Income: How much money do you have?",
+                "Expenses: What do you plan to spend it on?",
+                "Savings: How much will you set aside for future goals?"
+              ]
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "INFO",
+              "title": "Basic Cash Flow Formula",
+              "text": "Net cash flow = Total income − Total expenses\n• Income > Expenses: Positive cash flow, you have money left over to save or put toward other goals.\n• Expenses > Income: Your budget is in the red, and you need to cut spending or find ways to earn more."
+            },
+            {
+              "type": "HEADING",
+              "level": 2,
+              "text": "2. Understanding Your Income and Expenses"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Before building a budget, the first thing to do is pin down exactly where your money comes from and where it goes. For students, sources of income might include allowance from family, academic rewards, earnings from age-appropriate jobs, or gifts received on special occasions. It is best to budget using your net take-home income rather than gross earnings so your spending plan reflects the actual money you have available."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "According to OpenStax (2023), expenses can be categorized by how much they change over time:\n• Fixed expenses: costs that are relatively stable or recurring, such as monthly course subscriptions or room rent.\n• Variable expenses: costs that fluctuate depending on usage and needs, such as snacks, supplies, and entertainment."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Another crucial distinction is between Needs and Wants:\n• Needs: expenses required for basic necessities, such as food, transport, and school supplies.\n• Wants: expenses that enhance your lifestyle or satisfy desires—such as going to the movies or dining out—which can be temporarily reduced if your budget gets tight."
+            },
+            {
+              "type": "HEADING",
+              "level": 2,
+              "text": "3. The 50/30/20 Rule: A Popular Budgeting Framework"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "One of the most widely adopted personal budgeting methods is the 50/30/20 rule. Under this framework, after-tax income is divided into three main buckets:"
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "50% – Needs: food, transportation, education, and basic living costs.",
+                "30% – Wants: entertainment, dining out, shopping, and hobbies.",
+                "20% – Savings and Debt Repayment: savings, emergency fund, and paying off debt."
+              ]
+            },
+            {
+              "type": "TABLE",
+              "caption": "Sample 50/30/20 budget allocation",
+              "headers": [
+                "Category",
+                "Percentage",
+                "Example: 1,000,000 VND",
+                "Example: 2,000,000 VND"
+              ],
+              "rows": [
+                [
+                  "Needs (Essentials)",
+                  "50%",
+                  "500,000 VND",
+                  "1,000,000 VND"
+                ],
+                [
+                  "Wants (Lifestyle)",
+                  "30%",
+                  "300,000 VND",
+                  "600,000 VND"
+                ],
+                [
+                  "Savings & Debt",
+                  "20%",
+                  "200,000 VND",
+                  "400,000 VND"
+                ],
+                [
+                  "Total",
+                  "100%",
+                  "1,000,000 VND",
+                  "2,000,000 VND"
+                ]
+              ]
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "The 50/30/20 rule is a helpful benchmark rather than a strict dogma. Depending on your personal circumstances, you can adjust the ratios to 60/20/20 or 70/20/10 to best fit your real needs."
+            },
+            {
+              "type": "HEADING",
+              "level": 2,
+              "text": "4. Five Steps to Building an Effective Personal Budget"
+            },
+            {
+              "type": "LIST",
+              "ordered": true,
+              "items": [
+                "Step 1 - Determine your total income: Record all money received in the period, using an average if income is variable.",
+                "Step 2 - Track your expenses: Faithfully log every purchase for 2 to 4 weeks, including small snacks and drinks.",
+                "Step 3 - Categorize and allocate: Group expenses into Needs, Wants, and Savings using your chosen target ratio.",
+                "Step 4 - Compare planned vs. actual: At month-end, review whether real spending stayed within each category limit.",
+                "Step 5 - Review and adjust: Fine-tune your categories so the budget remains realistic and sustainable."
+              ]
+            },
+            {
+              "type": "HEADING",
+              "level": 2,
+              "text": "5. Common Budgeting Mistakes and Student Takeaways"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "When starting a budget, young people often fall into four common traps: overlooking micro-transactions, setting overly restrictive saving targets, failing to plan for unexpected one-off costs, and forgetting to keep the budget updated. According to the CFPB, tracking your spending continuously for at least two weeks reveals spending leaks you may not even realize exist."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Mastering personal finance doesn't start when you make a lot of money; it starts with how you manage the money you have right now. Even budgeting a modest weekly allowance builds foundational habits of intentionality, discipline, and long-term financial self-reliance."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "INFO",
+              "title": "References",
+              "text": "This content is compiled from personal finance education resources published by the Consumer Financial Protection Bureau (CFPB) and OpenStax Contemporary Mathematics, focusing on budgeting fundamentals, expense classification, cash flow tracking, and the 50/30/20 framework."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "goc-nhin-tam-ly-hoc-tai-chinh-ve-chi-tieu",
+      "category": "EXPLAINER",
+      "readMinutes": 6,
+      "authorName": "Money&Me",
+      "publishedAt": "2026-11-23",
+      "i18n": {
+        "vi": {
+          "title": "Góc nhìn từ Tâm lý học Tài chính về cách chúng ta chi tiêu hằng ngày",
+          "summary": "Đằng sau mỗi khoản chi không chỉ là những phép tính, mà còn có cảm xúc, tư duy và các lối tắt tâm lý âm thầm tác động đến quyết định của chúng ta.",
+          "seoTitle": "Tâm lý học Tài chính và cách chúng ta chi tiêu",
+          "seoDescription": "Khám phá cách cảm xúc, tư duy và các lối tắt tâm lý ảnh hưởng đến những quyết định chi tiêu hằng ngày của chúng ta.",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Bạn đã bao giờ thắc mắc vì sao với cùng một số tiền, có ngày ta cân đo đong đếm từng đồng, nhưng lại có những ngày ta sẵn sàng “mạnh tay” chi cho những cặp vé concert hay những món đồ hàng hiệu sang chảnh chỉ trong một nốt nhạc? Chúng ta thường mặc định rằng quản lý tài chính là việc cộng trừ những phép tính khô khan, là việc liệt kê những con số vào mỗi cuối ngày. Tuy nhiên, đằng sau đó, cảm xúc và tư duy mới là yếu tố âm thầm điều khiển mỗi khoản chi, mỗi lần chuyển khoản của chúng ta."
+            },
+            {
+              "type": "HEADING",
+              "text": "Chúng ta có thật sự tiêu tiền một cách lý trí?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Kinh tế học truyền thống thường giả định con người là những cá thể luôn lý trí, biết tự chủ đưa ra những quyết định phù hợp nhất với túi tiền của mình. Nhưng sự thật có thật sự màu hồng như vậy?"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Bắt đầu từ những năm 1970, hai nhà nghiên cứu Daniel Kahneman và Amos Tversky, những người được cho là đã đặt nền móng cho lĩnh vực Kinh tế học hành vi (Behavioral Economics), đã đảo ngược hoàn toàn khái niệm này. Các công trình nghiên cứu của họ đã thể hiện một hiện thực “phũ phàng” hơn rằng: những quyết định trong thực tế của con người hiếm khi dựa trên sự tính toán hoàn hảo. Thay vào đó, chúng ta thường bị tác động bởi lượng thông tin hạn chế, cảm xúc bộc phát tại thời điểm đó, và cả những “lối tắt tư duy” (heuristics), các phản xạ nhanh mà não bộ tự động tạo ra để tiết kiệm năng lượng khi suy nghĩ."
+            },
+            {
+              "type": "HEADING",
+              "text": "Tâm lý học Tài chính là gì?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Song song với Kinh tế học hành vi, ngành Tâm lý học Tài chính (Financial Psychology) đi sâu vào việc nghiên cứu các yếu tố nhận thức, xã hội và cảm xúc ảnh hưởng trực tiếp đến mối quan hệ giữa một cá nhân và tiền bạc."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Rút ví hay chuyển khoản không đơn thuần là một giao dịch thương mại, mà bản chất là một phản ứng tâm lý. Những cảm xúc như vui vẻ, căng thẳng, lo âu hay những kỳ vọng cá nhân đều là những “mắt xích” quan trọng trong quá trình “rút ví” và chi tiêu của mỗi chúng ta."
+            },
+            {
+              "type": "HEADING",
+              "text": "Vì sao giới trẻ cần hiểu về tâm lý chi tiêu của chính mình?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Bước vào độ tuổi tập tự chủ tài chính, chúng ta, những người thường được cho là “bốc đồng trong cảm xúc”, phải đối mặt với vô vàn quyết định tiêu dùng mỗi ngày trong một nền kinh tế đầy biến động. Khi chưa hiểu được cơ chế vận hành của cảm xúc, chúng ta rất dễ rơi vào trạng thái hoang mang không hiểu vì sao tiền trong tài khoản lại “bốc hơi” nhanh đến thế."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Nhận diện được trạng thái tâm lý đằng sau mỗi lần chi tiêu không phải để bạn tự trách hay gắt gao với bản thân. Mục đích cốt lõi là giúp bạn gọi tên đúng cảm xúc của mình, từ đó từng bước giành lại sự chủ động và kiểm soát dòng tiền một cách bền vững."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Muốn vậy, việc hiểu về tâm lý và những yếu tố cảm xúc tác động đến các quyết định tài chính cá nhân là một điều vô cùng quan trọng. Hãy cùng chúng mình khám phá những “bẫy” tâm lý đang âm thầm tác động đến thói quen chi tiêu của các bạn trẻ qua chuỗi bài viết tiếp theo."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "INFO",
+              "title": "Nguồn tham khảo",
+              "text": "Nội dung được tổng hợp dựa trên nền tảng nghiên cứu về Tài chính hành vi (Behavioral Finance) và Tâm lý học Tài chính (Financial Psychology), được kiểm duyệt chuyên môn bởi Devon Frye (Psychology Today), đồng thời tích hợp nghiên cứu về thiên lệch nhận thức và heuristics của Daniel Kahneman và Amos Tversky."
+            }
+          ]
+        },
+        "en": {
+          "title": "Financial Psychology: How We Really Spend Money Every Day",
+          "summary": "Behind every expense isn't just math, but emotions, beliefs, and mental shortcuts quietly shaping our daily money decisions.",
+          "seoTitle": "Financial Psychology: How We Spend Money",
+          "seoDescription": "Discover how emotions, beliefs, and mental shortcuts shape our everyday spending choices.",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Have you ever wondered why, with the exact same amount of money, some days we count every single coin, while other days we don't hesitate to splurge on concert tickets or branded items in a heartbeat? We often assume that managing money is just about dry math, adding and subtracting numbers at the end of the day. But deep down, our emotions and mindset are what quietly drive every purchase and money transfer."
+            },
+            {
+              "type": "HEADING",
+              "text": "Do we really spend money rationally?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Traditional economics often assumes people are always rational and make the best decisions for their wallets. But is reality truly that straightforward?"
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Starting in the 1970s, researchers Daniel Kahneman and Amos Tversky—pioneers of Behavioral Economics—completely flipped that assumption. Their research revealed a harsher reality: our real-world decisions are rarely based on perfect calculations. Instead, we are constantly swayed by limited information, spur-of-the-moment emotions, and mental shortcuts (heuristics)—quick reflexes the brain automatically uses to save mental energy."
+            },
+            {
+              "type": "HEADING",
+              "text": "What is Financial Psychology?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Alongside behavioral economics, the field of Financial Psychology explores how cognitive, social, and emotional factors directly shape a person's relationship with money."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Opening your wallet or sending a bank transfer isn't just a commercial transaction; at its core, it's an emotional response. Feelings like joy, stress, anxiety, and personal expectations are all key drivers behind how we spend."
+            },
+            {
+              "type": "HEADING",
+              "text": "Why do young people need to understand their money psychology?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "As we start managing our own money, we face countless spending choices every day. When we don't understand how our emotions work, it's easy to wonder why the money in our bank account seems to vanish so quickly."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Recognizing the mindset behind your spending isn't about blaming yourself or being overly strict. The main goal is to name your emotions accurately, helping you take back control of your cash flow in a sustainable way."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "To do that, understanding how psychology and emotions shape financial choices is essential. Join us as we explore the mental traps quietly influencing teen spending habits in this article series."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "INFO",
+              "title": "References",
+              "text": "Synthesized from research in Behavioral Finance and Financial Psychology, fact-checked by Devon Frye (Psychology Today), and incorporating studies on cognitive biases and heuristics by Daniel Kahneman and Amos Tversky."
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "lai-kep-va-quy-tac-72",
       "category": "EXPLAINER",
       "readMinutes": 6,
       "authorName": "Money&Me",
-      "publishedDaysAgo": 3,
+      "publishedAt": "2026-11-20",
       "i18n": {
         "vi": {
           "title": "Vài trăm đồng tiền lãi mỗi tháng: Bao giờ tài khoản học sinh tăng gấp đôi?",
@@ -1141,7 +1062,7 @@
             },
             {
               "type": "PARAGRAPH",
-              "text": "Let's return to the familiar situation from the beginning. According to the State Bank of Vietnam's interest rate reports, average VND deposit rates at commercial banks for demand deposits and terms under one month typically hover around 0.1–0.2% per year. Let's see what that looks like in practice."
+              "text": "Let's return to the familiar situation from the beginning. According to the State Bank of Vietnam's interest rate report for May 2025, average VND deposit rates at commercial banks for demand deposits and terms under one month typically hover around 0.1–0.2% per year. Let's see what that looks like in practice."
             },
             {
               "type": "EXAMPLE",
@@ -1222,320 +1143,11 @@
       }
     },
     {
-      "slug": "nghe-thuat-lap-ngan-sach-ca-nhan",
-      "category": "GUIDE",
-      "readMinutes": 7,
-      "authorName": "Money&Me",
-      "publishedDaysAgo": 4,
-      "i18n": {
-        "vi": {
-          "title": "Budgeting: Nghệ thuật lập ngân sách cá nhân - kiểm soát dòng tiền, làm chủ tài chính",
-          "summary": "Làm chủ tài chính từ những khoản chi nhỏ nhất: hướng dẫn lập ngân sách cá nhân, phân loại Needs - Wants và áp dụng quy tắc 50/30/20 hiệu quả.",
-          "seoTitle": "Nghệ thuật lập ngân sách cá nhân",
-          "seoDescription": "Hướng dẫn lập ngân sách cá nhân cho học sinh: kiểm soát dòng tiền, phân loại nhu cầu và áp dụng quy tắc 50/30/20.",
-          "blocks": [
-            {
-              "type": "PARAGRAPH",
-              "text": "Dạo gần đây trên mạng xã hội, một bức ảnh với dòng chú thích “Nhìn ảnh này mọi người có nhận ra đây là 1 triệu không?” đang trở nên viral. Nhìn vào những số tiền tưởng chừng rất nhỏ kia, chắc chúng ta cũng đều giật mình với các khoản chi hàng ngày của bản thân. Tuy chỉ vài chục nghìn một nhưng tích lại thì thật là nhiều, và vấn đề là nếu có ghi chép lại, chúng ta cũng thường bỏ qua những con số vài chục này. Rồi đến cuối tuần hoặc cuối tháng, nhiều người sẽ lại thắc mắc không biết tiền đi đâu mà nhanh thế."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Để giải quyết vấn đề “tiêu trước nhớ sau” này, kỹ năng lập ngân sách cá nhân (Personal Budgeting) chính là chìa khóa. Trong quản lý tài chính, ngân sách không đơn thuần là bảng ghi chép những khoản tiền đã chi tiêu. Đó là một kế hoạch giúp bạn chủ động phân bổ thu nhập, kiểm soát dòng tiền và xác định thứ tự ưu tiên cho các mục tiêu tài chính của mình."
-            },
-            {
-              "type": "HEADING",
-              "level": 2,
-              "text": "1. Ngân sách cá nhân là gì?"
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Ngân sách cá nhân (Personal Budget) là kế hoạch dự kiến thu nhập và chi tiêu của một cá nhân trong một khoảng thời gian nhất định, thường là theo tuần hoặc theo tháng. Về cơ bản, một ngân sách cá nhân cần trả lời ba câu hỏi:"
-            },
-            {
-              "type": "LIST",
-              "ordered": false,
-              "items": [
-                "Income: Bạn có bao nhiêu tiền?",
-                "Expenses: Bạn dự kiến sử dụng số tiền đó vào những khoản nào?",
-                "Savings: Bạn sẽ dành lại bao nhiêu cho các mục tiêu trong tương lai?"
-              ]
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "INFO",
-              "title": "Công thức ngân sách cơ bản",
-              "text": "Dòng tiền ròng = Tổng thu nhập − Tổng chi tiêu\n• Thu nhập > Chi tiêu: Dòng tiền dương, bạn có tiền dư để tiết kiệm hoặc đầu tư.\n• Chi tiêu > Thu nhập: Ngân sách bị âm, bạn cần cắt giảm chi tiêu hoặc tăng thêm thu nhập."
-            },
-            {
-              "type": "HEADING",
-              "level": 2,
-              "text": "2. Hiểu rõ thu nhập và các khoản chi tiêu"
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Trước khi xây dựng một kế hoạch ngân sách, điều đầu tiên cần làm là xác định chính xác nguồn tiền đi vào và những khoản tiền đi ra. Đối với học sinh, các nguồn thu nhập có thể bao gồm tiền tiêu vặt từ gia đình, tiền thưởng học tập, tiền từ công việc làm thêm phù hợp độ tuổi hoặc quà tặng dịp đặc biệt. Khi lập ngân sách, nên phân biệt thu nhập trước khấu trừ (Gross Income) và thu nhập thực nhận (Net Income), ưu tiên sử dụng thu nhập thực nhận để kế hoạch phản ánh đúng số tiền thực tế bạn có thể sử dụng."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Về chi phí, theo OpenStax (2023), chi phí cá nhân có thể được phân thành hai nhóm theo mức độ thay đổi theo thời gian:\n• Fixed Expenses (Chi phí cố định): Những khoản chi tương đối ổn định hoặc định kỳ, ví dụ phí đăng ký khóa học hàng tháng hay tiền thuê trọ.\n• Variable Expenses (Chi phí biến đổi): Những khoản chi thay đổi tùy theo nhu cầu và tần suất sử dụng, ví dụ đồ ăn vặt, mua sắm đồ dùng cá nhân hay đi lại."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Song song với đó là việc phân biệt Needs và Wants:\n• Needs (Nhu cầu thiết yếu): Những khoản chi cần thiết để duy trì sinh hoạt cơ bản như ăn uống, đi lại và học tập.\n• Wants (Nhu cầu cá nhân): Những khoản chi giúp nâng cao trải nghiệm sống như xem phim, ăn hàng hay theo đuổi sở thích nhưng không đe dọa sinh hoạt thiết yếu nếu cắt giảm."
-            },
-            {
-              "type": "HEADING",
-              "level": 2,
-              "text": "3. Quy tắc 50/30/20: Công thức phân bổ ngân sách phổ biến"
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Một trong những phương pháp lập ngân sách được sử dụng rộng rãi nhất là quy tắc 50/30/20. Theo phương pháp này, thu nhập thực nhận được phân bổ thành ba nhóm chính:"
-            },
-            {
-              "type": "LIST",
-              "ordered": false,
-              "items": [
-                "50% – Needs: Nhu cầu thiết yếu như ăn uống, đi lại, học tập và sinh hoạt cơ bản.",
-                "30% – Wants: Nhu cầu cá nhân như giải trí, mua sắm và sở thích riêng.",
-                "20% – Savings & Debt Repayment: Tiết kiệm, xây dựng quỹ dự phòng và trả nợ."
-              ]
-            },
-            {
-              "type": "TABLE",
-              "caption": "Ví dụ phân bổ ngân sách theo quy tắc 50/30/20",
-              "headers": [
-                "Nhóm ngân sách",
-                "Tỷ lệ",
-                "Ví dụ 1.000.000đ",
-                "Ví dụ 2.000.000đ"
-              ],
-              "rows": [
-                [
-                  "Nhu cầu thiết yếu (Needs)",
-                  "50%",
-                  "500.000đ",
-                  "1.000.000đ"
-                ],
-                [
-                  "Nhu cầu cá nhân (Wants)",
-                  "30%",
-                  "300.000đ",
-                  "600.000đ"
-                ],
-                [
-                  "Tiết kiệm (Savings)",
-                  "20%",
-                  "200.000đ",
-                  "400.000đ"
-                ],
-                [
-                  "Tổng cộng",
-                  "100%",
-                  "1.000.000đ",
-                  "2.000.000đ"
-                ]
-              ]
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Quy tắc 50/30/20 không phải công thức cứng nhắc bắt buộc cho tất cả mọi người. Tùy theo hoàn cảnh cụ thể, học sinh có thể linh hoạt điều chỉnh thành 60/20/20 hoặc 70/20/10 để phù hợp với thực tế cuộc sống của mình."
-            },
-            {
-              "type": "HEADING",
-              "level": 2,
-              "text": "4. 5 Bước xây dựng ngân sách cá nhân hiệu quả"
-            },
-            {
-              "type": "LIST",
-              "ordered": true,
-              "items": [
-                "Bước 1 - Xác định tổng thu nhập: Ghi lại tất cả nguồn tiền nhận được trong kỳ; nếu thu nhập biến động, hãy lấy mức trung bình các tháng trước.",
-                "Bước 2 - Theo dõi các khoản chi tiêu: Ghi chép trung thực mọi khoản chi trong ít nhất 2 đến 4 tuần, kể cả các món đồ uống nhỏ.",
-                "Bước 3 - Phân loại và phân bổ: Chia các khoản chi vào các nhóm Needs, Wants và Savings dựa trên tỷ lệ mục tiêu.",
-                "Bước 4 - So sánh dự kiến với thực tế: Cuối kỳ, đối chiếu chi tiêu thực tế với kế hoạch để nhận diện ngay các khoản vượt ngưỡng.",
-                "Bước 5 - Đánh giá và điều chỉnh: Tinh chỉnh lại các mức chi tiêu để thích ứng với thay đổi trong đời sống thực tế."
-              ]
-            },
-            {
-              "type": "HEADING",
-              "level": 2,
-              "text": "5. Những sai lầm thường gặp và lời khuyên cho học sinh"
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Khi bắt đầu lập ngân sách, người trẻ thường gặp 4 sai lầm phổ biến: không ghi chép những khoản chi nhỏ, đặt mục tiêu tiết kiệm phi thực tế, quên dự trù quỹ phát sinh đột xuất, và bỏ bê không cập nhật kế hoạch. Theo CFPB, việc theo dõi chi tiêu liên tục ít nhất hai tuần sẽ giúp bạn nhìn rõ những thói quen tiêu tiền vô thức của mình."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Làm chủ tài chính không bắt đầu khi bạn kiếm được thật nhiều tiền, mà bắt đầu từ cách bạn quản lý số tiền mình đang có trong tay. Ngay cả việc phân bổ một khoản tiền tiêu vặt nhỏ cũng là bài học thực tế quý giá giúp bạn xây dựng tính tự chủ và thói quen tích lũy vững chắc cho tương lai."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "INFO",
-              "title": "Nguồn tham khảo",
-              "text": "Nội dung được tổng hợp dựa trên các tài liệu giáo dục tài chính cá nhân của Cục Bảo vệ Tài chính Người tiêu dùng Hoa Kỳ (CFPB) và giáo trình Contemporary Mathematics của OpenStax, tập trung vào nguyên tắc lập ngân sách, phân loại chi tiêu, theo dõi dòng tiền và phương pháp 50/30/20."
-            }
-          ]
-        },
-        "en": {
-          "title": "Budgeting: Controlling Your Cash Flow and Taking Charge of Your Finances",
-          "summary": "Take control of your money from the smallest daily expenses: a step-by-step guide to personal budgeting, Needs vs. Wants, and the 50/30/20 rule.",
-          "seoTitle": "The Art of Personal Budgeting",
-          "seoDescription": "A practical guide to budgeting for students: cash flow tracking, expense categorization, and the 50/30/20 framework.",
-          "blocks": [
-            {
-              "type": "PARAGRAPH",
-              "text": "Lately, a photo has been going viral on social media with the caption: \"Can you tell how much money this is?\" The answer is 1 million VND. Looking at all those seemingly small amounts, most of us probably winced at our own daily spending. A few tens of thousands here and there add up to a lot, and the problem is that even when we do keep track of our expenses, we tend to skip over these small amounts. Then, at the end of the week or month, many of us wonder where the money went so quickly."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "To tackle this \"spend first, remember later\" problem, personal budgeting is the key. In personal finance, a budget is more than a record of money already spent. It's a plan that helps you allocate your income, control your cash flow, and set priorities for your financial goals. According to OpenStax, building a budget helps people better understand their financial priorities as well as the limits of what they can afford to spend."
-            },
-            {
-              "type": "HEADING",
-              "level": 2,
-              "text": "1. What Is a Personal Budget?"
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "A personal budget is a plan that estimates a person's income and expenses over a set period, usually a week or a month. At its core, a personal budget answers three questions:"
-            },
-            {
-              "type": "LIST",
-              "ordered": false,
-              "items": [
-                "Income: How much money do you have?",
-                "Expenses: What do you plan to spend it on?",
-                "Savings: How much will you set aside for future goals?"
-              ]
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "INFO",
-              "title": "Basic Cash Flow Formula",
-              "text": "Net cash flow = Total income − Total expenses\n• Income > Expenses: Positive cash flow, you have money left over to save or put toward other goals.\n• Expenses > Income: Your budget is in the red, and you need to cut spending or find ways to earn more."
-            },
-            {
-              "type": "HEADING",
-              "level": 2,
-              "text": "2. Understanding Your Income and Expenses"
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Before building a budget, the first thing to do is pin down exactly where your money comes from and where it goes. For students, sources of income might include allowance from family, academic rewards, earnings from age-appropriate jobs, or gifts received on special occasions. It is best to budget using your net take-home income rather than gross earnings so your spending plan reflects the actual money you have available."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "According to OpenStax (2023), expenses can be categorized by how much they change over time:\n• Fixed expenses: costs that are relatively stable or recurring, such as monthly course subscriptions or room rent.\n• Variable expenses: costs that fluctuate depending on usage and needs, such as snacks, supplies, and entertainment."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Another crucial distinction is between Needs and Wants:\n• Needs: expenses required for basic necessities, such as food, transport, and school supplies.\n• Wants: expenses that enhance your lifestyle or satisfy desires—such as going to the movies or dining out—which can be temporarily reduced if your budget gets tight."
-            },
-            {
-              "type": "HEADING",
-              "level": 2,
-              "text": "3. The 50/30/20 Rule: A Popular Budgeting Framework"
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "One of the most widely adopted personal budgeting methods is the 50/30/20 rule. Under this framework, after-tax income is divided into three main buckets:"
-            },
-            {
-              "type": "LIST",
-              "ordered": false,
-              "items": [
-                "50% – Needs: food, transportation, education, and basic living costs.",
-                "30% – Wants: entertainment, dining out, shopping, and hobbies.",
-                "20% – Savings and Debt Repayment: savings, emergency fund, and paying off debt."
-              ]
-            },
-            {
-              "type": "TABLE",
-              "caption": "Sample 50/30/20 budget allocation",
-              "headers": [
-                "Category",
-                "Percentage",
-                "Example: 1,000,000 VND",
-                "Example: 2,000,000 VND"
-              ],
-              "rows": [
-                [
-                  "Needs (Essentials)",
-                  "50%",
-                  "500,000 VND",
-                  "1,000,000 VND"
-                ],
-                [
-                  "Wants (Lifestyle)",
-                  "30%",
-                  "300,000 VND",
-                  "600,000 VND"
-                ],
-                [
-                  "Savings & Debt",
-                  "20%",
-                  "200,000 VND",
-                  "400,000 VND"
-                ],
-                [
-                  "Total",
-                  "100%",
-                  "1,000,000 VND",
-                  "2,000,000 VND"
-                ]
-              ]
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "The 50/30/20 rule is a helpful benchmark rather than a strict dogma. Depending on your personal circumstances, you can adjust the ratios to 60/20/20 or 70/20/10 to best fit your real needs."
-            },
-            {
-              "type": "HEADING",
-              "level": 2,
-              "text": "4. Five Steps to Building an Effective Personal Budget"
-            },
-            {
-              "type": "LIST",
-              "ordered": true,
-              "items": [
-                "Step 1 - Determine your total income: Record all money received in the period, using an average if income is variable.",
-                "Step 2 - Track your expenses: Faithfully log every purchase for 2 to 4 weeks, including small snacks and drinks.",
-                "Step 3 - Categorize and allocate: Group expenses into Needs, Wants, and Savings using your chosen target ratio.",
-                "Step 4 - Compare planned vs. actual: At month-end, review whether real spending stayed within each category limit.",
-                "Step 5 - Review and adjust: Fine-tune your categories so the budget remains realistic and sustainable."
-              ]
-            },
-            {
-              "type": "HEADING",
-              "level": 2,
-              "text": "5. Common Budgeting Mistakes and Student Takeaways"
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Common traps include overlooking micro-transactions, setting overly restrictive saving targets, failing to plan for unexpected one-off costs, and forgetting to keep the budget updated. Tracking daily expenses for just a couple of weeks reveals spending leaks you may not even realize exist."
-            },
-            {
-              "type": "PARAGRAPH",
-              "text": "Mastering personal finance doesn't start when you make a lot of money; it starts with how you manage the money you have right now. Even budgeting a modest weekly allowance builds foundational habits of intentionality, discipline, and long-term financial self-reliance."
-            },
-            {
-              "type": "CALLOUT",
-              "variant": "INFO",
-              "title": "References",
-              "text": "This content is compiled from personal finance education resources published by the Consumer Financial Protection Bureau (CFPB) and OpenStax Contemporary Mathematics, focusing on budgeting fundamentals, expense classification, cash flow tracking, and the 50/30/20 framework."
-            }
-          ]
-        }
-      }
-    },
-    {
       "slug": "thich-nghi-voi-muc-gia-moi",
       "category": "EXPLAINER",
       "readMinutes": 5,
       "authorName": "Money&Me",
-      "publishedDaysAgo": 6,
+      "publishedAt": "2026-11-17",
       "i18n": {
         "vi": {
           "title": "Khi \"đắt quá\" trở thành \"bình thường\": Vì sao chúng ta dần thích nghi với mức giá mới?",
@@ -1645,19 +1257,19 @@
             {
               "type": "HEADING",
               "level": 2,
-              "text": "1. A 60,000 VND Milk Tea: Expensive or Just Normal?"
+              "text": "1. A 60,000 VND Bubble Tea: Expensive or Just Normal?"
             },
             {
               "type": "PARAGRAPH",
-              "text": "Imagine moving from a small town to Hanoi for school. Back home, 30,000 VND was already a fairly common price for a cup of milk tea. But in your new city, drinks priced between 50,000 and 70,000 VND are everywhere you look."
+              "text": "Imagine moving from a small town to Hanoi for school. Back home, 30,000 VND was already a fairly common price for a cup of bubble tea. But in your new city, drinks priced between 50,000 and 70,000 VND are everywhere you look."
             },
             {
               "type": "PARAGRAPH",
-              "text": "During your first few weeks, those prices probably feel exorbitant. You hesitate before ordering, search out cheaper shops, or pass altogether. A few months in, though, after seeing those numbers day in and day out, that initial hesitation fades. A 60,000 VND milk tea doesn't shock you anymore; in fact, you might start viewing it as completely standard."
+              "text": "During your first few weeks, those prices probably feel exorbitant. You hesitate before ordering, search out cheaper shops, or pass altogether. A few months in, though, after seeing those numbers day in and day out, that initial hesitation fades. A 60,000 VND bubble tea doesn't shock you anymore; in fact, you might start viewing it as completely standard."
             },
             {
               "type": "PARAGRAPH",
-              "text": "What changed? Your income hasn't necessarily grown, and the cup of milk tea is the same drink, yet your psychological appraisal of the price has undergone a major shift. This is a classic demonstration of price adaptation in consumer psychology."
+              "text": "What changed? Your income hasn't necessarily grown, and the cup of bubble tea is the same drink, yet your psychological appraisal of the price has undergone a major shift. This is a classic demonstration of price adaptation in consumer psychology."
             },
             {
               "type": "HEADING",
@@ -1738,11 +1350,102 @@
       }
     },
     {
+      "slug": "fomo-va-tieu-dung",
+      "category": "EXPLAINER",
+      "readMinutes": 5,
+      "authorName": "Money&Me",
+      "publishedAt": "2026-11-14",
+      "i18n": {
+        "vi": {
+          "title": "FOMO và áp lực tiêu dùng trên mạng xã hội",
+          "summary": "Story bạn bè, trend TikTok, flash sale, tiền bay trước khi kịp suy nghĩ.",
+          "seoTitle": "FOMO và chi tiêu học sinh",
+          "seoDescription": "Cách mạng xã hội khiến bạn tiêu nhiều hơn và làm gì để giảm áp lực.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "FOMO là gì?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "FOMO (Fear Of Missing Out) là nỗi sợ bị bỏ lại phía sau. Trên TikTok, Instagram, bạn thấy bạn đi cafe, concert, mua đồ mới, não bạn hiểu đó là highlight reel, nhưng cảm xúc vẫn muốn bắt kịp."
+            },
+            {
+              "type": "EXAMPLE",
+              "title": "Tình huống quen",
+              "text": "Nhóm chat rủ đi uống trà sữa sau giờ học. Bạn không đói, nhưng sợ ngồi một mình ở nhà. Kết quả: 35k ly trà sữa thứ ba trong tuần."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "INFO",
+              "text": "Không phải lúc nào cũng phải từ chối hết. Mục tiêu là chọn khi nào tham gia, chứ không phải tham gia mọi lúc."
+            },
+            {
+              "type": "HEADING",
+              "text": "Ba cách giảm FOMO chi tiêu",
+              "level": 2
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Đặt trần chi tiêu đi chơi cuối tuần trước thứ Sáu",
+                "Đề xuất hoạt động miễn phí: đi bộ, chơi thể thao ở trường",
+                "Tắt thông báo shop/sale 1 tuần thử xem có thiếu gì không"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "FOMO and Social Media Spending Pressure",
+          "summary": "Friends' stories, TikTok trends, flash sales—money flies out before you even get a chance to think.",
+          "seoTitle": "FOMO and Student Spending",
+          "seoDescription": "How social media drives you to spend more and what you can do to take off the pressure.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "What is FOMO?",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "FOMO (Fear Of Missing Out) is the fear of being left behind. On TikTok and Instagram, you see friends hitting cafes, going to concerts, or showing off new clothes. Your brain knows it's just a highlight reel, but your emotions still want to keep up."
+            },
+            {
+              "type": "EXAMPLE",
+              "title": "A familiar scene",
+              "text": "Your group chat invites you for bubble tea after school. You're not thirsty or hungry, but you don't want to sit home alone. Result: 35k for your third cup of the week."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "INFO",
+              "text": "You don't have to say no to everything. The goal is to choose when to join in, not join in every single time."
+            },
+            {
+              "type": "HEADING",
+              "text": "Three ways to curb spending FOMO",
+              "level": 2
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Set a weekend hang-out spending cap before Friday",
+                "Suggest free activities: taking a walk, playing sports at school",
+                "Mute shopping and flash sale notifications for a week to see if you miss anything"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "money-illusion-ao-tuong-tien-te",
       "category": "EXPLAINER",
       "readMinutes": 5,
       "authorName": "Money&Me",
-      "publishedDaysAgo": 8,
+      "publishedAt": "2026-11-11",
       "i18n": {
         "vi": {
           "title": "Money Illusion: Khi con số đánh lừa cảm nhận về giá trị đồng tiền",
@@ -1880,7 +1583,7 @@
             {
               "type": "EXAMPLE",
               "title": "Purchasing Power in Practice",
-              "text": "In 2020, a 100,000 VND note bought four cups of milk tea at 25,000 VND each. By 2026, with prices at 35,000 VND per cup, that exact same note only covers roughly two cups. The face value is unchanged, but its real-world purchasing power has been eroded."
+              "text": "In 2020, a 100,000 VND note bought four cups of bubble tea at 25,000 VND each. By 2026, with prices at 35,000 VND per cup, that exact same note only covers roughly two cups. The face value is unchanged, but its real-world purchasing power has been eroded."
             },
             {
               "type": "HEADING",
@@ -1951,6 +1654,304 @@
               "variant": "INFO",
               "title": "References",
               "text": "This article draws on academic research into Money Illusion in behavioral economics by Shafir, Diamond & Tversky (1997), Ziano et al. (2021), and Stephens & Tyran (2012)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "mua-sam-giam-stress",
+      "category": "GUIDE",
+      "readMinutes": 4,
+      "authorName": "Money&Me",
+      "publishedAt": "2026-11-08",
+      "i18n": {
+        "vi": {
+          "title": "Mua sắm để giảm stress, khi nào thành vấn đề?",
+          "summary": "Retail therapy không xấu, nhưng nếu thành thói quen thì ví phản ứng trước.",
+          "seoTitle": "Retail therapy và học sinh",
+          "seoDescription": "Nhận biết khi mua sắm cảm xúc và cách thay thế rẻ hơn.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "Mua vì vui vs mua vì thoát",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Sau một ngày thi căng, mua snack hoặc đồ nhỏ có thể giúp bạn cảm thấy tốt hơn. Vấn đề bắt đầu khi đó trở thành cách duy nhất để xử lý cảm xúc, và bạn không nhớ mình đã quẹt bao nhiêu lần."
+            },
+            {
+              "type": "KEY_TERM",
+              "term": "Retail therapy",
+              "definition": "Mua sắm để cải thiện tâm trạng. Ngắn hạn có thể hiệu quả; dài hạn dễ thành nợ cảm xúc lẫn nợ tiền."
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Đi bộ 15 phút thay vì mở app shop",
+                "Gọi cho một người bạn thay vì thêm vào giỏ",
+                "Ghi 1 câu: mình đang cảm thấy gì trước khi mua"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Stress Shopping: When Does It Become a Problem?",
+          "summary": "Retail therapy isn't bad on its own, but when it becomes a routine, your wallet feels the pain first.",
+          "seoTitle": "Retail Therapy and Students",
+          "seoDescription": "Spot emotional shopping triggers and discover cheaper ways to destress.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "Shopping for fun vs. shopping to escape",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "After a stressful exam, grabbing a snack or a cute little item can give you a quick lift. The trouble starts when that becomes your only way to deal with feelings—and you lose track of how many times you've tapped to pay."
+            },
+            {
+              "type": "KEY_TERM",
+              "term": "Retail therapy",
+              "definition": "Shopping to boost your mood. It might help in the short term, but long term it can pile up emotional debt and empty your wallet."
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Take a 15-minute walk instead of opening a shopping app",
+                "Call a friend instead of adding items to your cart",
+                "Write down one sentence: what am I feeling right before I buy this?"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tam-li-chi-tieu-gioi-tre",
+      "category": "EXPLAINER",
+      "readMinutes": 4,
+      "authorName": "Money&Me",
+      "publishedAt": "2026-11-05",
+      "i18n": {
+        "vi": {
+          "title": "Tâm lý chi tiêu tuổi trẻ: vì sao tiền cứ hết?",
+          "summary": "Cùng một khoản tiền tiêu vặt, có bạn giữ được còn bạn thì hết giữa tháng, thường không phải vì số tiền ít hơn.",
+          "seoTitle": "Tâm lý chi tiêu học sinh THPT",
+          "seoDescription": "Hiểu vì sao tiền tiêu vặt hết nhanh, không phải lúc nào cũng do bạn tiêu nhiều.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "Tiền không chỉ đi vào những thứ lớn",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Hầu hết tiền tiêu vặt của học sinh THPT biến mất qua những khoản nhỏ: trà sữa, snack, quẹt thẻ game, mua thêm đồ online vì sale. Mỗi khoản có vẻ vô hại, nhưng cộng dồn trong tháng thì thành con số đáng sợ."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "TIP",
+              "title": "Thử ngay",
+              "text": "Mở app ngân hàng hoặc ví điện tử, lọc giao dịch 7 ngày qua. Đánh dấu khoản nào là cần, khoản nào là muốn."
+            },
+            {
+              "type": "HEADING",
+              "text": "Ba thứ chi phối ví của bạn",
+              "level": 2
+            },
+            {
+              "type": "LIST",
+              "ordered": true,
+              "items": [
+                "Cảm xúc: stress, buồn, vui quá mức → mua cho đỡ nghĩ",
+                "Bạn bè: không muốn tụt hậu, ngại nói không khi được rủ",
+                "Thói quen: quẹt QR không đau như tiêu tiền mặt"
+              ]
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Nhận ra mình thuộc nhóm nào không có nghĩa là xấu. Đó là bước đầu để chọn cách chi khác, chứ không phải cắt hết mọi thứ vui."
+            }
+          ]
+        },
+        "en": {
+          "title": "Youth Spending Psychology: Why Does Money Disappear?",
+          "summary": "With the same allowance, some manage to save while others run out by mid-month—and it's usually not about having less.",
+          "seoTitle": "Teen Spending Psychology",
+          "seoDescription": "Understand why your allowance runs out so fast—it's not always about spending too much.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "Money doesn't just go to big purchases",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Most high schoolers' allowance disappears into little things: bubble tea, snacks, game top-ups, or impulse online shopping during flash sales. Each one seems harmless on its own, but added up over a month, it turns into a scary total."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "TIP",
+              "title": "Try this out",
+              "text": "Open your banking app or e-wallet and check the last 7 days of transactions. Label each one as a need or a want."
+            },
+            {
+              "type": "HEADING",
+              "text": "Three things controlling your wallet",
+              "level": 2
+            },
+            {
+              "type": "LIST",
+              "ordered": true,
+              "items": [
+                "Emotions: stressed, sad, or overly excited → spending to cope",
+                "Peer pressure: fear of missing out, shy to say no when invited",
+                "Habits: scanning QR codes hurts much less than handing over cash"
+              ]
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Realizing which group you fit into isn't a bad thing. It's the first step to spending differently—not cutting out all the fun."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "the-tin-dung-lam-ban-tieu-nhieu-hon",
+      "category": "EXPLAINER",
+      "readMinutes": 5,
+      "authorName": "Money&Me",
+      "publishedAt": "2026-11-02",
+      "i18n": {
+        "vi": {
+          "title": "Thẻ tín dụng & trả góp: vì sao bạn tiêu nhiều hơn?",
+          "summary": "Quẹt thẻ không đau như tiền mặt, não biết cách lừa chính mình.",
+          "seoTitle": "Thẻ tín dụng và học sinh",
+          "seoDescription": "Hiểu hiệu ứng thanh toán không dùng tiền mặt trước khi dùng thẻ phụ huynh.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "Hiệu ứng tiền mặt vs không tiền mặt",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Khi trả bằng tiền mặt, bạn thấy ví mỏng đi. Khi quẹt thẻ hoặc trả góp 0%, cảm giác chi tiêu bị trì hoãn, bạn tận hưởng ngay, đau ví sau. Nhiều học sinh THPT dùng thẻ phụ huynh hoặc ví điện tử liên kết ngân hàng mà không theo dõi tổng tháng."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "WARNING",
+              "title": "Cẩn thận trả góp",
+              "text": "0% lãi suất không có nghĩa miễn phí. Phí ẩn, mua thêm vì trả chậm, và nợ chồng nợ là rủi ro thật, kể cả với người trẻ."
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Hỏi bố mẹ hạn mức và quy tắc dùng thẻ",
+                "Ghi lại mỗi giao dịch trong app Chia ví",
+                "Chờ 24h trước khi mua đồ >100k bằng thẻ"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Credit Cards & Installments: Why Do You Spend More?",
+          "summary": "Swiping doesn't hurt like handing over cash—your brain is playing tricks on you.",
+          "seoTitle": "Credit Cards and Students",
+          "seoDescription": "Understand the cashless spending effect before using cards or e-wallets.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "Cash vs. cashless effect",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "When you pay with cash, you physically feel your wallet getting thinner. Swiping a card or choosing 0% installment delays that sting—you get the fun now and feel the pain later. Many high schoolers use secondary cards from parents or linked e-wallets without tracking the monthly total."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "WARNING",
+              "title": "Watch out for installments",
+              "text": "0% interest doesn't mean free money. Hidden fees, overspending because payments are delayed, and debt stacking up are very real risks, even for young people."
+            },
+            {
+              "type": "LIST",
+              "ordered": false,
+              "items": [
+                "Ask your parents about spending limits and ground rules for card use",
+                "Log every transaction in the Jar Budgeting app",
+                "Wait 24 hours before buying anything over 100k VND with a card"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "yolo-va-chi-tieu",
+      "category": "STORY",
+      "readMinutes": 4,
+      "authorName": "Money&Me",
+      "publishedAt": "2026-10-30",
+      "i18n": {
+        "vi": {
+          "title": "YOLO và chi tiêu: sống hiện tại sao cho đúng?",
+          "summary": "\"Chỉ sống một lần\" đúng, nhưng hết tiền giữa tháng thì sống kiểu gì?",
+          "seoTitle": "YOLO và tiền tiêu vặt",
+          "seoDescription": "Cân bằng trải nghiệm và tương lai khi còn đi học.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "YOLO không có nghĩa tiêu hết mọi thứ",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Tuổi học sinh là lúc tạo kỷ niệm: concert, đi chơi nhóm, thử đồ mới. Nhưng YOLO bản toxic là dùng làm lý do chi mọi thứ rồi phải vay bạn bè giữa tháng."
+            },
+            {
+              "type": "EXAMPLE",
+              "title": "Cách YOLO lành mạnh",
+              "text": "Chọn 1–2 trải nghiệm/tháng thật sự muốn (ví dụ: concert, đi chơi xa). Phần còn lại: ăn rẻ quanh trường, thử thách không trà sữa, tiết kiệm cho khoản đó."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "TIP",
+              "text": "Hỏi: \"Mình sẽ nhớ khoản này sau 1 tháng không?\" Nếu không, có thể bỏ qua."
+            }
+          ]
+        },
+        "en": {
+          "title": "YOLO and Spending: Living in the Present the Right Way",
+          "summary": "\"You only live once\" is true—but how do you live if you run out of cash mid-month?",
+          "seoTitle": "YOLO and Allowance",
+          "seoDescription": "Balance making memories with your future while you're still in school.",
+          "blocks": [
+            {
+              "type": "HEADING",
+              "text": "YOLO doesn't mean blowing through everything",
+              "level": 2
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "High school is the time for great memories—concerts, squad hangouts, trying new spots. But the toxic version of YOLO is using it as an excuse to buy everything, only to borrow cash from friends by mid-month."
+            },
+            {
+              "type": "EXAMPLE",
+              "title": "A healthy way to YOLO",
+              "text": "Pick 1–2 experiences a month you truly care about (like a concert or a trip). For the rest: eat street food near school, try a no-bubble-tea challenge, and save up for those special moments."
+            },
+            {
+              "type": "CALLOUT",
+              "variant": "TIP",
+              "text": "Ask yourself: \"Will I even remember this purchase in a month?\" If not, you can safely skip it."
             }
           ]
         }
