@@ -203,7 +203,7 @@ export default function HuChiTieuPage() {
         <EmptyState title={t("wallet.manage.emptyTitle")} description={t("wallet.manage.emptyDescription")} />
       ) : (
         <>
-          <Card tone="ink">
+          <Card tone="ink" className="[&_label]:text-paper">
             <CardBody className="space-y-3">
               <Field label={t("wallet.manage.totalBudget")} htmlFor="total-budget">
                 <MoneyInput

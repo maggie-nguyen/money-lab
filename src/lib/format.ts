@@ -41,13 +41,13 @@ export function formatVndShort(
   const sign = neg ? "-" : "";
   const t = createT(locale);
   if (abs >= 1_000_000_000n) {
-    return `${sign}${oneDecimal(abs, 1_000_000_000n)}${t("format.shortBillion")}`;
+    return `${sign}${oneDecimal(abs, 1_000_000_000n, locale)}${t("format.shortBillion")}`;
   }
   if (abs >= 1_000_000n) {
-    return `${sign}${oneDecimal(abs, 1_000_000n)}${t("format.shortMillion")}`;
+    return `${sign}${oneDecimal(abs, 1_000_000n, locale)}${t("format.shortMillion")}`;
   }
   if (abs >= 1_000n) {
-    return `${sign}${oneDecimal(abs, 1_000n)}${t("format.shortThousand")}`;
+    return `${sign}${oneDecimal(abs, 1_000n, locale)}${t("format.shortThousand")}`;
   }
   return `${sign}${abs.toString()}`;
 }
@@ -79,14 +79,15 @@ export function formatVndApprox(
   const word = unit === 1_000_000_000n ? t("format.billion") : t("format.million");
   const tenths = (abs * 10n) / unit;
   const exact = (tenths * unit) / 10n === abs;
-  const decimal = oneDecimal(abs, unit);
+  const decimal = oneDecimal(abs, unit, locale);
   return `${exact ? "" : t("format.about")}${neg ? "-" : ""}${decimal} ${word}`;
 }
 
-function oneDecimal(abs: bigint, unit: bigint): string {
+function oneDecimal(abs: bigint, unit: bigint, locale: Locale): string {
   const whole = abs / unit;
   const tenth = ((abs % unit) * 10n) / unit;
-  return tenth === 0n ? whole.toString() : `${whole},${tenth}`;
+  // Vietnamese writes 12,5 triệu; English writes 12.5 million.
+  return tenth === 0n ? whole.toString() : `${whole}${locale === "en" ? "." : ","}${tenth}`;
 }
 
 /** Integer bps → "12,5%". */

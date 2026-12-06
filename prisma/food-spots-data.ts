@@ -326,6 +326,7 @@ export const FOOD_CLUSTERS = [
     lng: 106.7098,
     name: "Sài Gòn",
     description: "Quán ăn giá học sinh quanh trường THPT — khu Bình Thạnh, Q.1, Q.3.",
+    en: { name: "Saigon", description: "Student-priced eateries around high schools in Binh Thanh, District 1 and District 3." },
   },
   {
     slug: "hanoi",
@@ -335,5 +336,6 @@ export const FOOD_CLUSTERS = [
     lng: 105.7821,
     name: "Hà Nội",
     description: "Căng tin, cơm bình dân quanh trường THPT và khu Cầu Giấy.",
+    en: { name: "Hanoi", description: "Canteens and budget rice eateries around high schools and the Cau Giay area." },
   },
 ] as const;

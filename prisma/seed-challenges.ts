@@ -12,6 +12,7 @@ const CHALLENGES = [
     title: "Kiểm soát chi tiêu",
     description: "Mỗi ngày cập nhật một lần từng khoản chi tiêu vào Money&Me trong vòng một tháng.",
     savingsHint: "",
+    en: { title: "Track Every Expense", description: "Log each of your expenses in Money&Me once a day for a whole month." },
   },
   {
     code: "NO_LATE_NIGHT_DEALS",
@@ -23,6 +24,7 @@ const CHALLENGES = [
     title: "Làm chủ bản thân sau 23h",
     description: "30 ngày không săn deal giảm giá lúc nửa đêm.",
     savingsHint: "",
+    en: { title: "After-11pm Self-Control", description: "30 days without hunting for midnight deals." },
   },
   {
     code: "SKIP_DOUBLE_DAY_SALES",
@@ -34,6 +36,7 @@ const CHALLENGES = [
     title: "Vượt bão Sale",
     description: "Không mua đồ vào các dịp sale đôi như 8/8, 9/9…",
     savingsHint: "",
+    en: { title: "Weather the Sale Storm", description: "Buy nothing during double-date sales like 8/8 and 9/9." },
   },
   {
     code: "WAIT_BEFORE_BUYING",
@@ -45,6 +48,7 @@ const CHALLENGES = [
     title: "Làm nguội",
     description: "15 lần đợi 24 giờ sau khi bỏ một món đồ vào giỏ hàng rồi mới quay lại xem mình có thật sự muốn mua không.",
     savingsHint: "",
+    en: { title: "Cool Down", description: "15 times, wait 24 hours after adding something to your cart before deciding whether you really want it." },
   },
   {
     code: "BRING_WATER_FROM_HOME",
@@ -56,6 +60,7 @@ const CHALLENGES = [
     title: "Nước tại gia",
     description: "30 ngày mang nước ở nhà đi học, không mua nước ở căng tin.",
     savingsHint: "",
+    en: { title: "Water From Home", description: "30 days of bringing water from home instead of buying drinks at the school canteen." },
   },
   {
     code: "NO_BUBBLE_TEA_MONTH",
@@ -67,6 +72,7 @@ const CHALLENGES = [
     title: "Trà sữa – Say No",
     description: "Thử thách 30 ngày không uống trà sữa.",
     savingsHint: "",
+    en: { title: "Bubble Tea – Say No", description: "A 30-day challenge with no bubble tea." },
   },
   {
     code: "CLEAN_SHOPPING_CART",
@@ -78,6 +84,7 @@ const CHALLENGES = [
     title: "Dọn giỏ hàng",
     description: "Mỗi tuần dọn giỏ hàng trên Shopee hoặc TikTok Shop một lần, xóa bớt những thứ không cần thiết và giữ chuỗi trong 4 tuần.",
     savingsHint: "",
+    en: { title: "Clean Out Your Cart", description: "Once a week, clear unnecessary items from your Shopee or TikTok Shop cart, and keep the streak for 4 weeks." },
   },
   {
     code: "COMMUTE_BY_BUS",
@@ -89,6 +96,7 @@ const CHALLENGES = [
     title: "Bus-fan",
     description: "Đi học hằng ngày bằng xe buýt thay vì thuê xe hoặc dùng xe máy.",
     savingsHint: "",
+    en: { title: "Bus Fan", description: "Take the bus to school every day instead of a ride-hailing bike or a motorbike." },
   },
   {
     code: "EAT_HOME_COOKED_MEALS",
@@ -100,6 +108,7 @@ const CHALLENGES = [
     title: "Cơm mẹ nấu",
     description: "7 ngày không đi ăn ngoài.",
     savingsHint: "",
+    en: { title: "Home Cooking", description: "7 days without eating out." },
   },
   {
     code: "SAVE_SMALL_NOTES",
@@ -111,6 +120,7 @@ const CHALLENGES = [
     title: "Vua tiền lẻ",
     description: "30 ngày bỏ riêng các tờ tiền mệnh giá 1.000đ, 2.000đ và 5.000đ; cuối tháng tổng kết và bỏ vào hũ tiết kiệm.",
     savingsHint: "",
+    en: { title: "Small Change King", description: "For 30 days, set aside every 1,000đ, 2,000đ and 5,000đ note; at the end of the month, count it up and add it to your savings jar." },
   },
 ] as const;
 
@@ -120,6 +130,14 @@ const LEGACY_CHALLENGE_SLUGS = [
   "mot-tuan-khong-grab",
   "cuoi-tuan-toi-da-100k",
 ] as const;
+
+/** Vietnamese is the source text; English mirrors it so the EN interface never shows Vietnamese. */
+function challengeTranslations(c: (typeof CHALLENGES)[number]) {
+  return [
+    { locale: "vi" as const, title: c.title, description: c.description, savingsHint: c.savingsHint },
+    { locale: "en" as const, title: c.en.title, description: c.en.description, savingsHint: c.savingsHint },
+  ];
+}
 
 export async function seedChallenges(): Promise<void> {
   for (const c of CHALLENGES) {
@@ -135,7 +153,7 @@ export async function seedChallenges(): Promise<void> {
         order: c.order,
         status: "PUBLISHED",
         translations: {
-          create: [{ locale: "vi", title: c.title, description: c.description, savingsHint: c.savingsHint }],
+          create: challengeTranslations(c),
         },
       },
       update: {
@@ -145,7 +163,7 @@ export async function seedChallenges(): Promise<void> {
         order: c.order,
         translations: {
           deleteMany: {},
-          create: [{ locale: "vi", title: c.title, description: c.description, savingsHint: c.savingsHint }],
+          create: challengeTranslations(c),
         },
       },
     });

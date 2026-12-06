@@ -192,7 +192,7 @@ export interface MoneyStat {
 export function MoneyReadout({ items }: { items: MoneyStat[] }) {
   const head = items.find((i) => i.primary);
   const rest = head ? items.filter((i) => i !== head) : items;
-  const approx = head ? formatVndApprox(head.vnd) : null;
+  const approx = head ? formatVndApprox(head.vnd, getClientLocale()) : null;
 
   return (
     <dl className="border-b border-rule">

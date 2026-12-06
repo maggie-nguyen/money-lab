@@ -11,6 +11,7 @@ import { prisma } from "../src/server/db";
 import { env } from "../src/server/config";
 import { uuidv7 } from "../src/server/lib/ids";
 import { blockSchema, localeSchema, slugSchema } from "../src/server/schemas/content";
+import { BADGE_CATALOG } from "../src/server/lib/badgeCatalog";
 
 const articleSeedSchema = z.object({
   slug: slugSchema,
@@ -32,40 +33,7 @@ const articleSeedSchema = z.object({
   ),
 });
 
-const V2_BADGES = [
-  {
-    code: "CHALLENGE_TIER_3",
-    kind: "SPECIAL" as const,
-    coinReward: 15,
-    criteria: { challengesCompleted: 3 },
-    title: "Tân binh giữ tiền",
-    description: "Hoàn thành 3 thử thách tiết kiệm",
-  },
-  {
-    code: "CHALLENGE_TIER_5",
-    kind: "SPECIAL" as const,
-    coinReward: 25,
-    criteria: { challengesCompleted: 5 },
-    title: "Tay chơi tiết kiệm",
-    description: "Hoàn thành 5 thử thách tiết kiệm",
-  },
-  {
-    code: "CHALLENGE_TIER_7",
-    kind: "SPECIAL" as const,
-    coinReward: 35,
-    criteria: { challengesCompleted: 7 },
-    title: "Cao thủ giữ ví",
-    description: "Hoàn thành 7 thử thách tiết kiệm",
-  },
-  {
-    code: "CHALLENGE_TIER_10",
-    kind: "SPECIAL" as const,
-    coinReward: 50,
-    criteria: { challengesCompleted: 10 },
-    title: "Bậc thầy giữ của",
-    description: "Hoàn thành 10 thử thách tiết kiệm",
-  },
-] as const;
+const V2_BADGES = BADGE_CATALOG;
 
 const V2_FLAGS: Array<{ key: string; enabled: boolean }> = [
   { key: "survey_prompt_enabled", enabled: false },
@@ -138,16 +106,14 @@ export async function seedV2Badges(): Promise<void> {
         criteria: b.criteria as Prisma.InputJsonValue,
       },
     });
-    await prisma.badgeTranslation.upsert({
-      where: { badgeId_locale: { badgeId: badge.id, locale: "vi" } },
-      create: {
-        badgeId: badge.id,
-        locale: "vi",
-        title: b.title,
-        description: b.description,
-      },
-      update: { title: b.title, description: b.description },
-    });
+    for (const locale of ["vi", "en"] as const) {
+      const tr = b[locale];
+      await prisma.badgeTranslation.upsert({
+        where: { badgeId_locale: { badgeId: badge.id, locale } },
+        create: { badgeId: badge.id, locale, title: tr.title, description: tr.description },
+        update: { title: tr.title, description: tr.description },
+      });
+    }
   }
   console.log(`✔ ${V2_BADGES.length} v2 badges`);
 }

@@ -100,7 +100,7 @@ function ChallengeCard({
 
         {completed && (
           <div className="rounded-[var(--radius-control)] border border-moss-200 bg-moss-50 px-3 py-2 text-center text-xs font-medium text-moss-700">
-            {t("wallet.habits.certificate")}
+            {t("wallet.habits.completed")}
           </div>
         )}
 

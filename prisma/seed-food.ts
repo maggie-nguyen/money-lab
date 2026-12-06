@@ -2,8 +2,8 @@ import { prisma } from "../src/server/db";
 import { uuidv7 } from "../src/server/lib/ids";
 import { FOOD_CLUSTERS, FOOD_SPOTS } from "./food-spots-data";
 
-/** Idempotent seed for map pins + sample community reviews. */
-export async function seedFoodMap(learnerEmail = "learner@moneylab.local"): Promise<void> {
+/** Map areas (names and blurbs in both languages). Production-safe: touches no user data. */
+export async function seedFoodClusters(): Promise<void> {
   for (const c of FOOD_CLUSTERS) {
     await prisma.foodCluster.upsert({
       where: { slug: c.slug },
@@ -15,7 +15,10 @@ export async function seedFoodMap(learnerEmail = "learner@moneylab.local"): Prom
         lat: c.lat,
         lng: c.lng,
         translations: {
-          create: [{ locale: "vi", name: c.name, description: c.description }],
+          create: [
+            { locale: "vi", name: c.name, description: c.description },
+            { locale: "en", name: c.en.name, description: c.en.description },
+          ],
         },
       },
       update: {
@@ -25,11 +28,19 @@ export async function seedFoodMap(learnerEmail = "learner@moneylab.local"): Prom
         lng: c.lng,
         translations: {
           deleteMany: {},
-          create: [{ locale: "vi", name: c.name, description: c.description }],
+          create: [
+            { locale: "vi", name: c.name, description: c.description },
+            { locale: "en", name: c.en.name, description: c.en.description },
+          ],
         },
       },
     });
   }
+}
+
+/** Idempotent seed for map pins + sample community reviews. */
+export async function seedFoodMap(learnerEmail = "learner@moneylab.local"): Promise<void> {
+  await seedFoodClusters();
 
   const clusterBySlug = Object.fromEntries(
     (await prisma.foodCluster.findMany({ where: { slug: { in: FOOD_CLUSTERS.map((c) => c.slug) } } })).map(
