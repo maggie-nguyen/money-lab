@@ -6,18 +6,17 @@ import {
   Card,
   CardBody,
   CardNavFooter,
-  Chip,
   LedgerLabel,
   PageBackLink,
   SectionContinueLink,
 } from "@/components/ui";
 
 const LIFE_SECTIONS = [
-  { href: "/food", key: "food", live: true },
-  { href: null, key: "transport", live: false },
-  { href: null, key: "fun", live: false },
-  { href: null, key: "shopping", live: false },
-  { href: null, key: "study", live: false },
+  { href: "/food", key: "food" },
+  { href: "/wallet/life/transport", key: "transport" },
+  { href: "/wallet/life/fun", key: "fun" },
+  { href: "/wallet/life/shopping", key: "shopping" },
+  { href: "/wallet/life/study", key: "study" },
 ] as const;
 
 export default function CuocSongPage() {
@@ -34,43 +33,19 @@ export default function CuocSongPage() {
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {LIFE_SECTIONS.map((s) => {
-          const inner = (
-            <Card
-              className={`flex h-full flex-col ${s.live ? "transition-colors hover:border-moss-200 hover:bg-paper-sunken" : "opacity-90"}`}
-            >
+        {LIFE_SECTIONS.map((s) => (
+          <Link key={s.key} href={s.href} className="group block h-full">
+            <Card className="flex h-full flex-col transition-colors hover:border-moss-200 hover:bg-paper-sunken">
               <CardBody className="flex flex-1 flex-col gap-3">
-                <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-base font-semibold">{t(`wallet.life.${s.key}.title`)}</h2>
-                  {s.live ? (
-                    <Chip tone="positive">{t("wallet.life.available")}</Chip>
-                  ) : (
-                    <Chip tone="neutral">{t("wallet.life.comingSoon")}</Chip>
-                  )}
-                </div>
+                <h2 className="text-base font-semibold">{t(`wallet.life.${s.key}.title`)}</h2>
                 <p className="flex-1 text-sm leading-relaxed text-ink-soft">
                   {t(`wallet.life.${s.key}.description`)}
                 </p>
-                {!s.live && (
-                  <ul className="space-y-1 border-t border-rule pt-3 text-xs text-ink-faint">
-                    {(t(`wallet.life.${s.key}.tips`) as string).split("|").map((tip) => (
-                      <li key={tip}>· {tip.trim()}</li>
-                    ))}
-                  </ul>
-                )}
-                {s.live && <CardNavFooter label={t("wallet.explore")} />}
+                <CardNavFooter label={t("wallet.explore")} />
               </CardBody>
             </Card>
-          );
-
-          return s.href ? (
-            <Link key={s.key} href={s.href} className="group block h-full">
-              {inner}
-            </Link>
-          ) : (
-            <div key={s.key}>{inner}</div>
-          );
-        })}
+          </Link>
+        ))}
       </div>
 
       <SectionContinueLink
