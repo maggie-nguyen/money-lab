@@ -120,6 +120,16 @@ const PILLARS = [
   { href: "/wallet/challenges", key: "habits", coverSlug: "wallet-habits", glyph: "habits" as const },
 ] as const;
 
+/** Where each "Sound familiar?" line leads, in the order of the wallet.moments message. */
+const MOMENT_LINKS = [
+  "/wallet/budget",
+  "/food",
+  "/wallet/life/fun",
+  "/wallet/life/shopping",
+  "/wallet/challenges",
+  "/wallet/mind",
+] as const;
+
 export default function WalletHubPage() {
   const t = useT();
   const moments = t("wallet.moments").split("|");
@@ -146,9 +156,7 @@ export default function WalletHubPage() {
                 tag={t(`wallet.${p.key}.tag`)}
                 title={t(`wallet.${p.key}.title`)}
                 description={t(`wallet.${p.key}.description`)}
-                meta={t("wallet.topicCount", {
-                  count: (t(`wallet.${p.key}.includes`) as string).split("|").length,
-                })}
+                meta={(t(`wallet.${p.key}.includes`) as string).split("|").join(" · ")}
               />
             ))}
           </div>
@@ -159,9 +167,15 @@ export default function WalletHubPage() {
             <LedgerLabel>{t("wallet.momentsLabel")}</LedgerLabel>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{t("wallet.momentsIntro")}</p>
             <ul className="mt-4 divide-y divide-rule border-y border-rule">
-              {moments.map((line) => (
-                <li key={line} className="py-2.5 text-sm text-ink-soft">
-                  {line.trim()}
+              {moments.map((line, i) => (
+                <li key={line}>
+                  <Link
+                    href={MOMENT_LINKS[i] ?? "/wallet"}
+                    className="flex items-center justify-between gap-3 py-2.5 text-sm text-ink-soft transition-colors hover:text-moss-700"
+                  >
+                    <span>{line.trim()}</span>
+                    <span aria-hidden className="text-moss-500">→</span>
+                  </Link>
                 </li>
               ))}
             </ul>

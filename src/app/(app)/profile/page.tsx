@@ -215,8 +215,6 @@ export default function ProfilePage() {
         <SectionTitle>{t("profile.activityTitle")}</SectionTitle>
         <RecentActivity />
       </section>
-
-      <p className="text-xs text-ink-faint">{t("profile.serverNote")}</p>
     </div>
   );
 }
