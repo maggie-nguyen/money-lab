@@ -10,11 +10,20 @@ import { listArticles } from "@/server/services/libraryService";
 import { ArticleLink } from "@/components/ArticleLink";
 import { createT } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/requestLocale";
+import { env } from "@/server/config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
   const t = createT(locale);
-  return { title: t("landing.metaTitle") };
+  const title = `Money&Me · ${t("landing.metaTitle")}`;
+  const description = t("landing.metaDescription");
+  return {
+    // Root layout's title.template only applies to child segments, not this page.
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { title, description, url: "/" },
+  };
 }
 
 const PILLARS: Array<{
@@ -58,9 +67,22 @@ export default async function LandingPage() {
   const locale = await getRequestLocale();
   const t = createT(locale);
   const { data: featuredArticles } = await listArticles({ limit: 3 }, locale);
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Money&Me",
+    alternateName: ["Money and Me", "Money & Me"],
+    url: env().APP_ORIGIN,
+    description: t("landing.metaDescription"),
+    inLanguage: ["vi", "en"],
+  };
 
   return (
     <div className="min-h-dvh bg-paper">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
       <SiteHeader />
 
       <main id="main">

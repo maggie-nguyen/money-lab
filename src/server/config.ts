@@ -5,8 +5,12 @@ const envSchema = z
   .object({
   DATABASE_URL: z.string().url().startsWith("postgres"),
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 chars"),
-  APP_ORIGIN: z.string().url(),
+  APP_ORIGIN: z
+    .string()
+    .url()
+    .transform((u) => u.replace(/\/+$/, "")),
   GOOGLE_CLIENT_ID: z.string().optional().default(""),
+  GOOGLE_SITE_VERIFICATION: z.string().optional().default(""),
   // Overridable so tests can point token verification at a local key set.
   GOOGLE_JWKS_URL: z
     .string()
