@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Be_Vietnam_Pro, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
@@ -84,6 +85,8 @@ const THEME_BOOT = `try{var t=localStorage.getItem("ml-theme");if(t==="dark"||t=
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getRequestLocale();
   const t = createT(locale);
+  const rawGaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
+  const gaId = /^G-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : "";
   return (
     <html lang={locale} className={`${serifDisplay.variable} ${bodySans.variable}`} suppressHydrationWarning>
       <head>
@@ -97,6 +100,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {t("skipToContent")}
         </a>
         <Providers locale={locale}>{children}</Providers>
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

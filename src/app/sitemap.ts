@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { env } from "@/server/config";
 import { libraryHref, ROUTES } from "@/lib/routes";
 import { publishedArticleSitemapEntries } from "@/server/services/libraryService";
+import { listFoodSpotSitemapEntries } from "@/server/services/foodMapService";
 
 /** Regenerated hourly; the library pages themselves render per request. */
 export const revalidate = 3600;
@@ -59,5 +60,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // half rather than a 500, and the next revalidation picks the articles up.
   }
 
-  return [...staticEntries, ...articles];
+  let spots: MetadataRoute.Sitemap = [];
+  try {
+    const spotRows = await listFoodSpotSitemapEntries();
+    spots = spotRows.map((s) => ({
+      url: `${origin}/food/spot/${s.id}`,
+      lastModified: s.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    }));
+  } catch {
+    // Same fallback if the database is unreachable during build.
+  }
+
+  return [...staticEntries, ...articles, ...spots];
 }

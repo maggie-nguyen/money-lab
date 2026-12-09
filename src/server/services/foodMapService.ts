@@ -422,3 +422,12 @@ export async function createCommunityFoodSpot(
     return pin;
   });
 }
+
+export async function listFoodSpotSitemapEntries(): Promise<Array<{ id: string; updatedAt: Date }>> {
+  return prisma.foodSpot.findMany({
+    where: mapVisibleSpotWhere,
+    select: { id: true, updatedAt: true },
+    orderBy: { order: "asc" },
+    take: 500,
+  });
+}

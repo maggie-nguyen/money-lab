@@ -14,8 +14,8 @@ import type { NextConfig } from "next";
  * 'unsafe-eval' in development, but it must never be enabled in production.
  */
 const scriptSrc = process.env.NODE_ENV === "development"
-  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://maps.googleapis.com"
-  : "script-src 'self' 'unsafe-inline' https://accounts.google.com https://maps.googleapis.com";
+  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://maps.googleapis.com https://www.googletagmanager.com"
+  : "script-src 'self' 'unsafe-inline' https://accounts.google.com https://maps.googleapis.com https://www.googletagmanager.com";
 
 const csp = [
   "default-src 'self'",
@@ -23,7 +23,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com",
   "img-src 'self' data: https: blob:",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https://accounts.google.com https://maps.googleapis.com https://maps.gstatic.com",
+  "connect-src 'self' https://accounts.google.com https://maps.googleapis.com https://maps.gstatic.com https://www.google-analytics.com https://region1.google-analytics.com",
   "frame-src https://www.youtube-nocookie.com https://accounts.google.com",
   "media-src 'self'",
   "object-src 'none'",
