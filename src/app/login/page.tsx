@@ -83,18 +83,18 @@ export default function LoginPage() {
           {t("auth.login.submit")}
         </Button>
       </form>
-      <div className="mt-6 space-y-2 text-center text-sm text-ink-soft">
+      <div className="mt-6 space-y-3 text-center text-sm text-ink-soft">
         <p>
           {t("auth.login.noAccount")}{" "}
           <Link href="/signup" className="text-moss-400 underline hover:text-moss-600">
             {t("auth.login.signupLink")}
           </Link>
         </p>
-        <p>
-          <Link href="/library" className="text-moss-400 underline hover:text-moss-600">
+        <Link href="/library" className="block">
+          <Button type="button" variant="secondary" className="w-full">
             {t("nav.library")}
-          </Link>
-        </p>
+          </Button>
+        </Link>
       </div>
     </SplitAuthShell>
   );
