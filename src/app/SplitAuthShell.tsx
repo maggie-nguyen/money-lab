@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useT } from "@/components/Providers";
 import { BrandLink } from "@/components/BrandLink";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LedgerScene } from "@/components/auth/LedgerScene";
 
 /**
@@ -25,7 +26,10 @@ export function SplitAuthShell({
   return (
     <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <div className="flex min-h-dvh flex-col px-6 py-8 lg:min-h-0 lg:px-10">
-        <BrandLink href="/" className="flex items-center gap-1.5 text-ink" />
+        <div className="flex items-center justify-between gap-4">
+          <BrandLink href="/" className="flex items-center gap-1.5 text-ink" />
+          <LanguageSwitcher />
+        </div>
 
         {/* The illustration panel is desktop only, so small screens get a strip of it. */}
         <div
@@ -47,11 +51,11 @@ export function SplitAuthShell({
           {footer ?? (
             <p>
               {t("authShell.consentPrefix")}{" "}
-              <Link href="/" className="underline hover:text-ink-soft">
+              <Link href="/terms" className="underline hover:text-ink-soft">
                 {t("authShell.terms")}
               </Link>{" "}
               {t("authShell.and")}{" "}
-              <Link href="/" className="underline hover:text-ink-soft">
+              <Link href="/privacy" className="underline hover:text-ink-soft">
                 {t("authShell.privacy")}
               </Link>
               .

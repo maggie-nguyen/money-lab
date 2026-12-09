@@ -335,25 +335,39 @@ export async function listSurveyResponses(surveyId: string, q: z.infer<typeof su
   };
 }
 
-/** Full CSV export (no pagination): one column per question id, RFC 4180 quoting. */
+/** CSV export (capped at 10k rows): one column per question id, RFC 4180 quoting + formula neutralization. */
 export async function surveyResponsesCsv(surveyId: string): Promise<{ filename: string; csv: string }> {
   const survey = await prisma.survey.findUnique({ where: { id: surveyId }, include: { questions: { orderBy: { order: "asc" } } } });
   if (!survey) throw notFound("Survey");
-  const rows = await prisma.surveyResponse.findMany({ where: { surveyId }, orderBy: { id: "asc" } });
+  const rows = await prisma.surveyResponse.findMany({
+    where: { surveyId },
+    orderBy: { id: "asc" },
+    take: 10_000,
+  });
   const esc = (v: unknown) => {
-    const s = v === null || v === undefined ? "" : typeof v === "string" ? v : JSON.stringify(v);
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    let s = v === null || v === undefined ? "" : typeof v === "string" ? v : JSON.stringify(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const header = ["responseId", "userId", "submittedAt", ...survey.questions.map((question) => `q${question.order}`)];
   const lines = [header.join(",")];
   for (const r of rows) {
-    const answers = (r.answers ?? {}) as Record<string, unknown>;
+    const answerMap: Record<string, unknown> = {};
+    if (Array.isArray(r.answers)) {
+      for (const item of r.answers as Array<{ questionId?: string; value?: unknown }>) {
+        if (item && typeof item.questionId === "string") {
+          answerMap[item.questionId] = item.value;
+        }
+      }
+    } else if (r.answers && typeof r.answers === "object") {
+      Object.assign(answerMap, r.answers as Record<string, unknown>);
+    }
     lines.push(
       [
         r.id,
         r.userId ?? "",
         r.submittedAt.toISOString(),
-        ...survey.questions.map((question) => esc(answers[question.id])),
+        ...survey.questions.map((question) => esc(answerMap[question.id])),
       ].join(","),
     );
   }

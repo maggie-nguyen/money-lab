@@ -10,6 +10,26 @@ const bodySchema = z.object({
 
 const MAX_REDIRECTS = 5;
 
+async function readTextPrefix(res: Response, maxBytes: number): Promise<string> {
+  if (!res.body) return "";
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let total = 0;
+  let out = "";
+  try {
+    while (total < maxBytes) {
+      const { done, value } = await reader.read();
+      if (done || !value) break;
+      const slice = value.byteLength > maxBytes - total ? value.subarray(0, maxBytes - total) : value;
+      out += decoder.decode(slice, { stream: true });
+      total += slice.byteLength;
+    }
+  } finally {
+    await reader.cancel().catch(() => undefined);
+  }
+  return out;
+}
+
 async function expandGoogleMapsUrl(initialUrl: string): Promise<string> {
   let current = initialUrl;
   for (let hop = 0; hop < MAX_REDIRECTS; hop++) {
@@ -27,6 +47,7 @@ async function expandGoogleMapsUrl(initialUrl: string): Promise<string> {
 
     const location = res.headers.get("location");
     if (res.status >= 300 && res.status < 400 && location) {
+      await res.body?.cancel().catch(() => undefined);
       current = new URL(location, current).toString();
       continue;
     }
@@ -34,19 +55,21 @@ async function expandGoogleMapsUrl(initialUrl: string): Promise<string> {
     // Some short links embed the canonical Google Maps URL in the HTML body
     const contentType = res.headers.get("content-type") ?? "";
     if (contentType.includes("text/html")) {
-      const html = (await res.text()).slice(0, 32_768);
+      const html = await readTextPrefix(res, 32_768);
       const match = html.match(/https:\/\/(?:www\.)?google\.com(?:\.vn)?\/maps\/[^"'\s<>]+/);
       if (match?.[0]) {
         const unescaped = match[0].replace(/&amp;/g, "&");
         if (isAllowedGoogleMapsUrl(unescaped)) return unescaped;
       }
+    } else {
+      await res.body?.cancel().catch(() => undefined);
     }
     break;
   }
   return current;
 }
 
-export const POST = withApi({ auth: "required", rateLimit: "read" }, async (ctx) => {
+export const POST = withApi({ auth: "required", rateLimit: "write" }, async (ctx) => {
   const { url } = await parseBody(ctx, bodySchema);
   if (!isAllowedGoogleMapsUrl(url)) {
     throw new AppError("VALIDATION_ERROR", "Only Google Maps links are supported.");

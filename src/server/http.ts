@@ -210,7 +210,10 @@ export function withApi(opts: ApiOptions, handler: Handler) {
           const parsed: unknown = JSON.parse(rawBody);
           if (parsed && typeof parsed === "object") {
             const candidate = (parsed as { email?: unknown }).email;
-            if (typeof candidate === "string" && candidate.length > 0) email = candidate.toLowerCase();
+            if (typeof candidate === "string") {
+              const trimmed = candidate.trim().toLowerCase();
+              if (trimmed.length > 0) email = trimmed;
+            }
           }
         } catch {
           email = null;
@@ -264,15 +267,19 @@ export function withApi(opts: ApiOptions, handler: Handler) {
         response = result;
       } else {
         const status = result.status ?? 200;
+        const baseHeaders: Record<string, string> = {
+          "x-request-id": requestId,
+          ...(opts.auth !== "none" ? { "cache-control": "private, no-store" } : {}),
+        };
         if (status === 204) {
           // 204 must carry no body (RFC 9110); handlers signal it with { data: null, status: 204 }.
-          response = new Response(null, { status: 204, headers: { "x-request-id": requestId } });
+          response = new Response(null, { status: 204, headers: baseHeaders });
           return response;
         }
         const body = { data: result.data, ...(result.meta !== undefined ? { meta: result.meta } : {}) };
         bodyForStore = JSON.parse(JSON.stringify(body, bigintReplacer));
         statusForStore = status;
-        response = jsonResponse(body, status, { "x-request-id": requestId });
+        response = jsonResponse(body, status, baseHeaders);
       }
 
       if (idemKey && user && requestHash && bodyForStore !== null) {

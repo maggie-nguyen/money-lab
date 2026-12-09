@@ -3,6 +3,7 @@ import { withApi, parseBody } from "@/server/http";
 import { displayNameSchema } from "@/server/schemas/auth";
 import { getMe, patchMe, deleteMe } from "@/server/services/meService";
 import { AppError } from "@/server/lib/errors";
+import { clearSessionCookieHeaders, withCookies } from "@/server/sessionCookies";
 
 export const GET = withApi({ auth: "required", rateLimit: "read" }, async (ctx) => ({
   data: await getMe(ctx.user!.id),
@@ -27,5 +28,6 @@ export const DELETE = withApi({ auth: "required", rateLimit: "write" }, async (c
   if (input.confirm !== "DELETE") {
     throw new AppError("VALIDATION_ERROR", 'confirm must be exactly "DELETE"');
   }
-  return { data: await deleteMe(ctx.user!.id, ctx.now), status: 202 };
+  const data = await deleteMe(ctx.user!.id, ctx.now);
+  return withCookies({ data }, 202, clearSessionCookieHeaders());
 });

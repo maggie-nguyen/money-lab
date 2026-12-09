@@ -118,7 +118,8 @@ export async function listFoodSpots(clusterSlug: string, locale: Locale): Promis
       spots: {
         where: mapVisibleSpotWhere,
         orderBy: { order: "asc" },
-        include: { reviews: true },
+        take: 200,
+        include: { reviews: { select: { rating: true } } },
       },
     },
   });
@@ -304,7 +305,11 @@ export const foodReviewBodySchema = z.object({
   rating: z.number().int().min(1).max(5),
   body: z.string().trim().min(5).max(800),
   priceVnd: moneyVnd
-    .refine((v) => parseVnd(v) >= 1n, "Price must be at least 1 VND.")
+    .refine((v) => parseVnd(v) >= 1_000n, "Giá tối thiểu 1.000 đồng.")
+    .refine(
+      (v) => parseVnd(v) <= MAX_STUDENT_MEAL_VND,
+      `Giá tối đa ${Number(MAX_STUDENT_MEAL_VND) / 1000}.000 đồng.`,
+    )
     .optional(),
 });
 
@@ -314,7 +319,7 @@ export async function createFoodReview(
   input: z.infer<typeof foodReviewBodySchema>,
 ): Promise<FoodReviewView> {
   const spot = await prisma.foodSpot.findUnique({ where: { id: spotId } });
-  if (!spot) throw new Error("NOT_FOUND");
+  if (!spot) throw notFound("Spot");
   const review = await prisma.foodReview.create({
     data: {
       id: uuidv7(),

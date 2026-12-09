@@ -4,11 +4,12 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { useSession, useT } from "@/components/Providers";
 import { MAP_DEFAULTS, type FoodSpotPin } from "@/lib/map";
 import { parseGoogleMapsUrl } from "@/lib/googleMaps";
 import {
+  Alert,
   Button,
   Card,
   CardBody,
@@ -16,6 +17,8 @@ import {
   Input,
   LedgerLabel,
   MoneyInput,
+  PageBackLink,
+  Select,
   Textarea,
 } from "@/components/ui";
 import { loginHref } from "@/lib/returnTo";
@@ -176,15 +179,14 @@ export default function BanDoThemQuanPage() {
           </Field>
 
           <Field label={t("map.contributeCity")} htmlFor="cluster">
-            <select
+            <Select
               id="cluster"
-              className="w-full rounded-[var(--radius-control)] border border-rule bg-paper-raised px-3 py-2 text-sm"
               value={clusterSlug}
               onChange={(e) => handleCityChange(e.target.value as "hanoi" | "saigon")}
             >
               <option value="hanoi">{t("map.area.hanoi")}</option>
               <option value="saigon">{t("map.area.hcm")}</option>
-            </select>
+            </Select>
           </Field>
 
           <Field label={t("map.contributeName")} htmlFor="spot-name">
@@ -214,6 +216,11 @@ export default function BanDoThemQuanPage() {
             )}
           </div>
           {geoError && <p className="text-xs text-caution">{geoError}</p>}
+          {submit.isError && (
+            <Alert tone="critical">
+              {submit.error instanceof ApiError ? submit.error.message : t("error.network")}
+            </Alert>
+          )}
 
           <Button onClick={() => submit.mutate()} loading={submit.isPending} disabled={!canSubmit}>
             {t("map.contributeSubmit")}
@@ -221,9 +228,7 @@ export default function BanDoThemQuanPage() {
         </CardBody>
       </Card>
 
-      <Link href="/food" className="text-sm text-moss-700 hover:underline">
-        {t("map.backToMap")}
-      </Link>
+      <PageBackLink href="/food">{t("map.backToMap")}</PageBackLink>
     </div>
   );
 }

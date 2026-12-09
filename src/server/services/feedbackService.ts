@@ -12,7 +12,19 @@ export const feedbackBody = z.object({
   screenPath: z.string().max(200).optional(),
   entityType: z.string().max(40).optional(),
   entityId: z.string().max(64).optional(),
-  screenshotUrl: z.string().url().max(500).optional(),
+  screenshotUrl: z
+    .string()
+    .url()
+    .max(500)
+    .refine((u) => {
+      try {
+        const proto = new URL(u).protocol;
+        return proto === "https:" || proto === "http:";
+      } catch {
+        return false;
+      }
+    }, "Only http(s) URLs are allowed")
+    .optional(),
   appVersion: z.string().max(40).optional(),
 });
 

@@ -16,10 +16,6 @@ export const POST = withApi({ auth: "required", rateLimit: "write" }, async (ctx
   const spotId = ctx.params.spotId;
   if (!spotId) throw new AppError("NOT_FOUND", "Spot not found");
   const input = await parseBody(ctx, foodReviewBodySchema);
-  try {
-    const review = await createFoodReview(ctx.user!.id, spotId, input);
-    return { data: review, status: 201 };
-  } catch {
-    throw new AppError("NOT_FOUND", "Spot not found");
-  }
+  const review = await createFoodReview(ctx.user!.id, spotId, input);
+  return { data: review, status: 201 };
 });

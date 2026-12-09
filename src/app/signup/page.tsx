@@ -126,12 +126,19 @@ export default function SignupPage() {
           {t("nav.startFree")}
         </Button>
       </form>
-      <p className="mt-6 text-center text-sm text-ink-soft">
-        {t("auth.signup.hasAccount")}{" "}
-        <Link href="/login" className="text-moss-400 underline hover:text-moss-600">
-          {t("auth.signup.loginLink")}
+      <div className="mt-6 space-y-3 text-center text-sm text-ink-soft">
+        <p>
+          {t("auth.signup.hasAccount")}{" "}
+          <Link href="/login" className="text-moss-400 underline hover:text-moss-600">
+            {t("auth.signup.loginLink")}
+          </Link>
+        </p>
+        <Link href="/library" className="block">
+          <Button type="button" variant="secondary" className="w-full">
+            {t("nav.library")}
+          </Button>
         </Link>
-      </p>
+      </div>
     </SplitAuthShell>
   );
 }

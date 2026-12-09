@@ -49,7 +49,10 @@ export function clearSessionCookieHeaders(): string[] {
 
 /** Build a JSON response that also installs (or clears) the session cookies. */
 export function withCookies(body: unknown, status: number, cookies: string[]): Response {
-  const headers = new Headers({ "content-type": "application/json; charset=utf-8" });
+  const headers = new Headers({
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "private, no-store",
+  });
   for (const c of cookies) headers.append("set-cookie", c);
   return new Response(status === 204 ? null : JSON.stringify(body), { status, headers });
 }

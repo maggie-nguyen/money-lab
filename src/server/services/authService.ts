@@ -122,7 +122,17 @@ export async function login(
   return { user: toMeDto(user), ...tokens };
 }
 
-const googleJwks = () => createRemoteJWKSet(new URL(env().GOOGLE_JWKS_URL));
+let cachedJwksUrl: string | null = null;
+let cachedJwks: ReturnType<typeof createRemoteJWKSet> | null = null;
+
+function googleJwks() {
+  const url = env().GOOGLE_JWKS_URL;
+  if (!cachedJwks || cachedJwksUrl !== url) {
+    cachedJwksUrl = url;
+    cachedJwks = createRemoteJWKSet(new URL(url));
+  }
+  return cachedJwks;
+}
 
 export async function googleLogin(
   input: { idToken: string },
@@ -155,6 +165,7 @@ export async function googleLogin(
       where: { email: { equals: payload.email.toLowerCase(), mode: "insensitive" } },
     });
     if (user) {
+      assertNotBanned(user);
       await prisma.oauthAccount.create({
         data: { id: uuidv7(), userId: user.id, provider: "google", providerAccountId: payload.sub },
       });
@@ -213,9 +224,19 @@ export async function refresh(input: { refreshToken: string }, now: Clock) {
   }
   assertNotBanned(row.user);
   const raw = randomBytes(32).toString("base64url");
-  await prisma.$transaction([
-    prisma.refreshToken.update({ where: { id: row.id }, data: { rotatedAt: now() } }),
-    prisma.refreshToken.create({
+  const rotated = await prisma.$transaction(async (tx) => {
+    const updated = await tx.refreshToken.updateMany({
+      where: { id: row.id, rotatedAt: null, revokedAt: null },
+      data: { rotatedAt: now() },
+    });
+    if (updated.count !== 1) {
+      await tx.refreshToken.updateMany({
+        where: { familyId: row.familyId, revokedAt: null },
+        data: { revokedAt: now() },
+      });
+      return false;
+    }
+    await tx.refreshToken.create({
       data: {
         id: uuidv7(),
         userId: row.userId,
@@ -223,13 +244,25 @@ export async function refresh(input: { refreshToken: string }, now: Clock) {
         tokenHash: sha256(raw),
         expiresAt: new Date(now().getTime() + REFRESH_TOKEN_TTL_SEC * 1000),
       },
-    }),
-  ]);
+    });
+    return true;
+  });
+  if (!rotated) throw unauthenticated("Invalid refresh token");
   const accessToken = await signAccessToken(
     { sub: row.userId, role: row.user.role },
     now(),
   );
   return { accessToken, refreshToken: raw, accessTokenExpiresIn: ACCESS_TOKEN_TTL_SEC };
+}
+
+export async function revokeRefreshToken(refreshToken: string, now: Clock): Promise<void> {
+  const row = await prisma.refreshToken.findUnique({ where: { tokenHash: sha256(refreshToken) } });
+  if (row) {
+    await prisma.refreshToken.updateMany({
+      where: { familyId: row.familyId, revokedAt: null },
+      data: { revokedAt: now() },
+    });
+  }
 }
 
 export async function logout(

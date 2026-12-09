@@ -242,8 +242,22 @@ export default async function LandingPage() {
       </main>
 
       <footer className="border-t border-rule">
-        <div className="mx-auto max-w-5xl px-4 py-8 text-xs text-ink-faint">
-          {t("footer.public", { year: new Date().getFullYear() })}
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-xs text-ink-faint">
+          <span>{t("footer.public", { year: new Date().getFullYear() })}</span>
+          <nav className="flex flex-wrap items-center gap-4" aria-label="Footer">
+            <Link href="/food" className="hover:text-ink">
+              {t("nav.map")}
+            </Link>
+            <Link href="/library" className="hover:text-ink">
+              {t("nav.library")}
+            </Link>
+            <Link href="/terms" className="hover:text-ink">
+              {t("authShell.terms")}
+            </Link>
+            <Link href="/privacy" className="hover:text-ink">
+              {t("authShell.privacy")}
+            </Link>
+          </nav>
         </div>
       </footer>
     </div>

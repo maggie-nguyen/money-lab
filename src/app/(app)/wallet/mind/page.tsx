@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useLocale, useT } from "@/components/Providers";
 import {
+  Button,
   Card,
   CardBody,
   Chip,
@@ -78,12 +79,14 @@ export default function HieuMinhPage() {
       )}
 
       {!query.isLoading && !query.isError && articles.length > 0 && (
-        <p className="text-sm text-ink-soft">
-          {t("wallet.mind.libraryLinkPrefix")}{" "}
-          <Link href="/library" className="font-medium text-moss-700 underline">
-            {t("library.label")}
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-sm text-ink-soft">{t("wallet.mind.libraryLinkPrefix")}</span>
+          <Link href="/library">
+            <Button size="sm" variant="secondary">
+              {t("library.label")}
+            </Button>
           </Link>
-        </p>
+        </div>
       )}
 
       <div className="rounded-[var(--radius-card)] border border-rule bg-paper-sunken px-4 py-3 text-sm text-ink-soft">
