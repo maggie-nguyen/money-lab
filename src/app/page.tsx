@@ -67,21 +67,37 @@ export default async function LandingPage() {
   const locale = await getRequestLocale();
   const t = createT(locale);
   const { data: featuredArticles } = await listArticles({ limit: 3 }, locale);
-  const websiteJsonLd = {
+  const origin = env().APP_ORIGIN;
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Money&Me",
-    alternateName: ["Money and Me", "Money & Me"],
-    url: env().APP_ORIGIN,
-    description: t("landing.metaDescription"),
-    inLanguage: ["vi", "en"],
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${origin}/#website`,
+        name: "Money&Me",
+        alternateName: ["Money and Me", "Money & Me", "Money&Me VN"],
+        url: origin,
+        description: t("landing.metaDescription"),
+        inLanguage: ["vi", "en"],
+        publisher: { "@id": `${origin}/#organization` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${origin}/#organization`,
+        name: "Money&Me",
+        alternateName: ["Money and Me", "Money & Me"],
+        url: origin,
+        logo: `${origin}/icon.svg`,
+        sameAs: ["https://github.com/maggie-nguyen/money-lab"],
+      },
+    ],
   };
 
   return (
     <div className="min-h-dvh bg-paper">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <SiteHeader />
 

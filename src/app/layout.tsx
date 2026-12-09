@@ -40,9 +40,11 @@ export async function generateMetadata(): Promise<Metadata> {
       "Money&Me",
       "Money and Me",
       "Money & Me",
+      "Money&Me VN",
       "tài chính Gen Z",
       "quản lý chi tiêu học sinh",
       "kiến thức tài chính",
+      "bản đồ quán ăn giá học sinh",
     ],
     openGraph: {
       type: "website",
@@ -53,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: "/",
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: "Money&Me",
       description,
     },

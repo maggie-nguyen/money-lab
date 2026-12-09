@@ -1,5 +1,7 @@
 # Money&Me
 
+Live app: **[https://moneyandme.vercel.app](https://moneyandme.vercel.app/)**
+
 Interactive financial literacy platform for Vietnamese high school students: short video-led
 lessons, a library of standalone articles, six calculators, and five deterministic simulations
 where a learner can make an expensive mistake without it costing anything.

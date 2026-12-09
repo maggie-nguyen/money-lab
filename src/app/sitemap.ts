@@ -9,6 +9,14 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = env().APP_ORIGIN;
 
+  const libraryAlternates = {
+    languages: {
+      vi: `${origin}${libraryHref("vi")}`,
+      en: `${origin}${libraryHref("en")}`,
+      "x-default": `${origin}${libraryHref("vi")}`,
+    },
+  };
+
   const staticEntries: MetadataRoute.Sitemap = [
     { url: `${origin}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${origin}${ROUTES.food}`, changeFrequency: "daily", priority: 0.9 },
@@ -16,11 +24,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${origin}${ROUTES.library}`,
       changeFrequency: "daily",
       priority: 0.8,
-      alternates: { languages: { vi: `${origin}${libraryHref("vi")}`, en: `${origin}${libraryHref("en")}` } },
+      alternates: libraryAlternates,
     },
-    { url: `${origin}${libraryHref("en")}`, changeFrequency: "daily", priority: 0.8 },
-    { url: `${origin}/login`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${origin}/signup`, changeFrequency: "yearly", priority: 0.3 },
+    {
+      url: `${origin}${libraryHref("en")}`,
+      changeFrequency: "daily",
+      priority: 0.8,
+      alternates: libraryAlternates,
+    },
   ];
 
   let articles: MetadataRoute.Sitemap = [];
@@ -29,7 +40,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // One entry per language edition, each listing all editions as alternates.
     articles = rows.flatMap((a) => {
       const locales = a.translations.map((tr) => tr.locale);
-      const languages = Object.fromEntries(locales.map((l) => [l, `${origin}${libraryHref(l, a.slug)}`]));
+      const languages: Record<string, string> = Object.fromEntries(
+        locales.map((l) => [l, `${origin}${libraryHref(l, a.slug)}`]),
+      );
+      if (locales.includes("vi")) {
+        languages["x-default"] = `${origin}${libraryHref("vi", a.slug)}`;
+      }
       return locales.map((l) => ({
         url: `${origin}${libraryHref(l, a.slug)}`,
         lastModified: a.updatedAt,

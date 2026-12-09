@@ -14,6 +14,7 @@ import { createT } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/requestLocale";
 import { intlLocale } from "@/lib/locale";
 import { libraryHref } from "@/lib/routes";
+import { env } from "@/server/config";
 
 // Metadata and the page share this lookup for the current request.
 const load = cache(async (slug: string, locale: Locale) => {
@@ -104,8 +105,46 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const article = await load(slug, locale);
   if (!article) notFound();
 
+  const origin = env().APP_ORIGIN;
+  const canonicalUrl = `${origin}${libraryHref(article.resolvedLocale, article.slug)}`;
+  const libraryUrl = `${origin}${libraryHref(article.resolvedLocale)}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: article.seoTitle,
+        description: article.seoDescription,
+        inLanguage: article.resolvedLocale,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
+        ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
+        ...(article.coverImageUrl ? { image: article.coverImageUrl } : {}),
+        author: { "@type": "Person", name: article.authorName },
+        publisher: {
+          "@type": "Organization",
+          name: "Money&Me",
+          url: origin,
+          logo: { "@type": "ImageObject", url: `${origin}/icon.svg` },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Money&Me", item: origin },
+          { "@type": "ListItem", position: 2, name: t("nav.library"), item: libraryUrl },
+          { "@type": "ListItem", position: 3, name: article.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        />
         <PageBackLink href={libraryHref(locale)}>{t("nav.library")}</PageBackLink>
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-ink-faint">

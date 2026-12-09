@@ -14,12 +14,22 @@ import type { Locale } from "@/lib/types";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
   const t = createT(locale);
+  const title = t("library.metaTitle");
+  const description = t("library.metaDescription");
+  const canonical = libraryHref(locale);
   return {
-    title: t("library.metaTitle"),
-    description: t("library.metaDescription"),
+    title,
+    description,
     alternates: {
-      canonical: libraryHref(locale),
+      canonical,
       languages: { vi: libraryHref("vi"), en: libraryHref("en"), "x-default": libraryHref("vi") },
+    },
+    openGraph: {
+      type: "website",
+      locale: intlLocale(locale).replace("-", "_"),
+      url: canonical,
+      title: `${title} · Money&Me`,
+      description,
     },
   };
 }
