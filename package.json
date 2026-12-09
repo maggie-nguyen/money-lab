@@ -43,7 +43,8 @@
     "map:prune:budget": "tsx --tsconfig tsconfig.json scripts/map-import/prune-over-budget.ts",
     "map:import:saigon-listings": "tsx --tsconfig tsconfig.json scripts/map-import/import-saigon-listings.ts",
     "map:import:saigon": "tsx --tsconfig tsconfig.json scripts/map-import/import-saigon-listings.ts",
-    "map:import:kml": "tsx --tsconfig tsconfig.json scripts/map-import/import-kml.ts"
+    "map:import:kml": "tsx --tsconfig tsconfig.json scripts/map-import/import-kml.ts",
+    "seo:ping": "tsx --tsconfig tsconfig.json scripts/seo-ping-indexnow.ts"
   },
   "dependencies": {
     "@googlemaps/markerclusterer": "^2.6.2",

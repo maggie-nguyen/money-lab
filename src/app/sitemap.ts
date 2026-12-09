@@ -33,6 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       alternates: libraryAlternates,
     },
+    { url: `${origin}/terms`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${origin}/privacy`, changeFrequency: "yearly", priority: 0.2 },
   ];
 
   let articles: MetadataRoute.Sitemap = [];
