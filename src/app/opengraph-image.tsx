@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Money&Me — Kiến thức tài chính cùng Gen Z";
+export const alt = "Money&Me — Tài chính Gen Z Việt Nam";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -66,17 +66,17 @@ export default function OpenGraphImage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Kiến thức tài chính cùng Gen Z
+            Tài chính Gen Z Việt Nam
           </div>
           <div
             style={{
-              fontSize: "26px",
+              fontSize: "25px",
               lineHeight: 1.4,
               color: "#435249",
               fontFamily: "sans-serif",
             }}
           >
-            Bản đồ quán ăn giá học sinh · Thư viện bài viết · Quản lý chi tiêu thông minh
+            Kiến thức tài chính · Chia ví &amp; Thử thách tiết kiệm · Bản đồ quán ăn học sinh
           </div>
         </div>
 

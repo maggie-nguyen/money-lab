@@ -38,12 +38,14 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: "Money&Me",
     keywords: [
       "Money&Me",
-      "Money and Me",
-      "Money & Me",
+      "Money&Me Việt Nam",
+      "Money&Me Vietnam",
       "Money&Me VN",
+      "Money and Me",
       "tài chính Gen Z",
       "quản lý chi tiêu học sinh",
-      "kiến thức tài chính",
+      "chia ví học sinh",
+      "thử thách tiết kiệm",
       "bản đồ quán ăn giá học sinh",
     ],
     openGraph: {
@@ -60,7 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
     },
     robots: { index: true, follow: true },
-    ...(GOOGLE_SITE_VERIFICATION
+    ...(GOOGLE_SITE_VERIFICATION && !GOOGLE_SITE_VERIFICATION.includes("@")
       ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
       : {}),
   };
