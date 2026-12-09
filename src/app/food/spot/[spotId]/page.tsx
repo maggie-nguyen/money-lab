@@ -37,6 +37,8 @@ interface FoodSpotDetail {
   id: string;
   name: string;
   address: string;
+  lat: number | null;
+  lng: number | null;
   avgPriceVnd: string | null;
   tags: string[];
   note: string;
@@ -106,6 +108,9 @@ export default function BanDoSpotPage() {
       <SpotDetailHero
         name={spot.name}
         address={spot.address}
+        lat={spot.lat}
+        lng={spot.lng}
+        googlePlaceId={spot.googlePlaceId}
         avgPriceVnd={spot.avgPriceVnd}
         avgRating={spot.avgRating}
         tags={spot.tags}

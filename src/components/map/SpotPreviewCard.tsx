@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useT } from "@/components/Providers";
 import { Button, Card, CardBody, Chip, SectionTitle, cx } from "@/components/ui";
 import { formatVnd } from "@/lib/format";
+import { buildGoogleMapsUrl } from "@/lib/googleMaps";
 import { formatFoodTag, type FoodSpotPin } from "@/lib/map";
 
 function SpotPreviewBody({
@@ -57,6 +58,7 @@ export function SpotMapOverlay({
   onClose: () => void;
 }) {
   const t = useT();
+  const googleMapsUrl = buildGoogleMapsUrl(pin);
 
   return (
     <div
@@ -83,6 +85,18 @@ export function SpotMapOverlay({
             <Link href={`/food/spot/${pin.id}`} data-testid="map-spot-detail-link">
               <Button size="sm">{t("map.viewSpot")}</Button>
             </Link>
+            {googleMapsUrl && (
+              <a
+                href={googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="map-spot-google-link"
+              >
+                <Button size="sm" variant="secondary">
+                  {t("map.openInGoogleMaps")} ↗
+                </Button>
+              </a>
+            )}
             <Link href={`/food/spot/${pin.id}#review`}>
               <Button size="sm" variant="secondary">
                 {t("map.addReview")}

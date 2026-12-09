@@ -1,13 +1,17 @@
 "use client";
 
-import { Chip, Card, CardBody, LedgerLabel, PageBackLink } from "@/components/ui";
+import { Button, Chip, Card, CardBody, LedgerLabel, PageBackLink } from "@/components/ui";
 import { formatVnd } from "@/lib/format";
+import { buildGoogleMapsUrl } from "@/lib/googleMaps";
 import { formatFoodTag } from "@/lib/map";
 import { useT } from "@/components/Providers";
 
 export function SpotDetailHero({
   name,
   address,
+  lat,
+  lng,
+  googlePlaceId,
   avgPriceVnd,
   avgRating,
   tags,
@@ -15,12 +19,16 @@ export function SpotDetailHero({
 }: {
   name: string;
   address: string;
+  lat?: number | null;
+  lng?: number | null;
+  googlePlaceId?: string | null;
   avgPriceVnd: string | null;
   avgRating: number | null;
   tags: string[];
   note: string;
 }) {
   const t = useT();
+  const googleMapsUrl = buildGoogleMapsUrl({ name, address, lat, lng, googlePlaceId });
 
   return (
     <div className="space-y-5">
@@ -58,6 +66,21 @@ export function SpotDetailHero({
 
           {note && (
             <p className="text-sm leading-relaxed text-ink-soft">{note}</p>
+          )}
+
+          {googleMapsUrl && (
+            <div className="pt-1">
+              <a
+                href={googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="spot-detail-google-link"
+              >
+                <Button size="sm" variant="secondary">
+                  {t("map.openInGoogleMaps")} ↗
+                </Button>
+              </a>
+            </div>
           )}
         </CardBody>
       </Card>
