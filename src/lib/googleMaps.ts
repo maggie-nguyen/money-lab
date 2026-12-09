@@ -48,25 +48,33 @@ export function isAllowedGoogleMapsUrl(raw: string): boolean {
 
 /**
  * Build a direct Google Maps URL for a spot.
- * Uses `query_place_id` when verified; otherwise drops an exact pin at `lat,lng`.
+ * - Uses `query_place_id` when verified on Google Places.
+ * - Otherwise uses `name, address` when both exist so Google Maps opens the real place card
+ *   (photos, hours, reviews, exact storefront pin) instead of a bare street coordinate.
+ * - Falls back to exact `lat,lng` when no street address is available.
  */
 export function buildGoogleMapsUrl(target: GoogleMapsTarget): string | null {
   const { name, address, lat, lng, googlePlaceId } = target;
+  const cleanName = name?.trim() ?? "";
+  const cleanAddr = address?.trim() ?? "";
+  const label = [cleanName, cleanAddr].filter(Boolean).join(", ");
+
   if (googlePlaceId) {
-    const label = [name, address].filter(Boolean).join(", ") || (lat != null && lng != null ? `${lat},${lng}` : "");
     const params = new URLSearchParams({
       api: "1",
-      query: label || "Google Maps",
+      query: label || (lat != null && lng != null ? `${lat},${lng}` : "Google Maps"),
       query_place_id: googlePlaceId,
     });
     return `https://www.google.com/maps/search/?${params.toString()}`;
   }
+  if (cleanName && cleanAddr) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(label)}`;
+  }
   if (lat != null && lng != null && isValidLatLng(lat, lng)) {
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lng}`)}`;
   }
-  const fallback = [name, address].filter(Boolean).join(", ").trim();
-  if (fallback) {
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fallback)}`;
+  if (label) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(label)}`;
   }
   return null;
 }

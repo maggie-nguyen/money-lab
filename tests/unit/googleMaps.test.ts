@@ -18,7 +18,19 @@ describe("googleMaps helpers", () => {
     expect(url).toContain("query_place_id=ChIJ123456");
   });
 
-  it("builds an exact lat,lng pin URL when googlePlaceId is absent", () => {
+  it("opens the real place query when name and address exist without googlePlaceId", () => {
+    const url = buildGoogleMapsUrl({
+      name: "Cột Điện Quán",
+      address: "105C3 phố Nghĩa Tân, Cầu Giấy",
+      lat: 21.0442,
+      lng: 105.7924,
+    });
+    expect(url).toBe(
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Cột Điện Quán, 105C3 phố Nghĩa Tân, Cầu Giấy")}`,
+    );
+  });
+
+  it("falls back to exact lat,lng pin URL when address is absent", () => {
     const url = buildGoogleMapsUrl({
       name: "Bún đậu Nghĩa Tân",
       lat: 21.0442,
