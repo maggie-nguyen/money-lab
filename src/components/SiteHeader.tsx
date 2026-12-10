@@ -19,9 +19,12 @@ export function SiteHeader() {
 
   return (
     <header className="border-b border-rule">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-4 sm:gap-4">
         <div className="flex min-w-0 items-center gap-6">
-          <BrandLink href="/" />
+          <BrandLink
+            href="/"
+            wordmarkClassName="font-display text-xl font-semibold tracking-tight max-sm:sr-only"
+          />
           <nav className="hidden items-center gap-1 md:flex" aria-label={t("nav.main")}>
             {links.map((item) => {
               const active = isMainNavActive(pathname, item.href);
@@ -43,7 +46,7 @@ export function SiteHeader() {
             })}
           </nav>
         </div>
-        <nav className="flex shrink-0 items-center gap-3 text-sm sm:gap-4">
+        <nav className="flex shrink-0 items-center gap-2 text-sm sm:gap-4">
           <LanguageSwitcher />
           <PublicNavAuth />
         </nav>
@@ -61,7 +64,7 @@ export function SiteHeader() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cx(
-                "py-2.5 text-center text-xs",
+                "flex min-h-11 min-w-0 items-center justify-center px-1 py-2 text-center text-xs leading-tight",
                 active ? "font-medium text-moss-600" : "text-ink-soft",
               )}
             >

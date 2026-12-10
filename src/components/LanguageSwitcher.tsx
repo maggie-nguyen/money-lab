@@ -26,7 +26,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           onClick={() => pick(code)}
           aria-pressed={locale === code}
           className={cx(
-            "rounded-[var(--radius-control)] px-1.5 py-0.5 font-medium",
+            "inline-flex h-9 min-w-8 items-center justify-center rounded-[var(--radius-control)] px-1.5 font-medium",
             locale === code
               ? "bg-moss-50 text-moss-600"
               : "text-ink-faint hover:bg-paper-sunken hover:text-ink",

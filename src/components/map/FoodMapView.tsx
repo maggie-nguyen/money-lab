@@ -110,7 +110,7 @@ function MapFilterButton({
       type="button"
       onClick={onClick}
       className={cx(
-        "rounded-[var(--radius-control)] border px-2.5 py-1 text-xs font-medium transition-colors",
+        "min-h-9 rounded-[var(--radius-control)] border px-3 py-1.5 text-xs font-medium transition-colors md:min-h-0 md:px-2.5 md:py-1",
         active
           ? "border-moss-200 bg-moss-50 text-moss-700"
           : "border-rule bg-paper-raised text-ink-soft hover:bg-paper-sunken hover:text-ink",
@@ -297,7 +297,7 @@ export function FoodMapView({ mapsApiKey }: { mapsApiKey: string }) {
         <p className="text-xs text-ink-faint">{t("map.dataCoverageHint")}</p>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
         <aside className="space-y-4">
           <Card>
             <CardBody className="space-y-5">

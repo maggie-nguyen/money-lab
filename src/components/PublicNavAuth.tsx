@@ -29,11 +29,15 @@ export function PublicNavAuth() {
 
   return (
     <>
-      <Link href="/login" className="text-ink-soft hover:text-ink">
+      <Link href="/login" className="whitespace-nowrap py-2 text-ink-soft hover:text-ink">
         {t("nav.signIn")}
       </Link>
       <Link href="/signup">
-        <Button size="sm">{t("nav.startFree")}</Button>
+        <Button size="sm" className="whitespace-nowrap">
+          {/* The full label does not fit beside the logo on 320px phones. */}
+          <span className="max-[359px]:hidden">{t("nav.startFree")}</span>
+          <span className="hidden max-[359px]:inline">{t("nav.signUp")}</span>
+        </Button>
       </Link>
     </>
   );

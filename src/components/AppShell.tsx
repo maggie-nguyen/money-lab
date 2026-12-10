@@ -31,7 +31,7 @@ function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      className="rounded-[var(--radius-control)] px-2 py-1 text-sm text-ink-soft hover:bg-paper-sunken hover:text-ink"
+      className="inline-flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-control)] px-2 text-sm text-ink-soft hover:bg-paper-sunken hover:text-ink"
       aria-label={t("theme.toggle")}
       title={t("theme.toggle")}
     >
@@ -41,7 +41,12 @@ function ThemeToggle() {
 }
 
 function Wordmark() {
-  return <BrandLink href={WALLET_HREF} />;
+  return (
+    <BrandLink
+      href={WALLET_HREF}
+      wordmarkClassName="font-display text-xl font-semibold tracking-tight max-[359px]:sr-only"
+    />
+  );
 }
 
 function StreakAndCoins() {
@@ -82,7 +87,7 @@ function AccountMenu() {
   if (!bootstrap) {
     return (
       <Link href="/login">
-        <Button size="sm" variant="secondary">
+        <Button size="sm" variant="secondary" className="whitespace-nowrap">
           {t("nav.signIn")}
         </Button>
       </Link>
@@ -151,7 +156,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">
+        <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:gap-6">
           <Wordmark />
           <nav className="hidden items-center gap-1 md:flex" aria-label={t("nav.main")}>
             {nav.map((item) => {
@@ -171,7 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               );
             })}
           </nav>
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
             <div className="hidden lg:block">
               <StreakAndCoins />
             </div>
@@ -188,7 +193,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-rule bg-paper-raised md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-rule bg-paper-raised pb-[env(safe-area-inset-bottom)] md:hidden"
         aria-label={t("nav.main")}
       >
         {nav.map((item) => {
@@ -198,7 +203,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={cx("py-3 text-center text-xs", active ? "font-medium text-moss-600" : "text-ink-soft")}
+              className={cx("flex min-h-11 min-w-0 items-center justify-center px-1 py-2 text-center text-xs leading-tight", active ? "font-medium text-moss-600" : "text-ink-soft")}
             >
               {item.label}
             </Link>
