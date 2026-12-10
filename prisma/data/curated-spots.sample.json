@@ -1,0 +1,34 @@
+[
+  {
+    "clusterSlug": "hanoi",
+    "name": "Phở 10 Lý Quốc Sư",
+    "address": "10 Lý Quốc Sư, P. Hàng Trống, Q. Hoàn Kiếm, Hà Nội",
+    "avgPriceVnd": 55000,
+    "tags": ["pho", "noodles"],
+    "note": "Quán phở trứ danh khu Hoàn Kiếm: bánh phở to bản, nước dùng trong và ngọt, thịt tái lăn thơm. Giờ trưa rất đông, nên đi sớm hoặc gọi mang về.",
+    "lat": 21.03302,
+    "lng": 105.85043,
+    "sourceUrl": "https://example.com/blog/pho-10-ly-quoc-su"
+  },
+  {
+    "clusterSlug": "saigon",
+    "name": "Cơm tấm Ba Ghiền",
+    "address": "80 Đặng Văn Ngữ, P. 14, Q. Phú Nhuận, TP. Hồ Chí Minh",
+    "avgPriceVnd": 45000,
+    "tags": ["rice"],
+    "note": "Cơm tấm Sài Gòn đúng điệu: sườn nướng mật ong đậm vị, bì chả đầy đặn, nước mắm chua ngọt vừa miệng. Quán nhỏ hay đông giờ trưa.",
+    "googleMapsUrl": "https://www.google.com/maps/place/Com+Tam+Ba+Ghien/@10.79352,106.67913,17z/data=!3d10.79352!4d106.67913",
+    "sourceUrl": "https://example.com/blog/com-tam-sai-gon-sinh-vien"
+  },
+  {
+    "clusterSlug": "hanoi",
+    "name": "Cơm bình dân cô Hồng",
+    "address": "Ngõ 72 Xuân Thủy, P. Dịch Vọng Hậu, Q. Cầu Giấy, Hà Nội",
+    "avgPriceVnd": 25000,
+    "tags": ["rice", "canteen"],
+    "note": "Suất cơm nhà nấu hàng ngày, món mặn thay đổi theo ngày, cơm thêm miễn phí. Giá hợp ví sinh viên khu Xuân Thủy, giờ cao điểm hay hết món.",
+    "lat": 21.03588,
+    "lng": 105.78341,
+    "sourceUrl": "https://www.tiktok.com/@anvat.hanoi/video/7301234567890123456"
+  }
+]

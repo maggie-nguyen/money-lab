@@ -44,6 +44,8 @@
     "map:import:saigon-listings": "tsx --tsconfig tsconfig.json scripts/map-import/import-saigon-listings.ts",
     "map:import:saigon": "tsx --tsconfig tsconfig.json scripts/map-import/import-saigon-listings.ts",
     "map:import:kml": "tsx --tsconfig tsconfig.json scripts/map-import/import-kml.ts",
+    "food:import-curated": "tsx --tsconfig tsconfig.json scripts/map-import/import-curated.ts",
+    "db:backfill-community": "tsx --tsconfig tsconfig.json scripts/backfill-community.ts",
     "seo:ping": "tsx --tsconfig tsconfig.json scripts/seo-ping-indexnow.ts"
   },
   "dependencies": {
