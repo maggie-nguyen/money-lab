@@ -37,6 +37,7 @@
     "map:import:student-listings": "tsx --tsconfig tsconfig.json scripts/map-import/import-student-listings.ts",
     "map:crawl:foody": "tsx --tsconfig tsconfig.json scripts/map-import/foody-crawl.ts",
     "map:import:foody": "tsx --tsconfig tsconfig.json scripts/map-import/import-foody.ts",
+    "map:import:foody-verified": "tsx --tsconfig tsconfig.json scripts/map-import/import-foody-verified.ts",
     "map:verify:physical": "tsx --tsconfig tsconfig.json scripts/map-import/verify-physical.ts",
     "map:verify:google": "tsx --tsconfig tsconfig.json scripts/map-import/verify-google.ts",
     "map:purge:drinks": "tsx --tsconfig tsconfig.json scripts/map-import/purge-drinks.ts",
