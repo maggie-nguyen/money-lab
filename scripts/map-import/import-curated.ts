@@ -27,6 +27,7 @@ const MAX_PRICE_VND = 60_000; // MAX_STUDENT_MEAL_VND
 const SCHOOL_LINK_RADIUS_M = 500;
 const MAX_REDIRECTS = 8;
 const GEOCODE_DELAY_MS = 1100; // Nominatim policy: ≤1 request/second
+const GEOCODE_BACKOFF_MS = 4000; // wait after a 429/503 before retrying
 const NOMINATIM_UA = "MoneyLab-FoodMap/1.0 (student-area public listings)";
 const CITY_NAMES: Record<string, string> = { hanoi: "Hà Nội", saigon: "Hồ Chí Minh" };
 
@@ -212,23 +213,40 @@ function geocodeVariants(item: CuratedSpot): Array<{ q: string; approx: boolean 
 }
 
 /** Opt-in Nominatim geocoding for items with no coordinates and no Maps link. */
+// Nominatim policy: max 1 request/second. Enforce a minimum gap between EVERY request
+// (across items and variants) so a run never bursts into a 429/629 ban.
+let lastNominatimAt = 0;
+async function throttleNominatim(): Promise<void> {
+  const wait = lastNominatimAt + GEOCODE_DELAY_MS - Date.now();
+  if (wait > 0) await sleep(wait);
+  lastNominatimAt = Date.now();
+}
+
 async function geocodeItem(
   item: CuratedSpot,
 ): Promise<{ lat: number; lng: number; approx: boolean } | null> {
   const bbox = CITY_BBOX[item.clusterSlug]?.bbox;
   if (!bbox) return null;
   for (const { q, approx } of geocodeVariants(item)) {
-    const url = new URL("https://nominatim.openstreetmap.org/search");
-    url.searchParams.set("q", q);
-    url.searchParams.set("format", "json");
-    url.searchParams.set("limit", "1");
-    url.searchParams.set("countrycodes", "vn");
-    try {
-      const res = await fetch(url, {
-        headers: { "User-Agent": NOMINATIM_UA },
-        signal: AbortSignal.timeout(15_000),
-      });
-      if (res.ok) {
+    // Retry the same variant on rate-limit/network errors, with growing backoff.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await throttleNominatim();
+      const url = new URL("https://nominatim.openstreetmap.org/search");
+      url.searchParams.set("q", q);
+      url.searchParams.set("format", "json");
+      url.searchParams.set("limit", "1");
+      url.searchParams.set("countrycodes", "vn");
+      try {
+        const res = await fetch(url, {
+          headers: { "User-Agent": NOMINATIM_UA },
+          signal: AbortSignal.timeout(15_000),
+        });
+        if (res.status === 429 || res.status === 503) {
+          console.warn(`  ~ Nominatim rate-limited (${res.status}); backing off before retry`);
+          await sleep(GEOCODE_BACKOFF_MS * (attempt + 1));
+          continue;
+        }
+        if (!res.ok) break; // other HTTP error — this variant is useless, try next
         const data = (await res.json()) as { lat: string; lon: string }[];
         const hit = data[0];
         if (hit) {
@@ -241,11 +259,11 @@ async function geocodeItem(
             return { ...coords, approx };
           }
         }
+        break; // valid response (hit handled, or empty/out-of-bbox) → next variant
+      } catch {
+        await sleep(GEOCODE_BACKOFF_MS * (attempt + 1)); // network hiccup — retry
       }
-    } catch {
-      // network hiccup — try the next variant
     }
-    await sleep(GEOCODE_DELAY_MS);
   }
   return null;
 }
