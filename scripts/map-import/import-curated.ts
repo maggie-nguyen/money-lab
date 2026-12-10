@@ -20,12 +20,15 @@ import { isAllowedGoogleMapsUrl, isValidLatLng, parseGoogleMapsUrl } from "../..
 import { FoodTag, isInVietnam } from "../../src/lib/map";
 import { prisma } from "../../src/server/db";
 import { uuidv7 } from "../../src/server/lib/ids";
-import { CITY_BBOX, distanceMeters, slugify, walkMinutes } from "./geo";
+import { CITY_BBOX, distanceMeters, sleep, slugify, walkMinutes } from "./geo";
 
 const MIN_PRICE_VND = 1_000;
 const MAX_PRICE_VND = 60_000; // MAX_STUDENT_MEAL_VND
 const SCHOOL_LINK_RADIUS_M = 500;
 const MAX_REDIRECTS = 8;
+const GEOCODE_DELAY_MS = 1100; // Nominatim policy: ≤1 request/second
+const NOMINATIM_UA = "MoneyLab-FoodMap/1.0 (student-area public listings)";
+const CITY_NAMES: Record<string, string> = { hanoi: "Hà Nội", saigon: "Hồ Chí Minh" };
 
 const VALID_TAGS = new Set<string>(Object.values(FoodTag));
 
@@ -178,6 +181,75 @@ function withinClusterBounds(clusterSlug: string, lat: number, lng: number): boo
   return lat >= south && lat <= north && lng >= west && lng <= east;
 }
 
+function streetFromAddress(address: string): string {
+  let s = address.split(",")[0]!.trim();
+  s = s.replace(/^(đối diện|góc|cạnh|khu)\s+/i, "");
+  s = s.replace(/^.*?(ngõ|hẻm)\s*[\dA-Za-z/-]*\s*/i, "");
+  s = s.split(/\s*[–—-]\s*/)[0]!.trim();
+  s = s.replace(/^[\dA-Za-z][\dA-Za-z/.-]*\s+/, "");
+  return s.replace(/^(phố|đường)\s+/i, "").trim();
+}
+
+function districtFromAddress(address: string): string {
+  const parts = address.split(",").map((p) => p.trim()).filter(Boolean);
+  return parts.at(-1)!;
+}
+
+/** Nominatim query variants, most precise first (same strategy as import-student-listings). */
+function geocodeVariants(item: CuratedSpot): Array<{ q: string; approx: boolean }> {
+  const city = CITY_NAMES[item.clusterSlug];
+  if (!city) return [];
+  const bare = item.address.replace(/,?\s*P\.\S+,/g, ",").replace(/,?\s*Q\.\S+,/g, ",");
+  const street = streetFromAddress(item.address);
+  const district = districtFromAddress(item.address);
+  return [
+    { q: `${item.address}, ${city}, Vietnam`, approx: false },
+    { q: `${bare}, ${city}, Vietnam`, approx: false },
+    ...(street ? [{ q: `${street}, ${district}, ${city}, Vietnam`, approx: true }] : []),
+    ...(street ? [{ q: `${street}, ${city}, Vietnam`, approx: true }] : []),
+    { q: `${item.name}, ${district}, ${city}, Vietnam`, approx: true },
+  ];
+}
+
+/** Opt-in Nominatim geocoding for items with no coordinates and no Maps link. */
+async function geocodeItem(
+  item: CuratedSpot,
+): Promise<{ lat: number; lng: number; approx: boolean } | null> {
+  const bbox = CITY_BBOX[item.clusterSlug]?.bbox;
+  if (!bbox) return null;
+  for (const { q, approx } of geocodeVariants(item)) {
+    const url = new URL("https://nominatim.openstreetmap.org/search");
+    url.searchParams.set("q", q);
+    url.searchParams.set("format", "json");
+    url.searchParams.set("limit", "1");
+    url.searchParams.set("countrycodes", "vn");
+    try {
+      const res = await fetch(url, {
+        headers: { "User-Agent": NOMINATIM_UA },
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { lat: string; lon: string }[];
+        const hit = data[0];
+        if (hit) {
+          const coords = { lat: Number(hit.lat), lng: Number(hit.lon) };
+          if (
+            isValidLatLng(coords.lat, coords.lng) &&
+            coords.lat >= bbox[0]! && coords.lng >= bbox[1]! &&
+            coords.lat <= bbox[2]! && coords.lng <= bbox[3]!
+          ) {
+            return { ...coords, approx };
+          }
+        }
+      }
+    } catch {
+      // network hiccup — try the next variant
+    }
+    await sleep(GEOCODE_DELAY_MS);
+  }
+  return null;
+}
+
 function tokenOverlap(a: string, b: string): number {
   const at = a.split("-").filter((t) => t.length > 1);
   const bt = new Set(b.split("-"));
@@ -192,6 +264,8 @@ interface ExistingSpotRow {
   clusterId: string;
   name: string;
   address: string;
+  lat: number | null;
+  lng: number | null;
   googlePlaceId: string | null;
   sourceRef: string;
 }
@@ -271,10 +345,12 @@ async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const fileArg = args.find((a) => !a.startsWith("--"));
   const dryRun = args.includes("--dry-run");
+  const geocode = args.includes("--geocode");
 
   if (!fileArg) {
     console.error(
-      "Usage: pnpm food:import-curated <spots.json> [--dry-run]\n" +
+      "Usage: pnpm food:import-curated <spots.json> [--dry-run] [--geocode]\n" +
+        "  --geocode  Nominatim fallback for items without coordinates (≈1 request/s)\n" +
         "Example: pnpm food:import-curated prisma/data/curated-spots.sample.json --dry-run",
     );
     process.exit(1);
@@ -299,7 +375,7 @@ async function main(): Promise<void> {
   // Snapshot existing spots once; the in-memory list is kept in sync so duplicate
   // items inside the same JSON file also match each other instead of double-inserting.
   const existingRows: ExistingSpotRow[] = await prisma.foodSpot.findMany({
-    select: { id: true, clusterId: true, name: true, address: true, googlePlaceId: true, sourceRef: true },
+    select: { id: true, clusterId: true, name: true, address: true, lat: true, lng: true, googlePlaceId: true, sourceRef: true },
     orderBy: { createdAt: "asc" },
   });
   const seenInFile = new Set<string>();
@@ -325,9 +401,21 @@ async function main(): Promise<void> {
     }
     seenInFile.add(fileKey);
 
-    const coords = await resolveCoords(item);
+    let coords = await resolveCoords(item);
+    let coordsFromGeocode = false;
+    let geoApprox = false;
+    if (!coords && geocode) {
+      const geo = await geocodeItem(item);
+      if (geo) {
+        coords = { lat: geo.lat, lng: geo.lng };
+        coordsFromGeocode = true;
+        geoApprox = geo.approx;
+      }
+    }
     if (!coords) {
-      console.warn(`skip "${item.name}": no lat/lng and no resolvable Google Maps link`);
+      console.warn(
+        `skip "${item.name}": no lat/lng, no resolvable Google Maps link${geocode ? " and no Nominatim hit" : ""}`,
+      );
       skipped++;
       continue;
     }
@@ -342,9 +430,16 @@ async function main(): Promise<void> {
     const sourceRef = item.sourceUrl ?? item.googleMapsUrl ?? "";
     const existing = findExistingRow(item, clusterId, existingRows);
 
+    // Geocoded coordinates must never clobber an existing spot's known coordinates.
+    const keepExistingCoords =
+      existing != null && existing.lat != null && existing.lng != null && coordsFromGeocode;
+    const effLat = keepExistingCoords ? existing!.lat! : coords.lat;
+    const effLng = keepExistingCoords ? existing!.lng! : coords.lng;
+    const note = geoApprox && !keepExistingCoords ? `${item.note} · tọa độ gần đúng` : item.note;
+
     if (dryRun) {
       console.log(
-        `  [${item.clusterSlug}] ${existing ? "update" : "insert"} "${item.name}" @ ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)} · ${item.avgPriceVnd}đ · tags=[${item.tags.join(", ")}]`,
+        `  [${item.clusterSlug}] ${existing ? "update" : "insert"} "${item.name}" @ ${effLat.toFixed(5)}, ${effLng.toFixed(5)}${keepExistingCoords ? " (giữ tọa độ cũ)" : ""} · ${item.avgPriceVnd}đ · tags=[${item.tags.join(", ")}]`,
       );
       if (existing) updated++;
       else inserted++;
@@ -358,11 +453,11 @@ async function main(): Promise<void> {
         where: { id: existing.id },
         data: {
           address: item.address,
-          lat: coords.lat,
-          lng: coords.lng,
+          lat: effLat,
+          lng: effLng,
           avgPriceVnd: BigInt(item.avgPriceVnd),
           tags: item.tags,
-          note: item.note,
+          note,
           // Keep the original source (OSM/Foody/… provenance); curation only verifies.
           verified: true,
           googlePlaceId: item.googlePlaceId ?? existing.googlePlaceId,
@@ -371,6 +466,8 @@ async function main(): Promise<void> {
       });
       existing.name = item.name;
       existing.address = item.address;
+      existing.lat = effLat;
+      existing.lng = effLng;
       existing.googlePlaceId = item.googlePlaceId ?? existing.googlePlaceId;
       existing.sourceRef = sourceRef || existing.sourceRef;
       updated++;
@@ -382,11 +479,11 @@ async function main(): Promise<void> {
           clusterId,
           name: item.name,
           address: item.address,
-          lat: coords.lat,
-          lng: coords.lng,
+          lat: effLat,
+          lng: effLng,
           avgPriceVnd: BigInt(item.avgPriceVnd),
           tags: item.tags,
-          note: item.note,
+          note,
           source: FoodSpotSource.manual,
           sourceRef,
           googlePlaceId: item.googlePlaceId ?? null,
@@ -398,14 +495,16 @@ async function main(): Promise<void> {
         clusterId,
         name: item.name,
         address: item.address,
+        lat: effLat,
+        lng: effLng,
         googlePlaceId: item.googlePlaceId ?? null,
         sourceRef,
       });
       inserted++;
-      console.log(`+ [${item.clusterSlug}] ${item.name} (${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)})`);
+      console.log(`+ [${item.clusterSlug}] ${item.name} (${effLat.toFixed(5)}, ${effLng.toFixed(5)})`);
     }
 
-    if (await linkNearestSchool(spotId, clusterId, coords.lat, coords.lng)) schoolsLinked++;
+    if (await linkNearestSchool(spotId, clusterId, effLat, effLng)) schoolsLinked++;
   }
 
   console.log(
