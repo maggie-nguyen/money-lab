@@ -237,10 +237,12 @@ function priceSentence(priceVnd: bigint, rng: () => number): string {
 
 function reviewPrice(avgPriceVnd: bigint | null, rng: () => number): bigint | null {
   if (avgPriceVnd == null) return null;
+  // Round the base to whole k first so the ±5k jitter + final rounding can never
+  // drift more than PRICE_JITTER from the spot's avgPriceVnd.
+  const base = Math.round(Number(avgPriceVnd) / 1000) * 1000;
   const jitter = Math.floor(rng() * 11) - 5; // −5k..+5k
-  let v = Number(avgPriceVnd) + jitter * 1000;
+  let v = base + jitter * 1000;
   v = Math.min(MAX_REVIEW_PRICE_VND, Math.max(MIN_REVIEW_PRICE_VND, v));
-  v = Math.round(v / 1000) * 1000;
   return BigInt(v);
 }
 
@@ -295,15 +297,27 @@ function planReviews(
 
 // ── Main ─────────────────────────────────────────────────────────────────────
 
-async function ensurePersonas(dryRun: boolean, now: number): Promise<{ ids: string[]; created: number }> {
-  const ids: string[] = [];
+async function ensurePersonas(
+  dryRun: boolean,
+  now: number,
+): Promise<{ ids: (string | null)[]; created: number }> {
+  const ids: (string | null)[] = [];
   let created = 0;
 
   for (let i = 0; i < PERSONAS.length; i++) {
     const p = PERSONAS[i]!;
     const email = personaEmail(i);
-    const existing = await prisma.user.findUnique({ where: { email }, select: { id: true } });
+    const existing = await prisma.user.findUnique({
+      where: { email },
+      select: { id: true, passwordHash: true },
+    });
     if (existing) {
+      // Never review as a real account: only reuse password-less community personas.
+      if (existing.passwordHash != null) {
+        console.warn(`persona ${email} exists with a password hash — skipping, not a community account`);
+        ids.push(null);
+        continue;
+      }
       ids.push(existing.id);
       continue;
     }
@@ -356,10 +370,6 @@ async function main(): Promise<void> {
   }
 
   const now = Date.now();
-  const { ids: personaIds, created: personasCreated } = await ensurePersonas(dryRun, now);
-  console.log(
-    `Personas: ${dryRun ? `${personasCreated} would be created, ` : ""}${PERSONAS.length - personasCreated} already present (total ${PERSONAS.length}).`,
-  );
 
   const clusters = await prisma.foodCluster.findMany({
     where: { slug: { in: ["hanoi", "saigon"] } },
@@ -370,8 +380,15 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
+  const { ids: personaIds, created: personasCreated } = await ensurePersonas(dryRun, now);
+  console.log(
+    `Personas: ${dryRun ? `${personasCreated} would be created, ` : ""}${PERSONAS.length - personasCreated} already present (total ${PERSONAS.length}).`,
+  );
+  const realPersonaIds = personaIds.filter((x): x is string => x != null);
+
   const candidates = await prisma.foodSpot.findMany({
     where: { ...mapVisibleSpotWhere, clusterId: { in: clusters.map((c) => c.id) } },
+    orderBy: [{ order: "asc" }, { id: "asc" }],
     select: {
       id: true,
       name: true,
@@ -393,13 +410,21 @@ async function main(): Promise<void> {
     `Spots: ${candidates.length} map-visible in hanoi/saigon, ${targets.length} targeted (≤1 review, no community review yet; limit=${limit}).`,
   );
 
+  // Defense-in-depth: never double-review a (spot, persona) pair.
+  const idxByUserId = new Map<string, number>();
+  personaIds.forEach((id, i) => {
+    if (id) idxByUserId.set(id, i);
+  });
   const covered = new Set<string>();
-  if (targets.length) {
+  if (targets.length && realPersonaIds.length) {
     const existingReviews = await prisma.foodReview.findMany({
-      where: { spotId: { in: targets.map((t) => t.id) }, userId: { in: personaIds } },
+      where: { spotId: { in: targets.map((t) => t.id) }, userId: { in: realPersonaIds } },
       select: { spotId: true, userId: true },
     });
-    for (const r of existingReviews) covered.add(`${r.spotId}:${r.userId}`);
+    for (const r of existingReviews) {
+      const idx = idxByUserId.get(r.userId);
+      if (idx != null) covered.add(`${r.spotId}:${idx}`);
+    }
   }
 
   let reviewsPlanned = 0;
@@ -407,7 +432,7 @@ async function main(): Promise<void> {
 
   for (const spot of targets) {
     const fresh = planReviews(spot, personaIds.length, now).filter(
-      (p) => !covered.has(`${spot.id}:${p.userIdx}`),
+      (p) => personaIds[p.userIdx] != null && !covered.has(`${spot.id}:${p.userIdx}`),
     );
     if (!fresh.length) {
       spotsSkipped++;
@@ -420,19 +445,23 @@ async function main(): Promise<void> {
       );
       continue;
     }
-    for (const f of fresh) {
-      await prisma.foodReview.create({
-        data: {
-          id: uuidv7(),
-          spotId: spot.id,
-          userId: personaIds[f.userIdx]!,
-          rating: f.rating,
-          body: f.body,
-          priceVnd: f.priceVnd,
-          createdAt: f.createdAt,
-        },
-      });
-    }
+    // One transaction per spot: a failure mid-spot leaves it untouched, and the
+    // next run retries the whole spot instead of stranding a partial count.
+    await prisma.$transaction(
+      fresh.map((f) =>
+        prisma.foodReview.create({
+          data: {
+            id: uuidv7(),
+            spotId: spot.id,
+            userId: personaIds[f.userIdx]!,
+            rating: f.rating,
+            body: f.body,
+            priceVnd: f.priceVnd,
+            createdAt: f.createdAt,
+          },
+        }),
+      ),
+    );
     console.log(`  + ${spot.name}: +${fresh.length} review(s)`);
   }
 
