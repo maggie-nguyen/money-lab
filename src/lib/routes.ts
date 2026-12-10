@@ -21,6 +21,7 @@ export function libraryPathForLocale(pathname: string, locale: Locale): string |
 export const ROUTES = {
   home: "/",
   food: "/food",
+  foodCity: (slug: string) => `/food/${slug}`,
   foodSpot: (id: string) => `/food/spot/${id}`,
   foodAdd: "/food/add",
   library: "/library",

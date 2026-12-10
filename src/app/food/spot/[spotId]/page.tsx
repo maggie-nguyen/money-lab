@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -107,7 +108,13 @@ export default async function BanDoSpotPage({
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Money&Me", item: origin },
           { "@type": "ListItem", position: 2, name: t("nav.map"), item: `${origin}/food` },
-          { "@type": "ListItem", position: 3, name: spot.name, item: spotUrl },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: spot.clusterName,
+            item: `${origin}/food/${spot.clusterSlug}`,
+          },
+          { "@type": "ListItem", position: 4, name: spot.name, item: spotUrl },
         ],
       },
     ],
@@ -120,6 +127,16 @@ export default async function BanDoSpotPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(spotJsonLd) }}
       />
       <SpotReviewsClient initialSpot={spot} />
+      <div className="mt-6 border-t border-rule pt-4 text-sm text-ink-soft">
+        <Link
+          href={`/food/${spot.clusterSlug}`}
+          className="font-medium text-moss-600 hover:underline"
+        >
+          {locale === "en"
+            ? `Browse all affordable student food spots in ${spot.clusterName} →`
+            : `Xem toàn bộ quán ăn ngon rẻ cho sinh viên ở ${spot.clusterName} →`}
+        </Link>
+      </div>
     </>
   );
 }

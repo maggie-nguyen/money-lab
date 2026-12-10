@@ -431,3 +431,149 @@ export async function listFoodSpotSitemapEntries(): Promise<Array<{ id: string; 
     take: 500,
   });
 }
+
+export interface FoodCityGuide {
+  cluster: FoodClusterSummary;
+  spots: FoodSpotView[];
+  stats: {
+    spotCount: number;
+    minPriceVnd: string | null;
+    maxPriceVnd: string | null;
+    medianPriceVnd: string | null;
+    under25kCount: number;
+    under35kCount: number;
+  };
+  topSchools: Array<{ id: string; name: string; nearbySpotCount: number }>;
+  otherClusters: FoodClusterSummary[];
+}
+
+export async function getFoodCityGuide(
+  clusterSlug: string,
+  locale: Locale,
+): Promise<FoodCityGuide | null> {
+  const cluster = await prisma.foodCluster.findUnique({
+    where: { slug: clusterSlug },
+    include: {
+      translations: true,
+      spots: {
+        where: mapVisibleSpotWhere,
+        orderBy: [{ order: "asc" }, { avgPriceVnd: "asc" }],
+        take: 500,
+        include: { reviews: { select: { rating: true } } },
+      },
+    },
+  });
+  if (!cluster) return null;
+
+  const [allClusters, schools] = await Promise.all([
+    listFoodClusters(locale),
+    prisma.school.findMany({
+      where: {
+        clusterId: cluster.id,
+        spotLinks: { some: { spot: mapVisibleSpotWhere } },
+      },
+      include: {
+        translations: true,
+        _count: { select: { spotLinks: { where: { spot: mapVisibleSpotWhere } } } },
+      },
+      orderBy: { order: "asc" },
+      take: 30,
+    }),
+  ]);
+
+  const tr = pickTranslation(cluster.translations, locale);
+  const clusterSummary: FoodClusterSummary = {
+    id: cluster.id,
+    slug: cluster.slug,
+    city: cluster.city,
+    name: tr?.name ?? cluster.slug,
+    description: tr?.description ?? "",
+    spotCount: cluster.spots.length,
+    lat: cluster.lat,
+    lng: cluster.lng,
+  };
+
+  const spots: FoodSpotView[] = cluster.spots.map((s) => {
+    const ratings = s.reviews.map((r) => r.rating);
+    const avgRating =
+      ratings.length > 0
+        ? Math.round((ratings.reduce((a, b) => a + b, 0) / ratings.length) * 10) / 10
+        : null;
+    return {
+      id: s.id,
+      name: s.name,
+      address: s.address,
+      lat: s.lat,
+      lng: s.lng,
+      avgPriceVnd: s.avgPriceVnd != null ? vndToString(s.avgPriceVnd) : null,
+      tags: Array.isArray(s.tags) ? (s.tags as string[]) : [],
+      note: s.note,
+      reviewCount: s.reviews.length,
+      avgRating,
+      googlePlaceId: s.googlePlaceId,
+      gallery: Array.isArray(s.gallery) ? (s.gallery as string[]) : [],
+    };
+  });
+
+  const prices = cluster.spots
+    .map((s) => s.avgPriceVnd)
+    .filter((p): p is bigint => p != null)
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+
+  const firstPrice = prices[0];
+  const lastPrice = prices[prices.length - 1];
+  const midPrice = prices[Math.floor(prices.length / 2)];
+  const minPriceVnd = firstPrice != null ? vndToString(firstPrice) : null;
+  const maxPriceVnd = lastPrice != null ? vndToString(lastPrice) : null;
+  const medianPriceVnd = midPrice != null ? vndToString(midPrice) : null;
+  const under25kCount = prices.filter((p) => p <= 25_000n).length;
+  const under35kCount = prices.filter((p) => p <= 35_000n).length;
+
+  const topSchools = schools
+    .map((s) => {
+      const str = pickTranslation(s.translations, locale);
+      return {
+        id: s.id,
+        name: str?.name ?? s.slug,
+        nearbySpotCount: s._count.spotLinks,
+      };
+    })
+    .sort((a, b) => b.nearbySpotCount - a.nearbySpotCount)
+    .slice(0, 12);
+
+  return {
+    cluster: clusterSummary,
+    spots,
+    stats: {
+      spotCount: spots.length,
+      minPriceVnd,
+      maxPriceVnd,
+      medianPriceVnd,
+      under25kCount,
+      under35kCount,
+    },
+    topSchools,
+    otherClusters: allClusters.filter((c) => c.slug !== cluster.slug),
+  };
+}
+
+export async function listFoodClusterSitemapEntries(): Promise<
+  Array<{ slug: string; updatedAt: Date }>
+> {
+  const clusters = await prisma.foodCluster.findMany({
+    orderBy: { order: "asc" },
+    select: {
+      slug: true,
+      spots: {
+        where: mapVisibleSpotWhere,
+        select: { updatedAt: true },
+        orderBy: { updatedAt: "desc" },
+        take: 1,
+      },
+    },
+  });
+  return clusters.map((c) => ({
+    slug: c.slug,
+    updatedAt: c.spots[0]?.updatedAt ?? new Date(),
+  }));
+}
