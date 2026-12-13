@@ -576,6 +576,8 @@ model FoodSpot {
   sourceRef     String             @default("")
   googlePlaceId String?
   gallery       Json               @default("[]")
+  extRating     Float?
+  extReviewCount Int?
   verified      Boolean            @default(false)
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt

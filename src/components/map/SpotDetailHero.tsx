@@ -14,6 +14,8 @@ export function SpotDetailHero({
   googlePlaceId,
   avgPriceVnd,
   avgRating,
+  extRating,
+  extReviewCount,
   tags,
   note,
 }: {
@@ -24,6 +26,8 @@ export function SpotDetailHero({
   googlePlaceId?: string | null;
   avgPriceVnd: string | null;
   avgRating: number | null;
+  extRating?: number | null;
+  extReviewCount?: number | null;
   tags: string[];
   note: string;
 }) {
@@ -52,6 +56,13 @@ export function SpotDetailHero({
             {avgRating != null && (
               <Chip tone="caution" className="text-sm">
                 ★ {avgRating} {t("map.ratingLabel")}
+              </Chip>
+            )}
+            {extRating != null && (
+              <Chip tone="neutral" className="text-sm">
+                {extReviewCount
+                  ? t("map.extRatingWithCount", { rating: extRating, count: extReviewCount })
+                  : t("map.extRating", { rating: extRating })}
               </Chip>
             )}
           </div>

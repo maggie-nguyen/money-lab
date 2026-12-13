@@ -167,3 +167,40 @@ describe("community food spot safeguards", () => {
     ).rejects.toMatchObject({ code: "RULE_VIOLATION" });
   });
 });
+
+describe("seeded community reviews are hidden", () => {
+  it("excludes @community.moneylab.local reviews from detail, counts and averages", async () => {
+    const { user: real } = await makeLearner();
+    const fake = await prisma.user.create({
+      data: {
+        id: uuidv7(),
+        email: `community99x${stamp}@community.moneylab.local`,
+        displayName: "Seeded Persona",
+        role: "LEARNER",
+      },
+    });
+    const cluster = await prisma.foodCluster.findUniqueOrThrow({ where: { slug: clusterSlug } });
+    const spot = await prisma.foodSpot.create({
+      data: {
+        id: uuidv7(), clusterId: cluster.id, name: "Quán lọc review", address: "1 Đường thử",
+        lat: 10.771, lng: 106.691, avgPriceVnd: 30000n, order: 5,
+      },
+    });
+    await prisma.foodReview.create({
+      data: { id: uuidv7(), spotId: spot.id, userId: fake.id, rating: 5, body: "Templated review from a persona" },
+    });
+    await prisma.foodReview.create({
+      data: { id: uuidv7(), spotId: spot.id, userId: real.id, rating: 3, body: "Real review from a real user" },
+    });
+
+    const detail = await getFoodSpot(spot.id, "vi");
+    expect(detail?.reviews.map((r) => r.body)).toEqual(["Real review from a real user"]);
+    expect(detail?.reviewCount).toBe(1);
+    expect(detail?.avgRating).toBe(3);
+
+    const pins = await listFoodSpotsInBounds({ swLat: 10.765, swLng: 106.685, neLat: 10.775, neLng: 106.695 });
+    const pin = pins.find((p) => p.id === spot.id);
+    expect(pin?.reviewCount).toBe(1);
+    expect(pin?.avgRating).toBe(3);
+  });
+});

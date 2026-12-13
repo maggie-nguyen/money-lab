@@ -12,7 +12,6 @@ import {
   Card,
   CardBody,
   Chip,
-  EmptyState,
   Field,
   Input,
   LedgerLabel,
@@ -69,6 +68,8 @@ export function SpotReviewsClient({ initialSpot }: { initialSpot: FoodSpotDetail
         googlePlaceId={spot.googlePlaceId}
         avgPriceVnd={spot.avgPriceVnd}
         avgRating={spot.avgRating}
+        extRating={spot.extRating}
+        extReviewCount={spot.extReviewCount}
         tags={spot.tags}
         note={spot.note}
       />
@@ -77,10 +78,7 @@ export function SpotReviewsClient({ initialSpot }: { initialSpot: FoodSpotDetail
         <LedgerLabel>{t("map.communityPrices")}</LedgerLabel>
         <p className="mt-1 text-sm text-ink-soft">{t("map.communityPricesHint")}</p>
         {!spot.reviews.length ? (
-          <EmptyState
-            title={t("wallet.eat.noReviewsTitle")}
-            description={t("wallet.eat.noReviewsDescription")}
-          />
+          <p className="mt-2 text-sm text-ink-faint">{t("map.noReviewsHint")}</p>
         ) : (
           <div className="mt-4 space-y-3">
             {spot.reviews.map((r) => (

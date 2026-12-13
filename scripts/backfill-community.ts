@@ -16,9 +16,9 @@
  */
 import { prisma } from "../src/server/db";
 import { uuidv7 } from "../src/server/lib/ids";
-import { mapVisibleSpotWhere } from "../src/server/services/foodMapService";
+import { mapVisibleSpotWhere, SEEDED_COMMUNITY_EMAIL_DOMAIN } from "../src/server/services/foodMapService";
 
-const COMMUNITY_EMAIL_DOMAIN = "community.moneylab.local";
+const COMMUNITY_EMAIL_DOMAIN = SEEDED_COMMUNITY_EMAIL_DOMAIN;
 const MAX_REVIEW_PRICE_VND = 60_000;
 const MIN_REVIEW_PRICE_VND = 1_000;
 const DAY_MS = 86_400_000;

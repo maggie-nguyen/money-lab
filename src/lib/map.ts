@@ -26,6 +26,9 @@ export interface FoodSpotPin {
   address: string;
   reviewCount: number;
   avgRating: number | null;
+  /** External source rating (e.g. Foody, 0-10 scale), shown with credit. */
+  extRating?: number | null;
+  extReviewCount?: number | null;
   source?: string;
   verified?: boolean;
   googlePlaceId?: string | null;

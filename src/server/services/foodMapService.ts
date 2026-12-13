@@ -14,6 +14,20 @@ const moneyVnd = z
 /** Hard product ceiling: a student-meal pin is never more than 60k VND. */
 export const MAX_STUDENT_MEAL_VND = 60_000n;
 
+/**
+ * Accounts created by `db:backfill-community` (scripts/backfill-community.ts) are templated
+ * placeholders, not real users. Their reviews must never be shown, counted or averaged.
+ */
+export const SEEDED_COMMUNITY_EMAIL_DOMAIN = "community.moneylab.local";
+
+/** Prisma filter for FoodReview rows written by real users only. */
+export const realReviewWhere: Prisma.FoodReviewWhereInput = {
+  OR: [
+    { user: { email: null } },
+    { user: { NOT: { email: { endsWith: `@${SEEDED_COMMUNITY_EMAIL_DOMAIN}` } } } },
+  ],
+};
+
 function pickTranslation<T extends { locale: Locale }>(rows: T[], locale: Locale): T | undefined {
   return rows.find((r) => r.locale === locale) ?? rows.find((r) => r.locale === "vi") ?? rows[0];
 }
@@ -49,6 +63,9 @@ export interface FoodSpotView {
   note: string;
   reviewCount: number;
   avgRating: number | null;
+  /** External (source-site) rating, e.g. Foody's own score on a 0-10 scale. */
+  extRating: number | null;
+  extReviewCount: number | null;
   googlePlaceId?: string | null;
   gallery?: string[];
 }
@@ -65,6 +82,8 @@ export interface FoodSpotPin {
   address: string;
   reviewCount: number;
   avgRating: number | null;
+  extRating: number | null;
+  extReviewCount: number | null;
   source?: string;
   verified?: boolean;
   googlePlaceId?: string | null;
@@ -119,7 +138,7 @@ export async function listFoodSpots(clusterSlug: string, locale: Locale): Promis
         where: mapVisibleSpotWhere,
         orderBy: { order: "asc" },
         take: 200,
-        include: { reviews: { select: { rating: true } } },
+        include: { reviews: { where: realReviewWhere, select: { rating: true } } },
       },
     },
   });
@@ -149,6 +168,8 @@ export async function listFoodSpots(clusterSlug: string, locale: Locale): Promis
       note: s.note,
       reviewCount: s.reviews.length,
       avgRating,
+      extRating: s.extRating,
+      extReviewCount: s.extReviewCount,
       googlePlaceId: s.googlePlaceId,
       gallery: Array.isArray(s.gallery) ? (s.gallery as string[]) : [],
     };
@@ -162,6 +183,7 @@ export async function getFoodSpot(spotId: string, locale: Locale): Promise<FoodS
     include: {
       cluster: { include: { translations: true } },
       reviews: {
+        where: realReviewWhere,
         orderBy: { createdAt: "desc" },
         take: 30,
         include: { user: { select: { displayName: true } } },
@@ -183,6 +205,8 @@ export async function getFoodSpot(spotId: string, locale: Locale): Promise<FoodS
     note: spot.note,
     reviewCount: spot.reviews.length,
     avgRating,
+    extRating: spot.extRating,
+    extReviewCount: spot.extReviewCount,
     googlePlaceId: spot.googlePlaceId,
     gallery: Array.isArray(spot.gallery) ? (spot.gallery as string[]) : [],
     clusterSlug: spot.cluster.slug,
@@ -216,6 +240,8 @@ function spotToPin(s: {
   tags: unknown;
   source?: string;
   verified?: boolean;
+  extRating: number | null;
+  extReviewCount: number | null;
   reviews: { rating: number }[];
 }): FoodSpotPin | null {
   if (s.lat == null || s.lng == null) return null;
@@ -232,6 +258,8 @@ function spotToPin(s: {
     address: s.address,
     reviewCount: s.reviews.length,
     avgRating,
+    extRating: s.extRating,
+    extReviewCount: s.extReviewCount,
     source: s.source,
     verified: s.verified,
   };
@@ -257,7 +285,7 @@ export async function listFoodSpotsInBounds(bounds: MapBounds): Promise<FoodSpot
       lat: { not: null, gte: Math.min(swLat, neLat), lte: Math.max(swLat, neLat) },
       lng: { not: null, gte: Math.min(swLng, neLng), lte: Math.max(swLng, neLng) },
     },
-    include: { reviews: { select: { rating: true } } },
+    include: { reviews: { where: realReviewWhere, select: { rating: true } } },
     take: 500,
     orderBy: [{ avgPriceVnd: "asc" }, { order: "asc" }],
   });
@@ -392,7 +420,7 @@ export async function createCommunityFoodSpot(
         tags: ["under-35k"], note: input.note?.trim() || "Giá do cộng đồng gửi",
         source: "manual", verified: false, order: 9000,
       },
-      include: { reviews: { select: { rating: true } } },
+      include: { reviews: { where: realReviewWhere, select: { rating: true } } },
     });
     const schools = await tx.school.findMany({
       where: { clusterId: cluster.id, lat: { not: null }, lng: { not: null } },
@@ -459,7 +487,7 @@ export async function getFoodCityGuide(
         where: mapVisibleSpotWhere,
         orderBy: [{ order: "asc" }, { avgPriceVnd: "asc" }],
         take: 500,
-        include: { reviews: { select: { rating: true } } },
+        include: { reviews: { where: realReviewWhere, select: { rating: true } } },
       },
     },
   });
@@ -510,6 +538,8 @@ export async function getFoodCityGuide(
       note: s.note,
       reviewCount: s.reviews.length,
       avgRating,
+      extRating: s.extRating,
+      extReviewCount: s.extReviewCount,
       googlePlaceId: s.googlePlaceId,
       gallery: Array.isArray(s.gallery) ? (s.gallery as string[]) : [],
     };

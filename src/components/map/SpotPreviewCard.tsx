@@ -41,7 +41,14 @@ function SpotPreviewBody({
           <Chip key={tag}>{formatFoodTag(tag, t)}</Chip>
         ))}
         {pin.avgRating != null && <Chip tone="caution">★ {pin.avgRating}</Chip>}
-        {!compact && (
+        {pin.extRating != null && (
+          <Chip tone="neutral">
+            {pin.extReviewCount
+              ? t("map.extRatingWithCount", { rating: pin.extRating, count: pin.extReviewCount })
+              : t("map.extRating", { rating: pin.extRating })}
+          </Chip>
+        )}
+        {!compact && pin.reviewCount > 0 && (
           <Chip tone="neutral">{t("wallet.eat.reviewCount", { count: pin.reviewCount })}</Chip>
         )}
       </div>

@@ -329,6 +329,13 @@ export default async function FoodCityGuidePage({
                             ★ {spot.avgRating} ({spot.reviewCount})
                           </Chip>
                         ) : null}
+                        {spot.extRating != null ? (
+                          <Chip tone="neutral">
+                            {spot.extReviewCount
+                              ? t("map.extRatingWithCount", { rating: spot.extRating, count: spot.extReviewCount })
+                              : t("map.extRating", { rating: spot.extRating })}
+                          </Chip>
+                        ) : null}
                       </div>
                     </div>
 
