@@ -7,6 +7,8 @@ import { getRequestLocale } from "@/lib/requestLocale";
 import { createT } from "@/lib/i18n";
 import { formatVnd } from "@/lib/format";
 import { buildGoogleMapsUrl } from "@/lib/googleMaps";
+import { districtSlug } from "@/lib/district";
+import { ROUTES } from "@/lib/routes";
 import { env } from "@/server/config";
 import { SpotReviewsClient } from "@/components/map/SpotReviewsClient";
 
@@ -136,6 +138,19 @@ export default async function BanDoSpotPage({
             ? `Browse all affordable student food spots in ${spot.clusterName} →`
             : `Xem toàn bộ quán ăn ngon rẻ cho sinh viên ở ${spot.clusterName} →`}
         </Link>
+        {spot.district ? (
+          <>
+            {" · "}
+            <Link
+              href={ROUTES.foodDistrict(spot.clusterSlug, districtSlug(spot.district))}
+              className="font-medium text-moss-600 hover:underline"
+            >
+              {locale === "en"
+                ? `All spots in ${spot.district} →`
+                : `Xem đủ quán ở ${spot.district} →`}
+            </Link>
+          </>
+        ) : null}
       </div>
     </>
   );

@@ -564,6 +564,7 @@ model FoodSpot {
   clusterId     String
   name          String
   address       String             @default("")
+  district      String             @default("")
   lat           Float?
   lng           Float?
   avgPriceVnd   BigInt?
@@ -587,6 +588,7 @@ model FoodSpot {
 
   @@unique([osmType, osmId])
   @@index([clusterId, order])
+  @@index([clusterId, district])
   @@index([lat, lng])
   @@index([source])
   @@map("food_spot")

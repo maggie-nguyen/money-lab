@@ -4,6 +4,7 @@ import { libraryHref, ROUTES } from "@/lib/routes";
 import { publishedArticleSitemapEntries } from "@/server/services/libraryService";
 import {
   listFoodClusterSitemapEntries,
+  listFoodDistrictSitemapEntries,
   listFoodSpotSitemapEntries,
 } from "@/server/services/foodMapService";
 
@@ -66,13 +67,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   let cityGuides: MetadataRoute.Sitemap = [];
+  let districtGuides: MetadataRoute.Sitemap = [];
   try {
-    const clusterRows = await listFoodClusterSitemapEntries();
+    const [clusterRows, districtRows] = await Promise.all([
+      listFoodClusterSitemapEntries(),
+      listFoodDistrictSitemapEntries(),
+    ]);
     cityGuides = clusterRows.map((c) => ({
       url: `${origin}${ROUTES.foodCity(c.slug)}`,
       lastModified: c.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.85,
+    }));
+    districtGuides = districtRows.map((d) => ({
+      url: `${origin}${ROUTES.foodDistrict(d.citySlug, d.slug)}`,
+      lastModified: d.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
     }));
   } catch {
     // Same fallback if the database is unreachable during build.
@@ -91,5 +102,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Same fallback if the database is unreachable during build.
   }
 
-  return [...staticEntries, ...articles, ...cityGuides, ...spots];
+  return [...staticEntries, ...articles, ...cityGuides, ...districtGuides, ...spots];
 }

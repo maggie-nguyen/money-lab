@@ -2,6 +2,7 @@ import type { Locale, Prisma } from "@prisma/client";
 import { FoodSpotSource } from "@prisma/client";
 import { z } from "zod";
 import { distanceMeters, walkMinutes } from "@/lib/map";
+import { districtSlug } from "@/lib/district";
 import { prisma } from "@/server/db";
 import { uuidv7 } from "@/server/lib/ids";
 import { AppError, notFound, ruleViolation } from "@/server/lib/errors";
@@ -103,6 +104,8 @@ export interface SchoolPin {
 export interface FoodSpotDetail extends FoodSpotView {
   clusterSlug: string;
   clusterName: string;
+  /** Canonical district display name ("" when the address carries none). */
+  district: string;
   reviews: FoodReviewView[];
 }
 
@@ -211,6 +214,7 @@ export async function getFoodSpot(spotId: string, locale: Locale): Promise<FoodS
     gallery: Array.isArray(spot.gallery) ? (spot.gallery as string[]) : [],
     clusterSlug: spot.cluster.slug,
     clusterName: tr?.name ?? spot.cluster.slug,
+    district: spot.district,
     reviews: spot.reviews.map((r) => ({
       id: r.id,
       rating: r.rating,
@@ -452,11 +456,12 @@ export async function createCommunityFoodSpot(
 }
 
 export async function listFoodSpotSitemapEntries(): Promise<Array<{ id: string; updatedAt: Date }>> {
+  // Every map-visible spot belongs in the sitemap; the old 500 cap silently
+  // dropped ~40% of them from Google's queue. Sitemap limits are far higher.
   return prisma.foodSpot.findMany({
     where: mapVisibleSpotWhere,
     select: { id: true, updatedAt: true },
     orderBy: { order: "asc" },
-    take: 500,
   });
 }
 
@@ -473,6 +478,60 @@ export interface FoodCityGuide {
   };
   topSchools: Array<{ id: string; name: string; nearbySpotCount: number }>;
   otherClusters: FoodClusterSummary[];
+}
+
+interface SpotRowWithReviews {
+  id: string;
+  name: string;
+  address: string;
+  lat: number | null;
+  lng: number | null;
+  avgPriceVnd: bigint | null;
+  tags: unknown;
+  note: string;
+  reviews: { rating: number }[];
+  extRating: number | null;
+  extReviewCount: number | null;
+  googlePlaceId: string | null;
+  gallery: unknown;
+}
+
+function spotViewFromRow(s: SpotRowWithReviews): FoodSpotView {
+  const ratings = s.reviews.map((r) => r.rating);
+  const avgRating =
+    ratings.length > 0
+      ? Math.round((ratings.reduce((a, b) => a + b, 0) / ratings.length) * 10) / 10
+      : null;
+  return {
+    id: s.id,
+    name: s.name,
+    address: s.address,
+    lat: s.lat,
+    lng: s.lng,
+    avgPriceVnd: s.avgPriceVnd != null ? vndToString(s.avgPriceVnd) : null,
+    tags: Array.isArray(s.tags) ? (s.tags as string[]) : [],
+    note: s.note,
+    reviewCount: s.reviews.length,
+    avgRating,
+    extRating: s.extRating,
+    extReviewCount: s.extReviewCount,
+    googlePlaceId: s.googlePlaceId,
+    gallery: Array.isArray(s.gallery) ? (s.gallery as string[]) : [],
+  };
+}
+
+function computePriceStats(prices: bigint[]) {
+  const sorted = [...prices].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const first = sorted[0];
+  const last = sorted[sorted.length - 1];
+  const mid = sorted[Math.floor(sorted.length / 2)];
+  return {
+    minPriceVnd: first != null ? vndToString(first) : null,
+    maxPriceVnd: last != null ? vndToString(last) : null,
+    medianPriceVnd: mid != null ? vndToString(mid) : null,
+    under25kCount: sorted.filter((p) => p <= 25_000n).length,
+    under35kCount: sorted.filter((p) => p <= 35_000n).length,
+  };
 }
 
 export async function getFoodCityGuide(
@@ -521,43 +580,12 @@ export async function getFoodCityGuide(
     lng: cluster.lng,
   };
 
-  const spots: FoodSpotView[] = cluster.spots.map((s) => {
-    const ratings = s.reviews.map((r) => r.rating);
-    const avgRating =
-      ratings.length > 0
-        ? Math.round((ratings.reduce((a, b) => a + b, 0) / ratings.length) * 10) / 10
-        : null;
-    return {
-      id: s.id,
-      name: s.name,
-      address: s.address,
-      lat: s.lat,
-      lng: s.lng,
-      avgPriceVnd: s.avgPriceVnd != null ? vndToString(s.avgPriceVnd) : null,
-      tags: Array.isArray(s.tags) ? (s.tags as string[]) : [],
-      note: s.note,
-      reviewCount: s.reviews.length,
-      avgRating,
-      extRating: s.extRating,
-      extReviewCount: s.extReviewCount,
-      googlePlaceId: s.googlePlaceId,
-      gallery: Array.isArray(s.gallery) ? (s.gallery as string[]) : [],
-    };
-  });
+  const spots: FoodSpotView[] = cluster.spots.map(spotViewFromRow);
 
   const prices = cluster.spots
     .map((s) => s.avgPriceVnd)
-    .filter((p): p is bigint => p != null)
-    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-
-  const firstPrice = prices[0];
-  const lastPrice = prices[prices.length - 1];
-  const midPrice = prices[Math.floor(prices.length / 2)];
-  const minPriceVnd = firstPrice != null ? vndToString(firstPrice) : null;
-  const maxPriceVnd = lastPrice != null ? vndToString(lastPrice) : null;
-  const medianPriceVnd = midPrice != null ? vndToString(midPrice) : null;
-  const under25kCount = prices.filter((p) => p <= 25_000n).length;
-  const under35kCount = prices.filter((p) => p <= 35_000n).length;
+    .filter((p): p is bigint => p != null);
+  const priceStats = computePriceStats(prices);
 
   const topSchools = schools
     .map((s) => {
@@ -576,15 +604,164 @@ export async function getFoodCityGuide(
     spots,
     stats: {
       spotCount: spots.length,
-      minPriceVnd,
-      maxPriceVnd,
-      medianPriceVnd,
-      under25kCount,
-      under35kCount,
+      ...priceStats,
     },
     topSchools,
     otherClusters: allClusters.filter((c) => c.slug !== cluster.slug),
   };
+}
+
+export interface FoodDistrictSummary {
+  slug: string;
+  name: string;
+  spotCount: number;
+}
+
+/** Districts with map-visible spots in a city, biggest first. Drives the city page and the sitemap. */
+export async function listFoodDistricts(clusterSlug: string): Promise<FoodDistrictSummary[]> {
+  const rows = await prisma.foodSpot.groupBy({
+    by: ["district"],
+    where: {
+      cluster: { slug: clusterSlug },
+      district: { not: "" },
+      ...mapVisibleSpotWhere,
+    },
+    _count: { _all: true },
+  });
+  return rows
+    .filter((r) => r.district !== "")
+    .map((r) => ({
+      slug: districtSlug(r.district),
+      name: r.district,
+      spotCount: r._count._all,
+    }))
+    .sort((a, b) => b.spotCount - a.spotCount);
+}
+
+export interface FoodDistrictGuide {
+  cluster: FoodClusterSummary;
+  district: { slug: string; name: string };
+  spots: FoodSpotView[];
+  stats: {
+    spotCount: number;
+    minPriceVnd: string | null;
+    maxPriceVnd: string | null;
+    medianPriceVnd: string | null;
+    under25kCount: number;
+    under35kCount: number;
+  };
+  topSchools: Array<{ id: string; name: string; nearbySpotCount: number }>;
+  siblingDistricts: FoodDistrictSummary[];
+}
+
+export async function getFoodDistrictGuide(
+  citySlug: string,
+  districtSlugParam: string,
+  locale: Locale,
+): Promise<FoodDistrictGuide | null> {
+  const cluster = await prisma.foodCluster.findUnique({
+    where: { slug: citySlug },
+    include: { translations: true },
+  });
+  if (!cluster) return null;
+
+  const districts = await listFoodDistricts(citySlug);
+  const district = districts.find((d) => d.slug === districtSlugParam);
+  if (!district) return null;
+
+  const districtSpotWhere: Prisma.FoodSpotWhereInput = {
+    clusterId: cluster.id,
+    district: district.name,
+    ...mapVisibleSpotWhere,
+  };
+
+  const [spotRows, schools] = await Promise.all([
+    prisma.foodSpot.findMany({
+      where: districtSpotWhere,
+      orderBy: [{ order: "asc" }, { avgPriceVnd: "asc" }],
+      take: 500,
+      include: { reviews: { where: realReviewWhere, select: { rating: true } } },
+    }),
+    prisma.school.findMany({
+      where: {
+        clusterId: cluster.id,
+        spotLinks: { some: { spot: districtSpotWhere } },
+      },
+      include: {
+        translations: true,
+        _count: { select: { spotLinks: { where: { spot: districtSpotWhere } } } },
+      },
+      orderBy: { order: "asc" },
+      take: 30,
+    }),
+  ]);
+
+  const tr = pickTranslation(cluster.translations, locale);
+  const clusterSummary: FoodClusterSummary = {
+    id: cluster.id,
+    slug: cluster.slug,
+    city: cluster.city,
+    name: tr?.name ?? cluster.slug,
+    description: tr?.description ?? "",
+    spotCount: 0,
+    lat: cluster.lat,
+    lng: cluster.lng,
+  };
+
+  const spots: FoodSpotView[] = spotRows.map(spotViewFromRow);
+  const priceStats = computePriceStats(
+    spotRows.map((s) => s.avgPriceVnd).filter((p): p is bigint => p != null),
+  );
+
+  const topSchools = schools
+    .map((s) => {
+      const str = pickTranslation(s.translations, locale);
+      return {
+        id: s.id,
+        name: str?.name ?? s.slug,
+        nearbySpotCount: s._count.spotLinks,
+      };
+    })
+    .sort((a, b) => b.nearbySpotCount - a.nearbySpotCount)
+    .slice(0, 12);
+
+  return {
+    cluster: clusterSummary,
+    district: { slug: district.slug, name: district.name },
+    spots,
+    stats: {
+      spotCount: spots.length,
+      ...priceStats,
+    },
+    topSchools,
+    siblingDistricts: districts.filter((d) => d.slug !== district.slug),
+  };
+}
+
+export async function listFoodDistrictSitemapEntries(): Promise<
+  Array<{ citySlug: string; slug: string; updatedAt: Date }>
+> {
+  const clusters = await prisma.foodCluster.findMany({
+    orderBy: { order: "asc" },
+    select: {
+      slug: true,
+      spots: {
+        where: { district: { not: "" }, ...mapVisibleSpotWhere },
+        select: { updatedAt: true },
+        orderBy: { updatedAt: "desc" },
+        take: 1,
+      },
+    },
+  });
+  const entries: Array<{ citySlug: string; slug: string; updatedAt: Date }> = [];
+  for (const cluster of clusters) {
+    const districts = await listFoodDistricts(cluster.slug);
+    const updatedAt = cluster.spots[0]?.updatedAt ?? new Date();
+    for (const d of districts) {
+      entries.push({ citySlug: cluster.slug, slug: d.slug, updatedAt });
+    }
+  }
+  return entries;
 }
 
 export async function listFoodClusterSitemapEntries(): Promise<

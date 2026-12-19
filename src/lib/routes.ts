@@ -22,6 +22,7 @@ export const ROUTES = {
   home: "/",
   food: "/food",
   foodCity: (slug: string) => `/food/${slug}`,
+  foodDistrict: (city: string, district: string) => `/food/${city}/${district}`,
   foodSpot: (id: string) => `/food/spot/${id}`,
   foodAdd: "/food/add",
   library: "/library",

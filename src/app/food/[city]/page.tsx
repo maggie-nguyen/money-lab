@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { getFoodCityGuide, type FoodCityGuide } from "@/server/services/foodMapService";
+import { getFoodCityGuide, listFoodDistricts, type FoodCityGuide } from "@/server/services/foodMapService";
 import { getRequestLocale } from "@/lib/requestLocale";
 import { createT } from "@/lib/i18n";
 import { formatVnd } from "@/lib/format";
@@ -14,6 +14,10 @@ import type { Locale } from "@/lib/types";
 
 const loadCityGuide = cache(async (city: string, locale: Locale) => {
   return getFoodCityGuide(city, locale);
+});
+
+const loadDistricts = cache(async (city: string) => {
+  return listFoodDistricts(city);
 });
 
 function buildGuideCopy(guide: FoodCityGuide, locale: Locale) {
@@ -103,6 +107,7 @@ export default async function FoodCityGuidePage({
   if (!guide) notFound();
 
   const { cluster, spots, stats, topSchools, otherClusters } = guide;
+  const districts = await loadDistricts(cluster.slug);
   const copy = buildGuideCopy(guide, locale);
   const origin = env().APP_ORIGIN;
   const pageUrl = `${origin}${ROUTES.foodCity(cluster.slug)}`;
@@ -249,6 +254,23 @@ export default async function FoodCityGuidePage({
           </Link>
         </div>
       </header>
+
+      {districts.length > 0 ? (
+        <section className="space-y-3 border-t border-rule pt-6">
+          <LedgerLabel>
+            {locale === "en" ? `Browse ${cluster.name} district by district` : `Xem theo quận ở ${cluster.name}`}
+          </LedgerLabel>
+          <div className="flex flex-wrap gap-2">
+            {districts.map((d) => (
+              <Link key={d.slug} href={ROUTES.foodDistrict(cluster.slug, d.slug)}>
+                <Chip tone="neutral">
+                  {d.name} ({d.spotCount})
+                </Chip>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {topSchools.length > 0 ? (
         <section className="space-y-3 border-t border-rule pt-6">
